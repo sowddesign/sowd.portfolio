@@ -20,7 +20,7 @@ import { FloatingScrollBar } from "../FloatingScrollBar";
  * Textes et images : content/methode/sections/<page>.md et content/methode/projets/<projet>.md.
  * Variantes Figma → props : device → device ; la page choisie → le fichier lu (content).
  *
- * Desktop : remplit son parent (conteneur de 830 de haut en usage) et son contenu défile à l'intérieur,
+ * Desktop : remplit son parent (conteneur à la hauteur de l'écran sous l'en-tête en usage) et son contenu défile à l'intérieur,
  * avec la barre de défilement discrète (8 de large, choix de l'utilisateur).
  *   Traits du haut et du bas ; image d'en-tête (hauteur --header-image-height-desktop : bas aligné sur celui
  *   de la 3e tuile de la liste, demande de l'utilisateur ; mobile : --header-image-height) et trait ;
@@ -377,7 +377,7 @@ export function MethodePage({
     <TextualButton
       variant="secondary"
       color="black"
-      icon={compactNav ? undefined : "ArrowUpRight"}
+      icon={compactNav ? undefined : "ArrowRight"}
       iconPosition="right"
       href={content.project.href}
       // Renvoi vers une autre page : nouvel onglet (demande de l'utilisateur).

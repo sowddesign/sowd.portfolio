@@ -30,13 +30,13 @@ image_textes:
     desktop: { x: 68.6, y: 84.6, rotation: -22.6 }
     mobile: { x: 68.6, y: 84.6, rotation: -22.6 }
 
-# « En quelques mots » : une ligne par paragraphe ; ligne vide = nouveau groupe (plus d’espace)
+# « En quelques mots » : une ligne par paragraphe ; ligne vide = nouveau groupe (plus d'espace)
 definition: |
-  La triangulation consiste à **[croiser]{dark}** plusieurs méthodes de recherche pour répondre à une même question. Chaque méthode compense les angles morts des autres : ce qu’un utilisateur dit en entretien, on le vérifie en l’observant agir.
+  La triangulation consiste à **[croiser]{dark}** plusieurs méthodes de recherche pour répondre à une même question. Chaque méthode compense les angles morts des autres : ce qu'un utilisateur dit en entretien, on le vérifie en l'observant agir.
 
   Elle peut aussi croiser plusieurs sources, ou le regard de plusieurs chercheurs. Le but : fonder les décisions sur des résultats qui se **[recoupent]{dark}**.
 
-  *Elle fait le lien entre la phase Découvrir, où l’on explore les besoins, et la phase Définir, où l’on précise le problème à résoudre.*
+  *Elle fait le lien entre la phase Découvrir, où l'on explore les besoins, et la phase Définir, où l'on précise le problème à résoudre.*
 
 # Projet cité : nom du fichier dans content/methode/projets/ (introduction au projet et bouton vers le projet)
 projet: c-media
@@ -65,7 +65,7 @@ projet: c-media
 
 ## Objectifs
 
-Lors de mon alternance chez [C-Media](/projects/c-media), j’ai travaillé sur une fonctionnalité existante, mais **[délaissée]{dark}** par les utilisateurs.
+Lors de mon alternance chez [C-Media](/projects/c-media), j'ai travaillé sur une fonctionnalité existante, mais **[délaissée]{dark}** par les utilisateurs.
 
 ---
 
@@ -87,7 +87,7 @@ Les utilisateurs la citaient pourtant comme un besoin.
 
 ## Entretiens individuels
 
-J’ai mené **[trois entretiens]{dark}** individuels à partir d’un guide préparé en amont (la liste des thèmes et des questions à aborder).
+J'ai mené **[trois entretiens]{dark}** individuels à partir d'un guide préparé en amont (la liste des thèmes et des questions à aborder).
 
 ---
 
@@ -99,43 +99,43 @@ Ils ont permis de recueillir le contexte, les habitudes et les difficultés de c
 
 ## Tests utilisateurs
 
-J’ai ensuite organisé **[trois tests]{dark}** sur la fonctionnalité : chaque utilisateur réalisait des tâches concrètes pendant que je l’observais.
+J'ai ensuite organisé **[trois tests]{dark}** sur la fonctionnalité : chaque utilisateur réalisait des tâches concrètes pendant que je l'observais.
 
-Ces tests ont révélé des points de friction (les moments où l’utilisateur hésite ou bloque) que les entretiens ne faisaient pas apparaître.
+Ces tests ont révélé des points de friction (les moments où l'utilisateur hésite ou bloque) que les entretiens ne faisaient pas apparaître.
 
 ||
 
-![Une utilisatrice teste une maquette pendant qu’un designer prend des notes](tests-utilisateurs.webp){sans cadre}
+![Une utilisatrice teste une maquette pendant qu'un designer prend des notes](tests-utilisateurs.webp){sans cadre}
 
 ## Focus group
 
-![Groupe d’utilisateurs en discussion autour d’une table](focus-group.webp){sans cadre}
+![Groupe d'utilisateurs en discussion autour d'une table](focus-group.webp){sans cadre}
 
 || inverse
 
-Enfin, j’ai animé un focus group, une discussion de groupe autour du produit, avec une **[dizaine d’utilisateurs]{dark}**.
+Enfin, j'ai animé un focus group, une discussion de groupe autour du produit, avec une **[dizaine d'utilisateurs]{dark}**.
 
 Cette session collective a fait émerger des perceptions partagées, des attentes et des désaccords sur le produit.
 
 ## Croiser les résultats
 
-J’ai rassemblé les enseignements des trois méthodes pour repérer ce qui se recoupait et ce qui se contredisait.
+J'ai rassemblé les enseignements des trois méthodes pour repérer ce qui se recoupait et ce qui se contredisait.
 
-{petit} *Les analyses ont été relues avec le lead designer, pour limiter les biais d’un seul regard.*
+{petit} *Les analyses ont été relues avec le lead designer, pour limiter les biais d'un seul regard.*
 
 ---
 
 **Ce que le croisement a révélé :**
 
-Un **[autre outil]{dark}** répondait déjà au besoin, et plusieurs fonctionnalités concernées ne fonctionnaient pas correctement. Les utilisateurs n’avaient donc aucune raison de changer leurs habitudes.
+Un **[autre outil]{dark}** répondait déjà au besoin, et plusieurs fonctionnalités concernées ne fonctionnaient pas correctement. Les utilisateurs n'avaient donc aucune raison de changer leurs habitudes.
 
-L’équipe produit s’appuyait sur un recueil des besoins ancien, et d’autres fonctionnalités passaient en priorité. Celle-ci n’avait donc pas évolué avec les usages.
+L'équipe produit s'appuyait sur un recueil des besoins ancien, et d'autres fonctionnalités passaient en priorité. Celle-ci n'avait donc pas évolué avec les usages.
 
 {petit} *Les détails du projet restent confidentiels.*
 
 ## Ce que cela a apporté
 
-Ces enseignements ont été traduits en maquettes puis en prototypes sur Figma (des versions dessinées puis cliquables de l’interface), et **[validés par les utilisateurs]{dark}**.
+Ces enseignements ont été traduits en maquettes puis en prototypes sur Figma (des versions dessinées puis cliquables de l'interface), et **[validés par les utilisateurs]{dark}**.
 
 ||
 
@@ -143,4 +143,4 @@ Ces enseignements ont été traduits en maquettes puis en prototypes sur Figma (
 
 ---
 
-{petit} *La solution a été mise en ligne après mon départ : je n’ai donc pas pu en mesurer l’impact.*
+{petit} *La solution a été mise en ligne après mon départ : je n'ai donc pas pu en mesurer l'impact.*

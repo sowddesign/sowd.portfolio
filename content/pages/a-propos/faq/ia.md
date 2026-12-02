@@ -1,6 +1,6 @@
 ---
 numero: 8
-question: Comment est utilisée l’**IA**, tout au long de la démarche?
+question: Comment est utilisée l'**IA**, tout au long de la démarche ?
 double: yes
 ---
 

@@ -18,9 +18,9 @@ lien: /projects/portfolio
 
 #### Le projet
 
-[sowd](/projects/portfolio) est le nom de mon studio. J’ai conçu son portfolio comme une commande client, en appliquant la démarche présentée dans ces fiches.
+[sowd](/projects/portfolio) est le nom de mon studio. J'ai conçu son portfolio comme une commande client, en appliquant la démarche présentée dans ces fiches.
 
-Il a été pensé pour expliquer mon métier à tout le monde, y compris à ceux qui ne travaillent pas dans le design. Chaque méthode est d’abord définie simplement, puis illustrée par un projet concret : un recruteur y comprend ce que je fais, un designer y retrouve comment je le fais, et un futur client y voit comment je mènerais son projet.
+Il a été pensé pour expliquer mon métier à tout le monde, y compris à ceux qui ne travaillent pas dans le design. Chaque méthode est d'abord définie simplement, puis illustrée par un projet concret : un recruteur y comprend ce que je fais, un designer y retrouve comment je le fais, et un futur client y voit comment je mènerais son projet.
 
 ---
 

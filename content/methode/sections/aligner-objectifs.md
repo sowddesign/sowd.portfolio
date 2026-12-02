@@ -36,14 +36,14 @@ image_textes:
     desktop: { x: 87.2, y: 28.5, rotation: -13.0 }
     mobile: { x: 88.3, y: 36.9 }
 
-# « En quelques mots » : une ligne par paragraphe ; ligne vide = nouveau groupe (plus d’espace).
+# « En quelques mots » : une ligne par paragraphe ; ligne vide = nouveau groupe (plus d'espace).
 # *texte* = italique.
 definition: |
-  Aligner les objectifs consiste à vérifier que les objectifs des utilisateurs (tâches, besoins, émotions) et ceux de l’entreprise (ventes, fidélisation, coûts, image) sont pris en compte de façon cohérente dans la conception.
+  Aligner les objectifs consiste à vérifier que les objectifs des utilisateurs (tâches, besoins, émotions) et ceux de l'entreprise (ventes, fidélisation, coûts, image) sont pris en compte de façon cohérente dans la conception.
 
   Cela permet de clarifier le « **[pourquoi]{dark}** » de chaque côté, puis de vérifier que les solutions proposées servent **[les deux]{dark}**.
 
-  *Elle fait le lien entre la phase Définir, où l’on précise le problème à résoudre, et la phase Développer, où l’on imagine des solutions.*
+  *Elle fait le lien entre la phase Définir, où l'on précise le problème à résoudre, et la phase Développer, où l'on imagine des solutions.*
 
 # Projet cité : nom du fichier dans content/methode/projets/ (introduction au projet et bouton vers le projet)
 projet: c-media
@@ -59,25 +59,25 @@ projet: c-media
 
 ## Évolution demandée par la direction
 
-Lors de mon alternance chez [C-Media](/projects/c-media), j’ai travaillé sur une fonctionnalité demandée par la **[direction]{dark}**.
+Lors de mon alternance chez [C-Media](/projects/c-media), j'ai travaillé sur une fonctionnalité demandée par la **[direction]{dark}**.
 
 ---
 
-Avec le lead designer, nous avons confronté cette demande aux besoins des promoteurs (les équipes terrain qui utilisent l’application mobile sur laquelle nous travaillions).
+Avec le lead designer, nous avons confronté cette demande aux besoins des promoteurs (les équipes terrain qui utilisent l'application mobile sur laquelle nous travaillions).
 
-L’objectif : concevoir une solution utile à l’entreprise comme à eux, plutôt qu’une contrainte imposée.
+L'objectif : concevoir une solution utile à l'entreprise comme à eux, plutôt qu'une contrainte imposée.
 
 ## Problème
 
-L’idée initiale répondait à un objectif de productivité. Elle risquait pourtant de **[surcharger]{dark}** les promoteurs et de transformer un outil utile en charge supplémentaire.
+L'idée initiale répondait à un objectif de productivité. Elle risquait pourtant de **[surcharger]{dark}** les promoteurs et de transformer un outil utile en charge supplémentaire.
 
-Or, leurs besoins portaient sur la rapidité d’exécution, l’adaptation permanente au contexte et la capacité à ne pas perdre d’informations importantes.
+Or, leurs besoins portaient sur la rapidité d'exécution, l'adaptation permanente au contexte et la capacité à ne pas perdre d'informations importantes.
 
 ||
 
 ![Une promotrice consulte une liste de tâches sur son téléphone en magasin](probleme.webp){sans cadre}
 
-## Méthode d’alignement
+## Méthode d'alignement
 
 ![Trois personnes organisent des idées sur un tableau pendant un atelier](methode-alignement.webp){sans cadre}
 
@@ -85,17 +85,17 @@ Or, leurs besoins portaient sur la rapidité d’exécution, l’adaptation perm
 
 **Trois leviers ont été mobilisés :**
 
-1. Un atelier d’idéation, une séance collective pour imaginer des solutions
-2. Une présentation orientée utilisateurs auprès de la direction
-3. Un prototype testé auprès des promoteurs
+1. Un atelier d'idéation, une séance collective pour imaginer des solutions.
+2. Une présentation orientée utilisateurs auprès de la direction.
+3. Un prototype testé auprès des promoteurs.
 
 *Ils ont rendu visibles les usages, les frictions et les compromis nécessaires.*
 
 ## Arbitrage
 
-La solution conserve l’**[intention]{dark}** de la direction, mais repense la façon dont les informations sont collectées et restituées.
+La solution conserve l'**[intention]{dark}** de la direction, mais repense la façon dont les informations sont collectées et restituées.
 
-Elle fournit à l’entreprise les données dont elle a besoin, tout en apportant une fonctionnalité réellement utile au quotidien des promoteurs.
+Elle fournit à l'entreprise les données dont elle a besoin, tout en apportant une fonctionnalité réellement utile au quotidien des promoteurs.
 
 {petit} *Les détails du projet restent confidentiels.*
 
@@ -105,9 +105,9 @@ Elle fournit à l’entreprise les données dont elle a besoin, tout en apportan
 
 ## Ce que cela a apporté
 
-Les tests utilisateurs ont validé l’approche, et la direction a retenu plusieurs fonctionnalités issues de cette phase d’alignement.
+Les tests utilisateurs ont validé l'approche, et la direction a retenu plusieurs fonctionnalités issues de cette phase d'alignement.
 
-*Le recadrage a été accepté grâce à des **[preuves d’usage]{dark}** plutôt qu’à un débat d’opinions.*
+*Le recadrage a été accepté grâce à des **[preuves d'usage]{dark}** plutôt qu'à un débat d'opinions.*
 
 ---
 

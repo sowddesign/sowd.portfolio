@@ -72,7 +72,7 @@ export function SectionDemarcheUX({ id, className = "" }: SectionDemarcheUXProps
 
       {/* Schéma : trait vertical au centre, sous le visuel (desktop et tablette, hauteur de la scène). */}
       <div className="relative tablet:px-lg">
-        {/* Même boîte que la scène de doubleFlower (format de la maquette, 720 de haut au plus). */}
+        {/* Même boîte que la scène de doubleFlower (format de la maquette, hauteur d'écran sous l'en-tête au plus). */}
         <div
           aria-hidden
           className="absolute inset-x-lg top-0 hidden max-h-(--double-flower-height) tablet:block"

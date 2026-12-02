@@ -33,14 +33,14 @@ image_textes:
     desktop: { x: 37.4, y: 23.0, rotation: -5.1 }
     mobile: { x: 37.5, y: 23.6, rotation: -5.1 }
 
-# « En quelques mots » : une ligne par paragraphe ; ligne vide = nouveau groupe (plus d’espace).
+# « En quelques mots » : une ligne par paragraphe ; ligne vide = nouveau groupe (plus d'espace).
 # *texte* = italique.
 definition: |
-  Les tests utilisateurs consistent à confier des tâches réalistes à des utilisateurs, si possible représentatifs de la cible. Pendant qu’ils les réalisent, l’équipe observe leurs comportements et leurs difficultés, et recueille leurs commentaires.
+  Les tests utilisateurs consistent à confier des tâches réalistes à des utilisateurs, si possible représentatifs de la cible. Pendant qu'ils les réalisent, l'équipe observe leurs comportements et leurs difficultés, et recueille leurs commentaires.
 
-  L’objectif n’est pas d’évaluer l’utilisateur, mais de **[tester l’interface]{dark}** et le concept. Cette démarche permet de découvrir des problèmes concrets et d’identifier des améliorations possibles, avant ou pendant le développement.
+  L'objectif n'est pas d'évaluer l'utilisateur, mais de **[tester l'interface]{dark}** et le concept. Cette démarche permet de découvrir des problèmes concrets et d'identifier des améliorations possibles, avant ou pendant le développement.
 
-  *Ils font le lien entre la phase Développer, où l’on imagine des solutions, et la phase Livrer, où l’on finalise la solution.*
+  *Ils font le lien entre la phase Développer, où l'on imagine des solutions, et la phase Livrer, où l'on finalise la solution.*
 
 # Projet cité : nom du fichier dans content/methode/projets/ (introduction au projet et bouton vers le projet)
 projet: c-media
@@ -58,7 +58,7 @@ projet: c-media
 
 ## Tester avec les promoteurs
 
-Lors de mon alternance chez [C-Media](/projects/c-media), j’ai organisé à plusieurs reprises des tests utilisateurs auprès des **[promoteurs]{dark}**, les équipes terrain qui utilisent l’application mobile. Les tests portaient principalement sur des prototypes Figma.
+Lors de mon alternance chez [C-Media](/projects/c-media), j'ai organisé à plusieurs reprises des tests utilisateurs auprès des **[promoteurs]{dark}**, les équipes terrain qui utilisent l'application mobile. Les tests portaient principalement sur des prototypes Figma.
 
 {petit} *Les détails du projet restent confidentiels : cette fiche présente uniquement la démarche.*
 
@@ -76,12 +76,12 @@ Lors de mon alternance chez [C-Media](/projects/c-media), j’ai organisé à pl
 
 ||
 
-4. Préparer les tâches que l’utilisateur devra réaliser.
+4. Préparer les tâches que l'utilisateur devra réaliser.
 
 ---
 
 5. Définir des **[critères de réussite]{dark}** : parcours réussi ou non, erreurs, temps, difficulté ressentie.
-6. Préparer le support de test : wireframe ou prototype selon l’avancement du projet (ici, des prototypes Figma).
+6. Préparer le support de test : wireframe ou prototype selon l'avancement du projet (ici, des prototypes Figma).
 
 ||
 
@@ -89,15 +89,15 @@ Lors de mon alternance chez [C-Media](/projects/c-media), j’ai organisé à pl
 
 ## Pendant le test
 
-Pendant le test, j’invite toujours les participants à penser à voix haute : expliquer leurs actions et leurs impressions.
+Pendant le test, j'invite toujours les participants à penser à voix haute : expliquer leurs actions et leurs impressions.
 
-J’observe **[sans guider]{dark}** : une fois l’application en ligne, personne ne sera à côté d’eux pour leur expliquer.
+J'observe **[sans guider]{dark}** : une fois l'application en ligne, personne ne sera à côté d'eux pour leur expliquer.
 
-*L’objectif est de prendre un maximum de notes, sur les comportements observés comme sur les phrases prononcées.*
+*L'objectif est de prendre un maximum de notes, sur les comportements observés comme sur les phrases prononcées.*
 
 ||
 
-![Une utilisatrice teste un prototype sur son téléphone pendant qu’un designer prend des notes](pendant-le-test.webp){sans cadre}
+![Une utilisatrice teste un prototype sur son téléphone pendant qu'un designer prend des notes](pendant-le-test.webp){sans cadre}
 
 ## Après le test
 
@@ -109,4 +109,4 @@ Une fois les tests terminés, je rédige un compte rendu. Il structure un argume
 
 ## Ce que cela a apporté
 
-Les tests ont permis de corriger les prototypes avant le développement, et d’appuyer les choix de design sur des **[observations concrètes]{dark}** plutôt que sur des opinions, notamment face à la direction.
+Les tests ont permis de corriger les prototypes avant le développement, et d'appuyer les choix de design sur des **[observations concrètes]{dark}** plutôt que sur des opinions, notamment face à la direction.

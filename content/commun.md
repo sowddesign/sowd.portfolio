@@ -50,7 +50,7 @@ visuel_remettre_noir: Remettre les logos en noir
 visuel_recommencer: Recommencer
 visuel_bien_joue: Bien joué ! Recommencer
 # Bouton pinceau sous « Recommencer » (tout coloré ou révélé) : ouvre l'éditeur de dessin (lecteur d'écran)
-visuel_editeur: Ouvrir l’éditeur de dessin
+visuel_editeur: Ouvrir l'éditeur de dessin
 
 # Bas du pied de page
 pied_signature: sowd.design
@@ -64,7 +64,7 @@ tuile_voir_projet: Voir le projet
 tuile_bientot: Bientôt disponible
 
 # Section en bas des pages projet
-autres_projets_titre: D’autres projets
+autres_projets_titre: "D'autres projets :"
 
 # Tableau questions / réponses : ligne de titre (« Réponse : » n'apparaît qu'à partir de la tablette)
 infos_numero: N°
@@ -126,9 +126,9 @@ video_fermer: Quitter le plein écran
 
 # Extraits audio (pages de la méthode) : boutons et barre, lus par les lecteurs d'écran
 # (texte au curseur et volume : ceux de la vidéo)
-audio_lecture: Écouter l’extrait
-audio_pause: Mettre l’extrait en pause
-audio_progression: Progression de l’extrait
+audio_lecture: Écouter l'extrait
+audio_pause: Mettre l'extrait en pause
+audio_progression: Progression de l'extrait
 
 # Chargement du site : barre de progression, lue par les lecteurs d'écran
 chargement_progression: Chargement du site
@@ -142,21 +142,21 @@ double_developper: développer
 double_livrer: livrer
 # Textes de chaque étape ; [mot]{brand} met un mot en couleur ; retour à la ligne : écrire le texte après « | » sur plusieurs lignes (comme double_texte_diamants)
 double_texte_diamants: |
-  Le [Double Diamant]{brand} me permet de partir d’un problème pour mieux comprendre les besoins des utilisateurs, puis de tester plusieurs pistes avant de livrer une solution qui y répond.
+  Le [Double Diamant]{brand} me permet de partir d'un problème pour mieux comprendre les besoins des utilisateurs, puis de tester plusieurs pistes avant de livrer une solution qui y répond.
 double_texte_probleme: |
   [Comprendre le problème]{brand} : 
-  Je pars d’une question large. Ce que j’apprends auprès des utilisateur m’aide à préciser le problème."
-double_texte_01: "J’écoute les utilisateurs et je les observe pour comprendre ce qu’ils essaient de faire, ce qui les freine et ce dont ils ont [besoin]{brand}."
-double_texte_02: "Je regarde les problèmes récurrent ou ce qui gêne le plus les utilisateurs. À partir de là, je [précise le problème]{brand} à résoudre en priorité."
+  Je pars d'une question large. Ce que j'apprends auprès des utilisateurs m'aide à préciser le problème.
+double_texte_01: "J'écoute les utilisateurs et je les observe pour comprendre ce qu'ils essaient de faire, ce qui les freine et ce dont ils ont [besoin]{brand}."
+double_texte_02: "Je regarde les problèmes récurrents ou ce qui gêne le plus les utilisateurs. À partir de là, je [précise le problème]{brand} à résoudre en priorité."
 double_texte_solution: |
   [Concevoir la solution]{brand} : 
   Je teste plusieurs pistes avant de livrer une solution qui répond aux besoins des utilisateurs.
-double_texte_03: "Je crée des [versions simples]{brand} de mes idées pour que les utilisateurs puissent les essayer. Leurs [retours]{brand} m’aident à retenir la piste la plus utile."
-double_texte_04: "Je finalise la solution retenue et je vérifie qu’elle répond aux [besoins de départ]{brand} avant de la mettre à disposition."
-# Mobile et écran tactile : consigne, boutons et indicateur d’étapes
+double_texte_03: "Je crée des [versions simples]{brand} de mes idées pour que les utilisateurs puissent les essayer. Leurs [retours]{brand} m'aident à retenir la piste la plus utile."
+double_texte_04: "Je finalise la solution retenue et je vérifie qu'elle répond aux [besoins de départ]{brand} avant de la mettre à disposition."
+# Mobile et écran tactile : consigne, boutons et indicateur d'étapes
 double_consigne: appuie sur un tournesol
 double_commencer: Découvrir
-double_redecouvrir: Re-découvrir
+double_redecouvrir: Redécouvrir
 double_revenir_debut: Revenir au début
 double_etape_precedente: Étape précédente
 double_etape_suivante: Étape suivante
@@ -176,16 +176,16 @@ methode_suivante: suivante
 methode_ouvrir: Ouvrir
 methode_fermer: Fermer
 # Image cliquable (lue par les lecteurs d'écran, suivie de la description de l'image)
-methode_agrandir: Agrandir l’image
+methode_agrandir: Agrandir l'image
 # Image agrandie : bouton de fermeture (lu par les lecteurs d'écran)
-methode_image_fermer: Fermer l’image agrandie
+methode_image_fermer: Fermer l'image agrandie
 # Menu des étapes : compteur d'étapes terminées (en affichage réduit, lu seulement par les lecteurs d'écran)
-methode_terminees: Terminés
+methode_terminees: Terminées
 # Tuile « Bonus » qui remplace le compteur quand toutes les pages de l'étape sont lues : numéro, puis texte
 methode_bonus: Bonus
 methode_bonus_texte: Lecture complétée
 # Page bonus : premier bouton sous l'image (le second reprend methode_etape_suivante), puis son adresse
-methode_bonus_page_secrete: Accéder à l’éditeur
+methode_bonus_page_secrete: Accéder à l'éditeur
 # Texte court du bouton, quand le texte ne tient pas sur une ligne (comme les autres pages de la méthode)
 methode_bonus_page_secrete_court: Éditeur
 # Adresse : la page secrète, éditeur de dessin ouvert directement (#editeur)
@@ -193,5 +193,5 @@ methode_bonus_page_secrete_lien: /page-secrete#editeur
 # Bouton de téléchargement dans l'image (image haute qualité) : texte accessible et texte au curseur
 methode_bonus_telecharger: Télécharger
 # Légende sous l'image, sans lien
-methode_bonus_legende: Réalisé par Tom Lamy avec l’éditeur sowd.
+methode_bonus_legende: Réalisé par Tom Lamy avec l'éditeur sowd.
 ---

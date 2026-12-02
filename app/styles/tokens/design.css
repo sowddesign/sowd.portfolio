@@ -121,7 +121,9 @@
   --double-flower-shadow-complete: drop-shadow(3px 3px 2px #00000080) drop-shadow(8px 6px 4px #00000066);
   --double-flower-shadow-half: drop-shadow(-3px -3px 2px #00000080) drop-shadow(-8px -6px 4px #00000066)
     drop-shadow(3px 3px 2px #00000080) drop-shadow(8px 6px 4px #00000066);
-  --double-flower-height: 45rem; /* 720 : hauteur fixe du composant desktop et tablette (décision, Figma 721,33) */
+  /* Hauteur max. du composant desktop et tablette : grandit avec l'écran, sans dépasser la hauteur visible sous
+     l'en-tête du site, pour que tout reste visible au survol sans défiler (demande de l'utilisateur ; ancien plafond 720). */
+  --double-flower-height: calc(100svh - var(--page-header-height, 0px));
   --double-flower-mobile-scene-height: 32.1875rem; /* 515 : hauteur fixe de la scène mobile dans Figma (sans variable) */
   --double-flower-step-dot: var(--spacing-xs); /* mobile : pastilles de l'indicateur d'étapes, 8 comme le guide de l'éditeur (essai, choix de l'utilisateur) */
   --double-flower-credit-height: 3.25rem; /* 52 : hauteur fixe du copyright desktop dans Figma (sans variable) */
@@ -447,8 +449,9 @@
   --nav-side-tile-drop-jump: 18px; /* hauteur du saut au-dessus de la ligne droite */
   --nav-side-tile-drop-size: 4px; /* diamètre de la tête de la goutte */
 
-  /* methodeContainer — hauteur fixe en desktop et tablette (Figma 830, sans variable, voulue par l'utilisateur). */
-  --methode-container-height: 51.875rem; /* 830 */
+  /* methodeContainer — hauteur en desktop et tablette : l'écran sous l'en-tête du site, en-tête compris le conteneur
+     remplit l'écran (demande de l'utilisateur ; Figma 830 fixe, ancienne valeur). */
+  --methode-container-height: calc(100svh - var(--page-header-height, 0px));
   /* Texte courant des pages de la méthode : 71 caractères par ligne au plus (demande de l'utilisateur, sans variable
      Figma). Largeur moyenne mesurée d'un caractère du texte body : 0,464 × sa taille → 71 × 0,464 ≈ 33. */
   --methode-text-max-width: calc(33 * var(--typography-size-body));
@@ -507,9 +510,48 @@
   --project-flash-legend-swatch: var(--p-number-80);
   /* Page Flash Invaders — largeur de la vidéo du prototype (choix de l'utilisateur : ≈ 270 × 580). */
   --project-flash-video-width: 16.875rem; /* 270 */
+  /* Page d'essai FlashinvadersBis (Figma 6412:6049) — image des entretiens : reste à spacing/lg sous l'en-tête du site et
+     l'en-tête de phase bloqué (hauteur publiée par la page) pendant le défilement, et s'en rapproche jusqu'à ×1,5
+     (choix de l'utilisateur). */
+  --project-flash-sticky-top: calc(var(--page-header-height, 0px) + var(--project-flash-step-height, 0px) + var(--spacing-lg));
+  --project-flash-zoom-max: 1.5;
+  /* Place visible sous l'en-tête du site et l'en-tête de phase bloqué, marges spacing/lg : hauteur maximale du carrousel
+     des écrans de l'audit et du questionnaire intégré (demande de l'utilisateur). */
+  --project-flash-visible-height: calc(100svh - var(--page-header-height, 0px) - var(--project-flash-step-height, 0px) - 2 * var(--spacing-lg));
+  /* Benchmark : proportions de l'image des quatre écrans (1920 × 969 px). */
+  --project-flash-benchmark-image-ratio: 1920 / 969;
+  /* Développer et Livrer (page d'essai FlashinvadersBis) : proportions des cadres médias Figma (6458:8809). */
+  --project-flash-wireframe-ratio: 671.5 / 649;
+  --project-flash-design-system-ratio: 671.5 / 377.72;
+  --project-flash-prototype-ratio: 671.5 / 537;
+  --project-flash-presentation-ratio: 671.5 / 332; /* cadre 380 moins ses marges spacing/lg */
+  --project-flash-board-height: 36.6875rem; /* 587, hauteur fixe du tableau de l'arborescence (sans variable Figma) */
+  /* Persona (Figma 6424:6819) : largeur des boutons Principal / Secondaire (120), des libellés Âge, Études… (80) et écart
+     entre ces lignes (10), valeurs Figma sans variable. */
+  --project-flash-persona-button-width: var(--p-number-120);
+  --project-flash-persona-label-width: var(--p-number-80);
+  --project-flash-persona-info-gap: 0.625rem; /* 10 */
+  /* User journey (Figma 6424:5697) : colonnes de 180 et trait de la courbe de 2, sans variable. Les rangées de cases
+     prennent la hauteur de leur texte ; la rangée des émotions prend la place qui reste à l'écran, 160 au plus (Figma),
+     émojis icon/lg comme Figma (option A, en test, choix de l'utilisateur). Hauteur du bloc bloqué, titre compris. */
+  --project-flash-journey-column: 11.25rem; /* 180 */
+  --project-flash-journey-emotion-height: 10rem; /* 160 */
+  --project-flash-journey-height: calc(100svh - var(--project-flash-journey-top));
+  --project-flash-journey-curve-width: var(--p-number-2);
+  /* Bloqué sous l'en-tête du site et l'en-tête de phase pendant le défilement horizontal. */
+  --project-flash-journey-top: calc(var(--page-header-height, 0px) + var(--project-flash-step-height, 0px));
+  /* Défilement vertical sans glissement, au début et à la fin du bloc bloqué : 1/4 d'écran (choix de l'utilisateur). */
+  --project-flash-journey-pause: 25svh;
+  /* Apparition des étapes (valeurs d'essai) : fondu et remontée, cases décalées l'une après l'autre. */
+  --project-flash-journey-reveal-duration: var(--motion-duration-base);
+  --project-flash-journey-reveal-stagger: var(--motion-duration-fast);
+  --project-flash-journey-reveal-offset: var(--spacing-sm);
 
   /* Pages projet — images des projets en 4 colonnes : pas plus larges que dans la maquette (Figma 684), demande de l'utilisateur. */
   --project-image-max-width: 42.75rem; /* 684 */
+  /* Page C-Média — images de « Mon intervention » en desktop : même hauteur pour toutes, largeur de la colonne
+     (choix de l'utilisateur : 240, sans variable Figma). */
+  --project-intervention-image-height: 15rem; /* 240 */
 
   /* projetHubContainer « autres » — hauteur de la carte (Figma 230, sans variable). */
   --projet-hub-autres-height: 14.375rem; /* 230 */

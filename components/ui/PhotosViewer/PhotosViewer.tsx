@@ -27,6 +27,8 @@ import type { Photo } from "../Photos";
  *
  * Calques Figma : photo (object-cover) puis voile extra/backgroundColor/hoverVisual/screeneffect, sans coins arrondis.
  * Pour des coins arrondis, le conteneur parent les applique avec overflow-clip : il recadre les photos.
+ * Réutilisé pour les écrans d'application d'une page projet (page FlashinvadersBis, demande de l'utilisateur : même
+ * animation) : fit="contain" (Figma « Fit »), sans voile (screenEffect={false}) et textes propres (labels).
  */
 
 export type PhotosViewerProps = {
@@ -39,6 +41,14 @@ export type PhotosViewerProps = {
   onChange?: (index: number) => void;
   /** Attribut sizes de next/image, selon la largeur du conteneur. */
   sizes?: string;
+  /** cover : la photo couvre le cadre (par défaut) · contain : l'image entière dans le cadre (Figma « Fit »). */
+  fit?: "cover" | "contain";
+  /** Qualité next/image (75 ou 90, voir next.config) ; 90 pour les images avec du texte fin. */
+  quality?: 75 | 90;
+  /** Voile extra/backgroundColor/hoverVisual/screeneffect sur la photo (par défaut). */
+  screenEffect?: boolean;
+  /** Textes des chevrons (libellé accessible et curseur) ; par défaut, ceux des photos (content/commun.md). */
+  labels?: { previous: string; next: string; cursorPrevious: string; cursorNext: string };
   className?: string;
 };
 
@@ -47,7 +57,25 @@ const SWIPE_THRESHOLD = 0.2;
 
 const slide = "transition-[translate] duration-(--motion-duration-base) ease-(--motion-ease-out) motion-reduce:transition-none";
 
-export function PhotosViewer({ photos, start = 0, onClose, onChange, sizes = "100vw", className = "" }: PhotosViewerProps) {
+const photoLabels = {
+  previous: commun.photos_precedente,
+  next: commun.photos_suivante,
+  cursorPrevious: commun.curseur_photos_precedente,
+  cursorNext: commun.curseur_photos_suivante,
+};
+
+export function PhotosViewer({
+  photos,
+  start = 0,
+  onClose,
+  onChange,
+  sizes = "100vw",
+  fit = "cover",
+  quality = 75,
+  screenEffect = true,
+  labels = photoLabels,
+  className = "",
+}: PhotosViewerProps) {
   const count = photos.length;
   /** Position dans la piste : 0 = copie de la dernière, 1 à count = photos, count + 1 = copie de la première. */
   const [position, setPosition] = useState(start + 1);
@@ -184,25 +212,25 @@ export function PhotosViewer({ photos, start = 0, onClose, onChange, sizes = "10
             aria-hidden={i !== shown}
             className="relative h-full w-full shrink-0"
           >
-            <Image src={photo.src} alt={photo.description} fill sizes={sizes} draggable={false} className="object-cover select-none" />
+            <Image src={photo.src} alt={photo.description} fill sizes={sizes} quality={quality} draggable={false} className={`${fit === "contain" ? "object-contain" : "object-cover"} select-none`} />
           </div>
         ))}
       </div>
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-extra-screeneffect" />
+      {screenEffect && <div aria-hidden className="pointer-events-none absolute inset-0 bg-extra-screeneffect" />}
 
       <div className="relative flex w-full items-center justify-between">
         <IconButton
           icon="CaretLeft"
-          label={commun.photos_precedente}
-          cursorLabel={commun.curseur_photos_precedente}
+          label={labels.previous}
+          cursorLabel={labels.cursorPrevious}
           variant="tertiary"
           color={buttonColor}
           onClick={() => go(-1)}
         />
         <IconButton
           icon="CaretRight"
-          label={commun.photos_suivante}
-          cursorLabel={commun.curseur_photos_suivante}
+          label={labels.next}
+          cursorLabel={labels.cursorNext}
           variant="tertiary"
           color={buttonColor}
           onClick={() => go(1)}

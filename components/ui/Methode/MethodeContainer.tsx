@@ -57,6 +57,8 @@ import { readingServerSnapshot, readingSnapshot, saveReading, subscribeReading }
  *   Mobile : la page Bonus s'ouvre sous la tuile, comme les autres pages (choix de l'utilisateur).
  * Progression de lecture : gardée par page (la plus grande valeur atteinte), affichée dans les tuiles,
  *   et gardée entre les visites (localStorage, demande de l'utilisateur ; pas l'intro, qui reste par visite).
+ * Lien vers l'introduction d'une étape : /?methode=<intro> (nom du fichier dans content/methode/intros/, ex. definir),
+ *   même défilement doux jusqu'au conteneur (desktop) ou jusqu'à la ligne de l'étape (mobile).
  * Lien vers une page de la méthode depuis une autre page du site : /?methode=<nom de la page>
  *   (nom du fichier dans content/methode/sections/, ex. design-system). L'étape et la page s'ouvrent dès l'arrivée,
  *   puis un seul défilement doux mène à la page ouverte (desktop : haut du conteneur sous l'en-tête ; mobile :
@@ -69,7 +71,7 @@ export { methodeHref } from "./methode-href";
 /** Page visée par l'adresse (?methode=…) : ouverte (étape, page) à l'image suivante, une fois l'affichage
     desktop ou mobile choisi (l'autre affichage, monté un instant, est annulé).
     Renvoie un repère levé au moment de cette ouverture (à baisser par qui le lit). */
-function useLinkedPage(steps: MethodeStep[], openPage: (step: number, page: number) => void) {
+function useLinkedPage(steps: MethodeStep[], openPage: (step: number, page: number | null) => void) {
   const linked = useRef(false);
   const openRef = useRef(openPage);
   useLayoutEffect(() => {
@@ -78,9 +80,10 @@ function useLinkedPage(steps: MethodeStep[], openPage: (step: number, page: numb
   useEffect(() => {
     const slug = new URLSearchParams(window.location.search).get("methode");
     if (!slug) return;
-    const step = steps.findIndex((item) => item.pages.some((page) => page.slug === slug));
+    const intro = steps.findIndex((item) => item.introSlug === slug);
+    const step = intro >= 0 ? intro : steps.findIndex((item) => item.pages.some((page) => page.slug === slug));
     if (step < 0) return;
-    const page = steps[step].pages.findIndex((item) => item.slug === slug);
+    const page = intro >= 0 ? null : steps[step].pages.findIndex((item) => item.slug === slug);
     const frame = requestAnimationFrame(() => {
       linked.current = true;
       openRef.current(step, page);
@@ -255,6 +258,12 @@ function MethodeContainerDesktop({ steps, className }: MethodeContainerProps) {
   useLinkedPage(steps, (stepIndex, pageIndex) => {
     setCurrent(stepIndex);
     setSelected(pageIndex);
+    /* Introduction visée par l'adresse : défilement doux jusqu'au haut du conteneur, sous l'en-tête du site. */
+    const root = rootRef.current;
+    if (pageIndex !== null || !root) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const top = root.getBoundingClientRect().top + window.scrollY - cssNumber("--page-header-height");
+    window.scrollTo({ top, behavior: reduce ? "instant" : "smooth" });
   });
   useAddressSync(page?.slug ?? null);
   const next = () => {
@@ -439,7 +448,10 @@ function MethodeContainerMobile({ steps, className }: MethodeContainerProps) {
     if (selected === null && !bonusOpen) {
       /* Tuile refermée ou autre étape ouverte : retour au choix de la page, la ligne de l'étape sous l'en-tête du site
          (demande de l'utilisateur). */
-      const block = backToRowRef.current ? rowRef.current?.parentElement : null;
+      /* Introduction visée par l'adresse (smoothNextRef) : même retour, en défilement doux. */
+      const linked = smoothNextRef.current;
+      smoothNextRef.current = false;
+      const block = backToRowRef.current || linked ? rowRef.current?.parentElement : null;
       backToRowRef.current = false;
       instantNextRef.current = false;
       const root = rootRef.current;
@@ -447,7 +459,7 @@ function MethodeContainerMobile({ steps, className }: MethodeContainerProps) {
       if (block) {
         window.scrollTo({
           top: block.getBoundingClientRect().top + window.scrollY - cssNumber("--page-header-height"),
-          behavior: "instant",
+          behavior: linked && !window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "instant",
         });
       }
       return;

@@ -166,6 +166,8 @@ export type MethodeStep = {
   number: string;
   title: string;
   description: string;
+  /** Nom du fichier de l'introduction (content/methode/intros/<introSlug>.md) : lien /?methode=<introSlug>. */
+  introSlug: string;
   intro: MethodeIntroContent | null;
   /** Page « Bonus », null si l'introduction n'a pas de clés fin_*. */
   finish: MethodeFinishContent | null;
@@ -736,6 +738,7 @@ async function loadMethode(version: number): Promise<MethodeStep[]> {
         number: number(i),
         title,
         description,
+        introSlug: intro,
         intro: existsSync(path.join(METHODE_DIR, "intros", `${intro}.md`)) ? getMethodeIntro(intro) : null,
         finish: existsSync(path.join(METHODE_DIR, "intros", `${intro}.md`)) ? getMethodeFinish(intro, number(i), title) : null,
         pages,

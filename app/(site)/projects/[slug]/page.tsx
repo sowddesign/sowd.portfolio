@@ -17,6 +17,11 @@ import { FlashInvadersContent } from "./FlashInvadersContent";
  * reste commun à tous les projets ; sans maquette de chargement, rien ne s'affiche en attendant.
  */
 
+/** Espacement au-dessus de « D'autres projets » propre à un projet (Flash Invaders : spacing/xxl, demande de l'utilisateur). */
+const OTHERS_CLASS: Record<string, string> = {
+  flashinvaders: "pt-xxl!",
+};
+
 /** Contenu de page par projet (nom du dossier dans content/projects/). */
 const CONTENTS: Record<string, ComponentType> = {
   "c-media": CMediaContent,
@@ -48,6 +53,7 @@ async function ProjectBody({ params }: { params: PageProps<"/projects/[slug]">["
             </div>
           </ImageLightboxGroup>
           <OthersProjects
+            className={OTHERS_CLASS[slug]}
             currentSlug={slug}
             projects={projects.map(({ slug, title, year, image, imageFocus, href, isNew, available }) => ({ slug, title, year, image, imageFocus, href, isNew, available }))}
           />

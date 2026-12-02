@@ -30,9 +30,9 @@ image_textes:
     desktop: { x: 39.2, y: 18.5, rotation: -9.2 }
     mobile: { x: 40.5, y: 17.2, rotation: -9.2 }
 
-# « En quelques mots » : une ligne par paragraphe ; ligne vide = nouveau groupe (plus d’espace)
+# « En quelques mots » : une ligne par paragraphe ; ligne vide = nouveau groupe (plus d'espace)
 definition: |
-  La problématique, ou question de recherche, formule de manière claire et délimitée le **[problème à résoudre]{dark}**. Elle fixe le cadre de la réflexion : ce que l’on cherche vraiment à comprendre ou à améliorer.
+  La problématique, ou question de recherche, formule de manière claire et délimitée le **[problème à résoudre]{dark}**. Elle fixe le cadre de la réflexion : ce que l'on cherche vraiment à comprendre ou à améliorer.
   Elle guide ensuite les choix de design qui en découlent.
 
 # Projet cité : nom du fichier dans content/methode/projets/ (introduction au projet et bouton vers le projet)
@@ -61,7 +61,7 @@ projet: souffle
 
 ## Du constat à la problématique
 
-Lors du projet Souffle, nous sommes partis d’un **[thème large]{dark}**, puis nous l’avons resserré étape par étape :
+Lors du projet Souffle, nous sommes partis d'un **[thème large]{dark}**, puis nous l'avons resserré étape par étape :
 
 ---
 
@@ -75,34 +75,34 @@ Lors du projet Souffle, nous sommes partis d’un **[thème large]{dark}**, puis
 {petit} *→ ils sont particulièrement exposés au burn-out.*
 
 4. **Le problème :**
-{petit} *→ l’épuisement professionnel.*
+{petit} *→ l'épuisement professionnel.*
 
 5. **La cause :**
 {petit} *→ la charge émotionnelle du métier, éprouvante et difficile à gérer.*
 
 ---
 
-*Chaque étape a resserré le cadre jusqu’à la problématique.*
+*Chaque étape a resserré le cadre jusqu'à la problématique.*
 
 ---
 
 #### La problématique :
 
-*« Comment prévenir l’épuisement professionnel des infirmiers et infirmières en psychiatrie face aux difficultés émotionnelles de leur travail ? »*
+*« Comment prévenir l'épuisement professionnel des infirmiers et infirmières en psychiatrie face aux difficultés émotionnelles de leur travail ? »*
 
-{petit} *J’ai participé à la formulation de la problématique, puis j’ai conçu l’interface et le prototype pour y répondre.*
+{petit} *J'ai participé à la formulation de la problématique, puis j'ai conçu l'interface et le prototype pour y répondre.*
 
 ## Ce que cela a apporté
 
-La problématique a orienté nos choix. Le verbe « **[prévenir]{dark}** » nous a menés vers des exercices à pratiquer au quotidien, plutôt que vers un accompagnement une fois l’épuisement installé.
+La problématique a orienté nos choix. Le verbe « **[prévenir]{dark}** » nous a menés vers des exercices à pratiquer au quotidien, plutôt que vers un accompagnement une fois l'épuisement installé.
 
 ---
 
-La cause étant émotionnelle, nous nous sommes appuyés sur la méthode ACT, qui apprend à **[accueillir]{dark}** ses émotions plutôt qu’à les éviter.
+La cause étant émotionnelle, nous nous sommes appuyés sur la méthode ACT, qui apprend à **[accueillir]{dark}** ses émotions plutôt qu'à les éviter.
 
 ---
 
-![Activité « Jouer avec ses pensées » de l’application Souffle](jouer-avec-ses-pensees.webp)
+![Activité « Jouer avec ses pensées » de l'application Souffle](jouer-avec-ses-pensees.webp)
 
 || bas
 

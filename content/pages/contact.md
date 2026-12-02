@@ -17,7 +17,7 @@ formulaire_titre: me contacter
 obligatoire_legende: "* : obligatoire"
 
 # Champs « au moins un » (voir obligatoire ci-dessous) : texte au-dessus, puis mot entre deux champs
-au_moins_un_texte: "Au moins l’un des deux est obligatoire :"
+au_moins_un_texte: "Au moins l'un des deux est obligatoire :"
 au_moins_un_separateur: et / ou
 
 # Champs du formulaire, dans l'ordre d'affichage (deux par ligne à partir de la tablette).
@@ -52,7 +52,7 @@ champs:
     type: email
     autocompletion: email
   - titre: Téléphone
-    details: Si tu préfères que je t’appelle
+    details: Si tu préfères que je t'appelle.
     obligatoire: au moins un
     icone: Phone
     type: telephone
@@ -66,7 +66,7 @@ objet_icone: ""
 
 # Zone du message (pleine largeur, au-dessus du bouton) : mêmes réglages que les champs
 message_titre: Ton message
-message_details: N’hésite pas à donner le plus de détails possible concernant ta demande, je réponds en général sous 48 h.
+message_details: N'hésite pas à donner le plus de détails possible concernant ta demande, je réponds en général sous 48 h.
 message_obligatoire: oui
 message_icone: ""
 
@@ -83,15 +83,15 @@ envoyer: Envoyer
 envoye: Message envoyé
 
 # Messages d'alerte qui sortent de sous le bouton pendant et après l'envoi
-alerte_envoi: Message en cours d’envoi.
+alerte_envoi: Message en cours d'envoi.
 alerte_envoye: Ton message a été correctement envoyé.
 # Échec : texte principal, puis petite ligne en italique dessous ("" = aucune).
 # Une adresse e-mail écrite dans ces textes devient un lien cliquable.
 # Échec : pas de connexion internet
-alerte_hors_ligne: Ton message n'a pas pu être envoyé en raison d’un problème de connexion.
+alerte_hors_ligne: Ton message n'a pas pu être envoyé en raison d'un problème de connexion.
 alerte_hors_ligne_details: N'oublie pas de copier ton message avant de rafraîchir la page.
 # Échec : toute autre erreur (service indisponible, envoi refusé…)
-alerte_echec: Ton message n'a pas pu être envoyé en raison d’un problème technique.
+alerte_echec: Ton message n'a pas pu être envoyé en raison d'un problème technique.
 alerte_echec_details: Tu peux me contacter directement via sowd.design@gmail.com.
 
 # Objet du mail que tu reçois

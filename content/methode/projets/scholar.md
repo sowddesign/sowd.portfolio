@@ -20,7 +20,7 @@ lien: /projects/scholar
 
 [Scholar](/projects/scholar) est une application mobile pour apprendre la typographie en 10 minutes par jour.
 
-Des cours et des exercices courts, chaque jour, pour progresser régulièrement, à la manière d’une veille graphique.
+Des cours et des exercices courts, chaque jour, pour progresser régulièrement, à la manière d'une veille graphique.
 
 ---
 

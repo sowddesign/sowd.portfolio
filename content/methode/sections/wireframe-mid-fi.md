@@ -7,7 +7,7 @@
 
 # Image d'en-tête : mots-clés (au survol ; en desktop, groupés deux par deux « a - b »)
 image_mots_cles:
-  - afiner
+  - affiner
   - tester
   - structure
   - piste
@@ -33,12 +33,12 @@ image_textes:
     desktop: { x: 39.7, y: 22.0 }
     mobile: { x: 36.8, y: 22.8 }
 
-# « En quelques mots » : une ligne par paragraphe ; ligne vide = nouveau groupe (plus d’espace).
+# « En quelques mots » : une ligne par paragraphe ; ligne vide = nouveau groupe (plus d'espace).
 # *texte* = italique.
 definition: |
   Un wireframe mid-fi, ou de **[moyenne fidélité]{dark}**, ajoute de la structure et du détail au croquis : des libellés réalistes, une hiérarchie affinée et des composants identifiés (les éléments réutilisables comme les boutons ou les menus). Il reste neutre graphiquement, sans couleurs ni visuels riches.
 
-  Il fait le lien entre l’exploration en basse fidélité, comme le wireframe papier, et les maquettes haute fidélité (proches du rendu final) ou les prototypes interactifs.
+  Il fait le lien entre l'exploration en basse fidélité, comme le wireframe papier, et les maquettes haute fidélité (proches du rendu final) ou les prototypes interactifs.
 
 # Projet cité : nom du fichier dans content/methode/projets/ (introduction au projet et bouton vers le projet)
 projet: graine
@@ -54,11 +54,11 @@ projet: graine
 #
 # Les lignes commençant par « # » suivi d'un espace sont des commentaires.
 
-## Un écran comme terrain d’essai
+## Un écran comme terrain d'essai
 
-Lors du projet [graine](/projects/graine), j’ai conçu sur Figma un wireframe de moyenne fidélité de la **[fiche plante]{dark}**. Il a ensuite servi de base pour tester plusieurs directions artistiques.
+Lors du projet [graine](/projects/graine), j'ai conçu sur Figma un wireframe de moyenne fidélité de la **[fiche plante]{dark}**. Il a ensuite servi de base pour tester plusieurs directions artistiques.
 
-*La fiche plante a été choisie parce qu’elle concentre l’essentiel de l’application : la photo, le niveau de la plante, sa progression et ses besoins d’entretien.*
+*La fiche plante a été choisie parce qu'elle concentre l'essentiel de l'application : la photo, le niveau de la plante, sa progression et ses besoins d'entretien.*
 
 ## Niveaux de gris
 
@@ -66,13 +66,13 @@ Lors du projet [graine](/projects/graine), j’ai conçu sur Figma un wireframe 
 
 || inverse
 
-Cet écran central m’a permis de tester les typographies, les icônes et la hiérarchie des informations.
+Cet écran central m'a permis de tester les typographies, les icônes et la hiérarchie des informations.
 
-**[Sans couleur]{dark}**, l’attention se porte sur le placement des éléments et sur des détails que la couleur aurait pu masquer.
+**[Sans couleur]{dark}**, l'attention se porte sur le placement des éléments et sur des détails que la couleur aurait pu masquer.
 
 ## Plusieurs pistes de direction artistique
 
-La direction artistique n’était pas encore définie. La **[même structure]{dark}** m’a permis d’essayer plusieurs pistes, posées par-dessus le wireframe, sans redessiner l’écran.
+La direction artistique n'était pas encore définie. La **[même structure]{dark}** m'a permis d'essayer plusieurs pistes, posées par-dessus le wireframe, sans redessiner l'écran.
 
 ---
 
@@ -80,7 +80,7 @@ La direction artistique n’était pas encore définie. La **[même structure]{d
 
 ![Fiche plante de graine dans une piste photographique : capucine, photo de fleur en en-tête](fiche-plante-photo.webp)
 
-> Une piste photographique brute, peu concluante : nos concurrents montrent déjà tous la plante en photo, telle qu’elle est.
+> Une piste photographique brute, peu concluante : nos concurrents montrent déjà tous la plante en photo, telle qu'elle est.
 
 ||
 
@@ -92,4 +92,4 @@ La direction artistique n’était pas encore définie. La **[même structure]{d
 
 ## Ce que cela a apporté
 
-En figeant la structure en niveaux de gris, j’ai pu comparer les directions artistiques sur une **[base commune]{dark}** et choisir en connaissance de cause. La piste stickers a ensuite été déclinée sur toute l’application.
+En figeant la structure en niveaux de gris, j'ai pu comparer les directions artistiques sur une **[base commune]{dark}** et choisir en connaissance de cause. La piste stickers a ensuite été déclinée sur toute l'application.

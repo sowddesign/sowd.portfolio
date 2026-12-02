@@ -30,7 +30,7 @@ image_textes:
     desktop: { x: 49.9, y: 70.6 }
     mobile: { x: 50.0, y: 75.3 }
 
-# « En quelques mots » : une ligne par paragraphe ; ligne vide = nouveau groupe (plus d’espace).
+# « En quelques mots » : une ligne par paragraphe ; ligne vide = nouveau groupe (plus d'espace).
 # *texte* = italique. Liste numérotée : « #### Titre » (facultatif) puis une ligne « 1. texte » par élément.
 definition: |
   Le benchmark en UX est une **[analyse comparative]{dark}** des produits ou des expériences proposés par des concurrents.
@@ -38,7 +38,7 @@ definition: |
   #### Objectifs :
   1. Comprendre comment ces produits répondent aux besoins des utilisateurs.
   2. Repérer leurs manques pour trouver des **[opportunités]{dark}** de se différencier.
-  3. S’inspirer des bonnes pratiques et éviter les erreurs déjà commises.
+  3. S'inspirer des bonnes pratiques et éviter les erreurs déjà commises.
 
 # Projet cité : nom du fichier dans content/methode/projets/ (introduction au projet et bouton vers le projet)
 projet: scholar
@@ -72,13 +72,13 @@ projet: scholar
 
 ## Démarche
 
-Lors du projet Scholar, nous avons mené un benchmark des applications qui permettent d’apprendre en quelques minutes par jour.
+Lors du projet Scholar, nous avons mené un benchmark des applications qui permettent d'apprendre en quelques minutes par jour.
 
 ---
 
 Aucune ne traitait de typographie. Nous avons donc étudié des **[concurrents indirects]{dark}**, qui partagent notre format mais pas notre sujet.
 
-{petit} *Critères comparés : l’onboarding (les premiers écrans qui accueillent l’utilisateur), la personnalisation, les types d’exercices et la direction artistique.*
+{petit} *Critères comparés : l'onboarding (les premiers écrans qui accueillent l'utilisateur), la personnalisation, les types d'exercices et la direction artistique.*
 
 ---
 
@@ -92,23 +92,23 @@ Aucune ne traitait de typographie. Nous avons donc étudié des **[concurrents i
 
 || bas
 
-> J’ai analysé Brilliant et Sans fautes, et mon binôme s’est chargé de Duolingo. Je présente donc ces deux applications.
+> J'ai analysé Brilliant et Sans fautes, et mon binôme s'est chargé de Duolingo. Je présente donc ces deux applications.
 
 ## Brilliant
 
-Application d’apprentissage interactive qui enseigne les mathématiques, la programmation, les sciences et l’analyse de données.
+Application d'apprentissage interactive qui enseigne les mathématiques, la programmation, les sciences et l'analyse de données.
 
 Elle repose sur des exercices courts, visuels et ludiques plutôt que sur des cours magistraux.
 
 ---
 
-![Brilliant : choix des objectifs à l’onboarding](brilliant-onboarding.webp)
+![Brilliant : choix des objectifs à l'onboarding](brilliant-onboarding.webp)
 
 ||
 
 **Un onboarding basé sur les objectifs :**
 
-L’utilisateur choisit lui-même ses **[objectifs]{dark}**, et l’application lui propose des contenus adaptés.
+L'utilisateur choisit lui-même ses **[objectifs]{dark}**, et l'application lui propose des contenus adaptés.
 
 ---
 
@@ -118,7 +118,7 @@ L’utilisateur choisit lui-même ses **[objectifs]{dark}**, et l’application 
 
 **Un niveau illustré par des exemples :**
 
-Pour évaluer son niveau, chaque option est illustrée par un **[exemple concret]{dark}**. C’est plus parlant qu’une simple étiquette « Débutant » ou « Intermédiaire ».
+Pour évaluer son niveau, chaque option est illustrée par un **[exemple concret]{dark}**. C'est plus parlant qu'une simple étiquette « Débutant » ou « Intermédiaire ».
 
 ---
 
@@ -128,23 +128,23 @@ Pour évaluer son niveau, chaque option est illustrée par un **[exemple concret
 
 **Des exercices variés et interactifs :**
 
-La façon de répondre change d’un exercice à l’autre. J’ai retenu le **[glisser-déposer]{dark}** : il rend l’exercice plus dynamique et garde l’utilisateur actif.
+La façon de répondre change d'un exercice à l'autre. J'ai retenu le **[glisser-déposer]{dark}** : il rend l'exercice plus dynamique et garde l'utilisateur actif.
 
 ## Sans fautes
 
-Application d’apprentissage qui aide à améliorer l’orthographe, la grammaire et la conjugaison en français.
+Application d'apprentissage qui aide à améliorer l'orthographe, la grammaire et la conjugaison en français.
 
-Elle propose des exercices courts, des jeux, des dictées et un parcours personnalisé selon le niveau de l’utilisateur.
+Elle propose des exercices courts, des jeux, des dictées et un parcours personnalisé selon le niveau de l'utilisateur.
 
 ---
 
-![Sans fautes : choix de l’avatar parmi des figures de la langue française](sans-fautes-avatars.webp)
+![Sans fautes : choix de l'avatar parmi des figures de la langue française](sans-fautes-avatars.webp)
 
 ||
 
 **Une direction artistique liée au sujet :**
 
-L’application met en scène des **[figures de la langue française]{dark}** (Victor Hugo, George Sand, MC Solaar…). L’univers visuel renforce le thème.
+L'application met en scène des **[figures de la langue française]{dark}** (Victor Hugo, George Sand, MC Solaar…). L'univers visuel renforce le thème.
 
 ---
 
@@ -154,20 +154,20 @@ L’application met en scène des **[figures de la langue française]{dark}** (V
 
 **Un mode à plusieurs :**
 
-L’application propose de jouer à plusieurs. Ce n’est pas une priorité pour notre sujet, mais c’est une piste à étudier.
+L'application propose de jouer à plusieurs. Ce n'est pas une priorité pour notre sujet, mais c'est une piste à étudier.
 
 ## Ce que cela a apporté
 
 **Ce que nous avons repris pour Scholar :**
 
 1. **Un onboarding pour se situer**
-{petit} *Comme Brilliant, l’utilisateur précise son niveau dès le départ, et l’application adapte les contenus.*
+{petit} *Comme Brilliant, l'utilisateur précise son niveau dès le départ, et l'application adapte les contenus.*
 2. **Un test de niveau**
-{petit} *Nous sommes allés plus loin qu’une simple auto-évaluation : un **[court test]{dark}** situe l’utilisateur plus précisément.*
+{petit} *Nous sommes allés plus loin qu'une simple auto-évaluation : un **[court test]{dark}** situe l'utilisateur plus précisément.*
 3. **Une direction artistique liée au sujet**
-{petit} *Comme Sans fautes, Scholar s’appuie sur un univers visuel ancré dans son thème : l’**[encre]{dark}**, qui rappelle les débuts de la typographie, bien avant l’ordinateur.*
+{petit} *Comme Sans fautes, Scholar s'appuie sur un univers visuel ancré dans son thème : l'**[encre]{dark}**, qui rappelle les débuts de la typographie, bien avant l'ordinateur.*
 4. **Des exercices interactifs**
-{petit} *Comme Brilliant, certains exercices se font en glisser-déposer : l’utilisateur manipule les éléments au lieu de cocher une réponse, ce qui le garde actif.*
+{petit} *Comme Brilliant, certains exercices se font en glisser-déposer : l'utilisateur manipule les éléments au lieu de cocher une réponse, ce qui le garde actif.*
 
 ||
 

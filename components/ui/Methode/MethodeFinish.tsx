@@ -101,7 +101,7 @@ export function MethodeFinish({
     <TextualButton
       variant="secondary"
       color="black"
-      icon={compact ? undefined : "ArrowUpRight"}
+      icon={compact ? undefined : "ArrowRight"}
       iconPosition="right"
       href={commun.methode_bonus_page_secrete_lien}
       newTab

@@ -60,22 +60,27 @@ type ProjectBlockProps = {
 
 function ProjectBlock({ title, text, enjeu, actions }: ProjectBlockProps) {
   return (
-    <div className={`flex flex-col gap-xl ${grid} project-desktop:gap-y-lg`}>
-      <h3 className="type-subheading project-desktop:col-span-4">{title}</h3>
-      <div className="flex flex-col gap-md project-desktop:contents">
-        <p className="type-body-regular project-desktop:type-caption-regular project-wide:type-body-regular project-desktop:col-span-2">{text}</p>
-        {/* « L’enjeu : » seul en text/brand/bright, la suite en blanc (demande de l'utilisateur). */}
-        <p className="type-body-italic project-desktop:type-caption-italic project-wide:type-body-italic project-desktop:col-span-2 project-desktop:col-start-3">
-          <span className="text-text-brand-bright">{enjeu.slice(0, enjeu.indexOf(":") + 1)}</span>
-          {enjeu.slice(enjeu.indexOf(":") + 1)}
-        </p>
+    <div className={`flex flex-col gap-xl ${grid} project-desktop:gap-y-xxl`}>
+      {/* Desktop (Figma 6406:4270) : titre en headings/H4, texte et enjeu l'un sous l'autre sur les colonnes 1 et 2.
+          Mobile inchangé. */}
+      <div className="flex flex-col gap-xl project-desktop:col-span-2 project-desktop:gap-lg">
+        <h3 className="type-subheading project-desktop:type-h4">{title}</h3>
+        <div className="flex flex-col gap-md project-desktop:gap-lg">
+          <p className="type-body-regular project-desktop:type-caption-regular project-wide:type-body-regular">{text}</p>
+          {/* « L’enjeu : » seul en text/brand/bright, la suite en blanc (demande de l'utilisateur). */}
+          <p className="type-body-italic project-desktop:type-caption-italic project-wide:type-body-italic">
+            <span className="text-text-brand-bright">{enjeu.slice(0, enjeu.indexOf(":") + 1)}</span>
+            {enjeu.slice(enjeu.indexOf(":") + 1)}
+          </p>
+        </div>
       </div>
-      {/* Mon intervention : une action par rangée, texte à gauche (2 colonnes), image à droite (2 colonnes). */}
+      {/* Mon intervention (Figma 6399:3840) : titre en headings/subheading sur sa rangée, puis une action par rangée,
+          texte en colonne 2, image en colonne 3 : centrés sur les 2 colonnes du milieu (demande de l'utilisateur). */}
       <div className="flex flex-col gap-md project-desktop:col-span-4 project-desktop:grid project-desktop:grid-cols-4 project-desktop:gap-lg">
-        <h4 className="type-body-accentuation project-desktop:type-caption-accentuation project-wide:type-body-accentuation project-desktop:col-span-4">{t.projets_intervention}</h4>
+        <h4 className="type-body-accentuation project-desktop:type-subheading project-desktop:col-span-4">{t.projets_intervention}</h4>
         {actions.map((action) => (
           <div key={action.title} className="flex flex-col gap-xs project-desktop:contents">
-            <div className="flex flex-col gap-xxs project-desktop:col-span-2 project-desktop:gap-sm">
+            <div className="flex flex-col gap-xxs project-desktop:col-start-2 project-desktop:gap-sm">
               <p className="type-body-accentuation project-desktop:type-caption-accentuation project-wide:type-body-accentuation">{action.title}</p>
               <p className="type-body-regular project-desktop:type-caption-regular project-wide:type-body-regular">
                 <Rich text={action.text} />
@@ -86,12 +91,25 @@ function ProjectBlock({ title, text, enjeu, actions }: ProjectBlockProps) {
                 </p>
               )}
             </div>
-            {/* Image plafonnée à la taille de la maquette (684 × 344) sur les grands écrans (demande de l'utilisateur). */}
-            <div className="project-desktop:col-span-2 project-desktop:col-start-3 project-desktop:max-w-(--project-image-max-width)">{action.image}</div>
+            <div className="project-desktop:col-start-3">{action.image}</div>
           </div>
         ))}
       </div>
     </div>
+  );
+}
+
+/** Image d'une action de « Mon intervention » : en desktop, même hauteur pour toutes (240) et largeur de la colonne,
+    image en « Fill » (choix de l'utilisateur) ; la hauteur fixée prime sur le ratio du cadre. */
+function ActionImg({ src, mobile }: { src: string; mobile: ImageFraming }) {
+  return (
+    <ProjectImage
+      src={`${IMG}/${src}`}
+      mobile={mobile}
+      desktop={{ mode: "fill", ratio: "auto" }}
+      breakpoint="project"
+      className="project-desktop:h-(--project-intervention-image-height)"
+    />
   );
 }
 
@@ -170,17 +188,19 @@ export function CMediaContent() {
       {/* L’entreprise */}
       <Section title={t.entreprise_titre}>
         <div className="flex flex-col gap-xl project-desktop:gap-xxl tablet:pb-lg">
-          {/* Cegedim & C-Media */}
+          {/* Cegedim & C-Media (Figma 6406:4449) — desktop, sur les 2 colonnes du milieu : logos et textes en colonnes 2 et 3,
+              texte des solutions dessous, puis image (colonnes 2 et 3) et canaux (colonne 4). Logos : dimensionnement
+              actuel conservé, cadres de même ratio (choix de l'utilisateur). Mobile inchangé. */}
           <div className={`flex flex-col gap-xl ${grid} project-desktop:gap-y-xxl`}>
-            <h3 className="type-subheading project-desktop:col-span-4">{t.entreprise_groupe_titre}</h3>
-            <div className="flex flex-col gap-xs project-desktop:row-start-2 project-desktop:col-span-2 project-desktop:gap-sm">
+            <h3 className="type-subheading project-desktop:type-h4 project-desktop:col-span-4">{t.entreprise_groupe_titre}</h3>
+            <div className="flex flex-col gap-xs project-desktop:row-start-2 project-desktop:col-start-2 project-desktop:gap-sm">
               <div className="flex aspect-370/200 w-full max-w-(--project-media-max-width) items-center justify-center [container-type:size] project-desktop:aspect-684/278 project-desktop:max-w-full">
                 <Logo file="logo-cegedim.svg" ratio="448 / 97.8519" label={t.entreprise_logo_groupe} className={cegedimHeight} />
               </div>
               <p className="type-body-regular project-desktop:type-caption-regular project-wide:type-body-regular">{t.entreprise_groupe_texte}</p>
             </div>
             <div className="flex flex-col gap-md project-desktop:contents">
-              <div className="flex flex-col gap-xs project-desktop:row-start-2 project-desktop:col-span-2 project-desktop:col-start-3 project-desktop:gap-sm">
+              <div className="flex flex-col gap-xs project-desktop:row-start-2 project-desktop:col-start-3 project-desktop:gap-sm">
                 <div className="flex aspect-370/200 w-full max-w-(--project-media-max-width) items-center justify-center [container-type:size] project-desktop:aspect-684/278 project-desktop:max-w-full">
                   <Logo
                     file="logo-cmedia.svg"
@@ -191,29 +211,33 @@ export function CMediaContent() {
                 </div>
                 <p className="type-body-regular project-desktop:type-caption-regular project-wide:type-body-regular">{t.entreprise_filiale_texte}</p>
               </div>
-              <ul className="type-swiss-accentuation flex gap-lg project-desktop:row-start-3 project-desktop:col-start-3 project-desktop:flex-col">
+              <ul className="type-swiss-accentuation flex gap-lg project-desktop:row-start-4 project-desktop:col-start-4 project-desktop:flex-col project-desktop:self-start">
                 {t.entreprise_canaux.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-              <div className="flex flex-col justify-end gap-xs project-desktop:row-start-3 project-desktop:col-span-2 project-desktop:col-start-1 project-desktop:gap-sm">
-                <Img src="entreprise.webp" mobile={{ mode: "fill", ratio: "370 / 220" }} desktop={{ mode: "fit", ratio: "684 / 424" }} />
-                <p className="type-body-regular project-desktop:type-caption-regular project-wide:type-body-regular">{t.entreprise_solutions_texte}</p>
+              <div className="flex flex-col gap-xs project-desktop:contents">
+                <div className="project-desktop:row-start-4 project-desktop:col-span-2 project-desktop:col-start-2">
+                  <Img src="entreprise.webp" mobile={{ mode: "fill", ratio: "370 / 220" }} desktop={{ mode: "fit", ratio: "684 / 426" }} />
+                </div>
+                <p className="type-body-regular project-desktop:type-caption-regular project-wide:type-body-regular project-desktop:row-start-3 project-desktop:col-span-2 project-desktop:col-start-2">
+                  {t.entreprise_solutions_texte}
+                </p>
               </div>
             </div>
           </div>
 
-          {/* L’équipe */}
-          <div className={`flex flex-col gap-xl ${grid} project-desktop:gap-y-xxl`}>
-            <h3 className="type-subheading project-desktop:col-span-4">{t.equipe_titre}</h3>
-            <div className="type-body-regular project-desktop:type-caption-regular project-wide:type-body-regular flex flex-col gap-xs project-desktop:col-span-2 project-desktop:gap-sm">
+          {/* L’équipe (Figma 6399:3823) — desktop : texte puis schéma, sur les 2 colonnes du milieu. Mobile inchangé. */}
+          <div className={`flex flex-col gap-xl ${grid} project-desktop:gap-y-lg`}>
+            <h3 className="type-subheading project-desktop:type-h4 project-desktop:col-span-4">{t.equipe_titre}</h3>
+            <div className="type-body-regular project-desktop:type-caption-regular project-wide:type-body-regular flex flex-col gap-xs project-desktop:col-span-2 project-desktop:col-start-2 project-desktop:gap-sm">
               <p>{t.equipe_texte_1}</p>
               <p>{t.equipe_texte_2}</p>
               <p>{t.equipe_texte_3}</p>
               <p>{t.equipe_texte_4}</p>
             </div>
             <SchemaUXEquipe
-              className="project-desktop:col-span-2 project-desktop:col-start-3 project-desktop:self-start"
+              className="project-desktop:col-span-2 project-desktop:col-start-2 project-desktop:self-start"
               avatars={{
                 leadUX: `${IMG}/equipe-avatar-lead.webp`,
                 po: `${IMG}/equipe-avatar-po.webp`,
@@ -257,23 +281,19 @@ export function CMediaContent() {
               {
                 title: t.projet_1_action_1_titre,
                 text: t.projet_1_action_1_texte,
-                image: <Img src="app-mobile-1.webp" mobile={{ mode: "crop", ratio: "354 / 272", crop: [1, 1.001, 0, 0] }} desktop={{ mode: "crop", ratio: "684 / 344", crop: [1, 0.5179, 0, 0.4821] }} />,
+                image: <ActionImg src="app-mobile-1.webp" mobile={{ mode: "crop", ratio: "354 / 272", crop: [1, 1.001, 0, 0] }} />,
               },
               {
                 title: t.projet_1_action_2_titre,
                 text: t.projet_1_action_2_texte,
                 image: (
-                  <Img
-                    src="app-mobile-2.webp"
-                    mobile={{ mode: "crop", ratio: "354 / 348", crop: [0.666, 1, 0, 0] }}
-                    desktop={{ mode: "crop", ratio: "684 / 344", crop: [0.8426, 1, 0, 0] }}
-                  />
+                  <ActionImg src="app-mobile-2.webp" mobile={{ mode: "crop", ratio: "354 / 348", crop: [0.666, 1, 0, 0] }} />
                 ),
               },
               {
                 title: t.projet_1_action_3_titre,
                 text: t.projet_1_action_3_texte,
-                image: <Img src="app-mobile-3.webp" mobile={{ mode: "fit", ratio: "354 / 275" }} desktop={{ mode: "crop", ratio: "684 / 344", crop: [1, 0.6558, 0, 0] }} />,
+                image: <ActionImg src="app-mobile-3.webp" mobile={{ mode: "fit", ratio: "354 / 275" }} />,
               },
             ]}
           />
@@ -286,29 +306,21 @@ export function CMediaContent() {
               {
                 title: t.projet_2_action_1_titre,
                 text: t.projet_2_action_1_texte,
-                image: <Img src="progiciel-1.webp" mobile={{ mode: "fill", ratio: "370 / 348" }} desktop={{ mode: "fill", ratio: "684 / 344" }} />,
+                image: <ActionImg src="progiciel-1.webp" mobile={{ mode: "fill", ratio: "370 / 348" }} />,
               },
               {
                 title: t.projet_2_action_2_titre,
                 text: t.projet_2_action_2_texte,
                 note: t.projet_2_action_2_note,
                 image: (
-                  <Img
-                    src="progiciel-2.webp"
-                    mobile={{ mode: "crop", ratio: "354 / 276", crop: [1, 1, 0, 0] }}
-                    desktop={{ mode: "crop", ratio: "684 / 344", crop: [1, 0.6548, 0, 0] }}
-                  />
+                  <ActionImg src="progiciel-2.webp" mobile={{ mode: "crop", ratio: "354 / 276", crop: [1, 1, 0, 0] }} />
                 ),
               },
               {
                 title: t.projet_2_action_3_titre,
                 text: t.projet_2_action_3_texte,
                 image: (
-                  <Img
-                    src="progiciel-3.webp"
-                    mobile={{ mode: "crop", ratio: "370 / 254", crop: [0.999, 0.919, 0.001, 0.078] }}
-                    desktop={{ mode: "crop", ratio: "684 / 344", crop: [0.9639, 0.6317, 0.0181, 0.1371] }}
-                  />
+                  <ActionImg src="progiciel-3.webp" mobile={{ mode: "crop", ratio: "370 / 254", crop: [0.999, 0.919, 0.001, 0.078] }} />
                 ),
               },
             ]}
@@ -323,33 +335,21 @@ export function CMediaContent() {
                 title: t.projet_3_action_1_titre,
                 text: t.projet_3_action_1_texte,
                 image: (
-                  <Img
-                    src="interface-1.webp"
-                    mobile={{ mode: "fill", ratio: "370 / 252" }}
-                    desktop={{ mode: "fill", ratio: "684 / 344" }}
-                  />
+                  <ActionImg src="interface-1.webp" mobile={{ mode: "fill", ratio: "370 / 252" }} />
                 ),
               },
               {
                 title: t.projet_3_action_2_titre,
                 text: t.projet_3_action_2_texte,
                 image: (
-                  <Img
-                    src="interface-2.webp"
-                    mobile={{ mode: "crop", ratio: "370 / 252", crop: [1, 0.913, 0, 0.088] }}
-                    desktop={{ mode: "fill", ratio: "684 / 344" }}
-                  />
+                  <ActionImg src="interface-2.webp" mobile={{ mode: "crop", ratio: "370 / 252", crop: [1, 0.913, 0, 0.088] }} />
                 ),
               },
               {
                 title: t.projet_3_action_3_titre,
                 text: t.projet_3_action_3_texte,
                 image: (
-                  <Img
-                    src="interface-3.webp"
-                    mobile={{ mode: "crop", ratio: "370 / 339", crop: [0.79, 0.91, 0.105, 0.091] }}
-                    desktop={{ mode: "fill", ratio: "684 / 344" }}
-                  />
+                  <ActionImg src="interface-3.webp" mobile={{ mode: "crop", ratio: "370 / 339", crop: [0.79, 0.91, 0.105, 0.091] }} />
                 ),
               },
             ]}

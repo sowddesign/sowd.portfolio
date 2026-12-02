@@ -104,7 +104,7 @@ export function NotFound() {
   /* Mobile : « Accueil » seul, sans flèche, bouton à la largeur du texte (demandes de l'utilisateur). */
   const mobile = layout?.name === "mobile";
   const homeLabel = mobile ? introuvable.retour_accueil_court : introuvable.retour_accueil;
-  const homeIcon = mobile ? undefined : "ArrowUpRight";
+  const homeIcon = mobile ? undefined : "ArrowRight";
   const homeWidth = mobile ? "w-fit!" : "w-(--not-found-button-width)!";
   const fade = `transition-opacity duration-(--not-found-fade-duration) ease-(--motion-ease-out) ${
     phase === "play" ? "opacity-100" : "pointer-events-none opacity-0"

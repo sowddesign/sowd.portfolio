@@ -14,5 +14,5 @@ recent_titre: le plus récent
 
 # Section des autres projets : petit texte au-dessus, puis titre
 autres_details: "En  découvrir :"
-autres_titre: d’autres
+autres_titre: d'autres
 ---

@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { commun } from "@/content/texts";
-import { Icon } from "../Icon";
 import { CoverImage } from "../CoverImage";
 import { ProjetHubContainer } from "../ProjetHubContainer";
 import { OthersCarousel } from "./OthersCarousel";
@@ -67,7 +66,6 @@ export function OthersProjects({ projects, currentSlug, className = "" }: Others
       {/* Section Header */}
       <div className="flex w-full items-center gap-lg">
         <h2 className="type-h4">{commun.autres_projets_titre}</h2>
-        <Icon name="ArrowUpRight" size="var(--icon-lg)" className="text-shape-neutral-white" />
       </div>
 
       {/* Project Cards — mobile : carrousel (Variant2). */}

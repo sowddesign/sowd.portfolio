@@ -11,7 +11,7 @@ libelle: Finaliser
 titre: Continue de faire défiler pour découvrir ce que je fais à chaque étape et ce que cela apporte au projet.
 
 # Texte sous le titre
-texte: Une étape t’intéresse ? Sélectionne-la directement dans la liste.
+texte: Une étape t'intéresse ? Sélectionne-la directement dans la liste.
 
 # Consigne animée en bas
 consigne: Défiler

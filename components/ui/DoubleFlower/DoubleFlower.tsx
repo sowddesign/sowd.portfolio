@@ -432,7 +432,7 @@ function PlacedVisual({ visual, frame, sizes }: { visual: Visual; frame: Frame; 
 
 /**
  * Scène desktop : cadre 1440 × 721,33 contenu dans le composant (centré, réduit pour tenir en entier).
- * Le composant suit ce format jusqu'à 720 de haut : pas de bandes en dessous, bandes sur les côtés au-delà.
+ * Le composant suit ce format jusqu'à --double-flower-height (hauteur d'écran sous l'en-tête) : pas de bandes en dessous, bandes sur les côtés au-delà.
  */
 function DesktopStage({ children }: { children: ReactNode }) {
   return (
@@ -450,9 +450,9 @@ function DesktopStage({ children }: { children: ReactNode }) {
 
 /** Taille d'affichage d'un visuel desktop : sa part de la scène, qui fait au plus la largeur de l'écran. */
 const desktopSizes = (width: number) => {
-  /* 720 : --double-flower-height ; la scène ne dépasse pas cette hauteur × le format de la maquette. */
-  const maxStage = (720 * desktopFrame.width) / desktopFrame.height;
-  return `min(${((width / desktopFrame.width) * 100).toFixed(2)}vw, ${Math.ceil((width / desktopFrame.width) * maxStage)}px)`;
+  /* --double-flower-height (hauteur d'écran sous l'en-tête, majorée ici par 100vh) × le format de la maquette. */
+  const part = width / desktopFrame.width;
+  return `min(${(part * 100).toFixed(2)}vw, ${(part * 100 * (desktopFrame.width / desktopFrame.height)).toFixed(2)}vh)`;
 };
 
 /** Scène mobile : cadre 402 × 515 à taille fixe, centré (rogné sur les côtés sous 402 px, comme l'image de fond). */
@@ -896,7 +896,7 @@ export function DoubleFlower({ diamonds = false, className = "" }: DoubleFlowerP
       </div>
 
       {/* ---------- Scène desktop et tablette ---------- */}
-      {/* Hauteur proportionnelle à la largeur, plafonnée à 720 ; libellés et textes sur la grille (choix validé). */}
+      {/* Hauteur proportionnelle à la largeur, plafonnée à la hauteur d'écran sous l'en-tête ; libellés et textes sur la grille (choix validé). */}
       <div
         ref={desktopSceneRef}
         className="relative hidden max-h-(--double-flower-height) overflow-clip tablet:block"
