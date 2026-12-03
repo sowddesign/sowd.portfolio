@@ -26,6 +26,9 @@ naviguer_demarche_ux: Démarche UX
 naviguer_projets: Projets
 naviguer_a_propos: À propos
 
+# Pages projet : fil d'Ariane au-dessus du titre, lien vers la liste des projets
+projet_fil_ariane: "Projet  /"
+
 # Bloc « Me contacter » (menu et pied de page)
 # Le lien du mail et du téléphone suit le texte : modifier l'un modifie l'autre.
 contacter_titre: "Me contacter :"
@@ -83,6 +86,9 @@ header_image_reste_appuye: Reste appuyé
 # Champ de formulaire : bouton qui efface la saisie (infobulle au survol prolongé, lecteurs d'écran)
 champ_supprimer: Supprimer
 
+# Bouton fixe en bas à droite des pages projet : remonte en haut de la page (lecteurs d'écran)
+remonter: Remonter
+
 # Texte qui remplace le curseur au survol des boutons icône (souris)
 curseur_menu_ouvrir: Naviguer
 curseur_menu_fermer: Fermer
@@ -91,6 +97,7 @@ curseur_visuel_remettre_noir: Recommencer
 curseur_visuel_editeur: Éditeur sowd
 curseur_voir_projet: Voir le projet
 curseur_bientot: Bientôt disponible
+curseur_remonter: Remonter
 curseur_photos_precedente: Précédente
 curseur_photos_suivante: Suivante
 curseur_photos_fermer: Fermer

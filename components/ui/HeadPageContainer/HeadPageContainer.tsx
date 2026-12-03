@@ -1,7 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { CoverImage } from "../CoverImage";
 import { useRef } from "react";
+import { buttonTones, colorTransition } from "../button-tones";
+import { Icon } from "../Icon";
 import { commun } from "@/content/texts";
 import { PageHead } from "../PageHead";
 import { ProgressBar } from "../ProgressBar";
@@ -20,6 +23,10 @@ import { useVisualsLoading } from "../SiteIntro";
  * Tags : retour à la ligne en mobile (Figma) ; en tablette et desktop, une ligne en Figma,
  * avec retour à la ligne s'ils dépassent (choix de l'utilisateur).
  * Écart entre tags et entre lignes : spacing/md en mobile, spacing/lg ensuite (choix de l'utilisateur).
+ * detailsHref : le petit texte devient un lien (fil d'Ariane « Projet / » des pages projet, choix de l'utilisateur),
+ * couleurs du textualButton tertiary white (survol, appui), sans texte au curseur (choix de l'utilisateur).
+ * Au survol (et au focus clavier), flèche ArrowLeft --icon-sm (taille du texte) à gauche, qui décale le texte
+ * (écart spacing/xxs, sans animation) : choix de l'utilisateur.
  *
  * Chargement (demandes de l'utilisateur, comme photosContainer de la page Contact) : la photo ne retient pas la page
  * (data-intro-defer). Elle reste masquée sur le fond de la page jusqu'à son chargement ; au-delà de
@@ -32,6 +39,8 @@ export type HeadPageContainerProps = {
   title: string;
   /** Petit texte au-dessus du titre (détailsText du pageHead). */
   details?: string;
+  /** Destination du petit texte, qui devient un lien (fil d'Ariane des pages projet). */
+  detailsHref?: string;
   /** Chemin public de la photo, ex. /projects/graine/cover.png. */
   image: string;
   /** Point de la photo centré dans son cadre (0 haut, 1 bas), voir CoverImage. */
@@ -42,9 +51,23 @@ export type HeadPageContainerProps = {
   className?: string;
 };
 
-export function HeadPageContainer({ title, details, image, imageFocus, tags, headingLevel = "h1", className = "" }: HeadPageContainerProps) {
+export function HeadPageContainer({ title, details, detailsHref, image, imageFocus, tags, headingLevel = "h1", className = "" }: HeadPageContainerProps) {
   const visual = useRef<HTMLDivElement>(null);
   const { state, progress } = useVisualsLoading(visual);
+  const detailsNode =
+    details && detailsHref ? (
+      <Link
+        href={detailsHref}
+        className={`group inline-flex items-center ${colorTransition} ${buttonTones.tertiary.white.root}`}
+      >
+        <span aria-hidden className="mr-xxs hidden group-hover:flex group-focus-visible:flex">
+          <Icon name="ArrowLeft" size="var(--icon-sm)" className={`${colorTransition} ${buttonTones.tertiary.white.icon}`} />
+        </span>
+        {details}
+      </Link>
+    ) : (
+      details
+    );
   return (
     <div className={`flex w-full flex-col ${className}`}>
       {/* Page Header */}
@@ -55,7 +78,7 @@ export function HeadPageContainer({ title, details, image, imageFocus, tags, hea
           headingLevel={headingLevel}
           divider={false}
           title={title}
-          details={details}
+          details={detailsNode}
           className="order-3 tablet:order-1"
         />
 

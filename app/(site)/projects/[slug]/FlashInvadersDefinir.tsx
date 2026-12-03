@@ -3,8 +3,13 @@
 import Image from "next/image";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Icon } from "@/components/ui/Icon";
+import { IconButton } from "@/components/ui/IconButton";
+import { StepIndicator } from "@/components/ui/StepIndicator";
 import { TextualButton } from "@/components/ui/TextualButton";
-import { flashInvaders as t } from "@/content/texts";
+import { useArrowKeys } from "@/components/ui/use-arrow-keys";
+import { projectQuery, useMediaQuery } from "@/components/ui/use-media-query";
+import type { IconName } from "@/components/ui/Icon";
+import { commun, flashInvaders as t } from "@/content/texts";
 
 /*
  * Phase « Définir » de la page d'essai FlashinvadersBis (Figma « body/projetDescription », fichier content, node 6422:4883),
@@ -70,8 +75,52 @@ function Outils({ cible, groupe }: { cible: Cible; groupe: "deplacement" | "gps"
   );
 }
 
+/** Mobile : ligne à ouvrir (libellé body/accentuation, iconButton tertiary white Plus / X comme les phases), contenu
+    dessous, trait sous chaque ligne. */
+export function PersonaRow({
+  label,
+  open,
+  onToggle,
+  children,
+}: {
+  label: string;
+  open: boolean;
+  onToggle: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <div className="flex flex-col">
+      <Divider />
+      <div className="flex cursor-pointer items-center gap-md py-sm" onClick={onToggle}>
+        {/* span et non p : la limite de longueur des lignes des pages projet (p, li) ne s'applique pas, la ligne prend
+            toute la largeur et le bouton va à droite (demande de l'utilisateur). */}
+        <span className="type-body-accentuation min-w-0 flex-1 text-pretty">{label}</span>
+        <IconButton
+          icon="Plus"
+          turned={open}
+          label={`${open ? commun.methode_fermer : commun.methode_ouvrir} ${label}`}
+          cursorLabel={null}
+          variant="tertiary"
+          color="white"
+          aria-expanded={open}
+          onClick={(event) => {
+            event.stopPropagation();
+            onToggle();
+          }}
+        />
+      </div>
+      {open && <div className="pb-lg">{children}</div>}
+    </div>
+  );
+}
+
 export function Persona() {
+  const desktop = useMediaQuery(projectQuery);
   const [cible, setCible] = useState<Cible>("principal");
+  /* Mobile : lignes refermées (chacune s'ouvre et se ferme seule), toutes ouvertes au départ (demande de l'utilisateur). */
+  const [closedRows, setClosedRows] = useState<number[]>([]);
+  const toggleRow = (i: number) =>
+    setClosedRows((current) => (current.includes(i) ? current.filter((r) => r !== i) : [...current, i]));
   const fiche = t.persona_fiches.find((f) => f.cible === cible);
   if (!fiche) throw new Error(`content/projects/flashinvaders/page.md : pas de fiche « ${cible} » dans « persona_fiches ».`);
   const liste = (nom: string) => t.persona_listes.filter((l) => l.cible === cible && l.liste === nom).map((l) => l.texte);
@@ -83,60 +132,132 @@ export function Persona() {
     [t.persona_statut_label, fiche.statut],
   ];
 
+  /* Mobile : boutons à parts égales sur toute la largeur ; desktop : largeur fixe (Figma). */
+  const buttons = (["principal", "secondaire"] as const).map((c) => (
+    <div key={c} className={desktop ? "w-(--project-flash-persona-button-width)" : "min-w-0 flex-1"}>
+      <TextualButton variant="secondary" color={c === cible ? "active" : "white"} aria-pressed={c === cible} onClick={() => setCible(c)}>
+        {c === "principal" ? t.persona_principal : t.persona_secondaire}
+      </TextualButton>
+    </div>
+  ));
+
+  const infosList = (
+    <dl className="flex min-w-0 flex-1 flex-col gap-(--project-flash-persona-info-gap)">
+      {infos.map(([label, valeur]) => (
+        <div key={label} className="flex items-center">
+          <dt className="type-body-italic w-(--project-flash-persona-label-width) shrink-0">{label}</dt>
+          <dd className="type-body-regular">{valeur}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+  const traits = (
+    <ul className="flex flex-wrap items-end gap-xs">
+      {liste("traits").map((trait) => (
+        <li key={trait} className="type-caption-regular rounded-xs bg-shape-brand-bright p-xs text-text-neutral-black">
+          {trait}
+        </li>
+      ))}
+    </ul>
+  );
+  /* Citation : icône Quotes (text/brand/bright) devant la première ligne, écart spacing/xs. */
+  const citation = (
+    <p className="type-body-regular text-pretty">
+      <span aria-hidden className="me-xs inline-flex h-(--typography-line-height-body) items-center align-top">
+        <Icon name="Quotes" size="var(--icon-md)" className="text-text-brand-bright" />
+      </span>
+      {fiche.citation}
+    </p>
+  );
+
+  /* Identité, traits et citation (colonne gauche du desktop, visibles d'emblée en mobile). */
+  const identite = desktop ? (
+    <div className="flex flex-col gap-sm">
+      <div className="flex flex-col gap-lg">
+        <div className="flex flex-col gap-sm">
+          <p className="type-body-accentuation">{fiche.nom}</p>
+          <div className="flex w-full items-center gap-lg">
+            {/* Photo carrée à la hauteur des informations (Figma) : 5 lignes body et 4 écarts. */}
+            <div className="relative aspect-square h-[calc(5*var(--typography-line-height-body)+4*var(--project-flash-persona-info-gap))] shrink-0 overflow-hidden rounded-xs">
+              <Image src={`${IMG}/${fiche.photo}`} alt={fiche.nom} fill quality={95} sizes="15vw" className="object-cover" />
+            </div>
+            {infosList}
+          </div>
+        </div>
+        {traits}
+      </div>
+      {citation}
+    </div>
+  ) : (
+    /* Mobile (choix de l'utilisateur) : photo pleine largeur (--project-flash-persona-photo-ratio-mobile), puis nom,
+       informations, traits et citation. Tablette (741–1080 px, choix de l'utilisateur) : grille de 2 colonnes, écarts
+       spacing/lg ; photo et présentation (nom, informations) côte à côte, puis traits à gauche et citation à droite. */
+    <div className="flex flex-col gap-sm tablet:grid tablet:grid-cols-2 tablet:gap-lg">
+      <div className="relative aspect-(--project-flash-persona-photo-ratio-mobile) w-full overflow-hidden rounded-xs">
+        <Image src={`${IMG}/${fiche.photo}`} alt={fiche.nom} fill quality={95} sizes="(width > 740px) 50vw, 100vw" className="object-cover" />
+      </div>
+      <div className="flex min-w-0 flex-col gap-sm">
+        <p className="type-body-accentuation">{fiche.nom}</p>
+        {infosList}
+      </div>
+      {/* Mobile : spacing/lg au-dessus des traits (spacing/sm de la colonne + spacing/sm). */}
+      <div className="mt-sm tablet:mt-none">{traits}</div>
+      {citation}
+    </div>
+  );
+
+  if (!desktop) {
+    /* Mobile (proposition B choisie par l'utilisateur) : titre, boutons dessous (moitié chacun), identité, traits et
+       citation, puis lignes à ouvrir (Plus / X comme les phases) : biographie, attentes, frustrations, déplacement et GPS
+       (l'un sous l'autre, demande de l'utilisateur). */
+    const rows: [string, ReactNode][] = [
+      [t.persona_biographie_label, <p key="b" className="type-body-regular text-pretty">{fiche.biographie}</p>],
+      [t.persona_attentes_label, <Bullets key="a" items={liste("attentes")} />],
+      [t.persona_frustrations_label, <Bullets key="f" items={liste("frustrations")} />],
+      [
+        t.persona_outils_label,
+        <div key="o" className="flex flex-col gap-lg">
+          <Field label={t.persona_deplacement_label}>
+            <Outils cible={cible} groupe="deplacement" />
+          </Field>
+          <Divider />
+          <Field label={t.persona_gps_label}>
+            <Outils cible={cible} groupe="gps" />
+          </Field>
+        </div>,
+      ],
+    ];
+    return (
+      <div className="flex w-full flex-col gap-lg pt-lg">
+        <div className="flex flex-col gap-sm">
+          <h3 className="type-h4">{t.persona_titre}</h3>
+          <div className="flex w-full gap-sm">{buttons}</div>
+        </div>
+        <Divider />
+        {identite}
+        <div className="flex flex-col">
+          {rows.map(([label, content], i) => (
+            <PersonaRow key={label} label={label} open={!closedRows.includes(i)} onToggle={() => toggleRow(i)}>
+              {content}
+            </PersonaRow>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="flex w-full flex-col gap-lg py-lg">
       {/* Titre (headings/H4) à gauche, boutons à droite (moitié chacun, écart spacing/xs). */}
       <div className="flex w-full items-end gap-xs">
         <h3 className="type-h4 min-w-0 flex-1">{t.persona_titre}</h3>
-        <div className="flex min-w-0 flex-1 items-end gap-sm px-lg">
-          {(["principal", "secondaire"] as const).map((c) => (
-            <div key={c} className="w-(--project-flash-persona-button-width)">
-              <TextualButton variant="secondary" color={c === cible ? "active" : "white"} aria-pressed={c === cible} onClick={() => setCible(c)}>
-                {c === "principal" ? t.persona_principal : t.persona_secondaire}
-              </TextualButton>
-            </div>
-          ))}
-        </div>
+        <div className="flex min-w-0 flex-1 items-end gap-sm px-lg">{buttons}</div>
       </div>
       <Divider />
       <div className="flex w-full items-start gap-lg">
         {/* Colonne gauche : identité, traits, citation, puis biographie. */}
         <div className="flex min-w-0 flex-1 flex-col gap-lg">
-          <div className="flex flex-col gap-sm">
-            <div className="flex flex-col gap-lg">
-              <div className="flex flex-col gap-sm">
-                <p className="type-body-accentuation">{fiche.nom}</p>
-                <div className="flex w-full items-center gap-lg">
-                  {/* Photo carrée à la hauteur des informations (Figma) : 5 lignes body et 4 écarts. */}
-                  <div className="relative aspect-square h-[calc(5*var(--typography-line-height-body)+4*var(--project-flash-persona-info-gap))] shrink-0 overflow-hidden rounded-xs">
-                    <Image src={`${IMG}/${fiche.photo}`} alt={fiche.nom} fill quality={95} sizes="15vw" className="object-cover" />
-                  </div>
-                  <dl className="flex min-w-0 flex-1 flex-col gap-(--project-flash-persona-info-gap)">
-                    {infos.map(([label, valeur]) => (
-                      <div key={label} className="flex items-center">
-                        <dt className="type-body-italic w-(--project-flash-persona-label-width) shrink-0">{label}</dt>
-                        <dd className="type-body-regular">{valeur}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              </div>
-              <ul className="flex flex-wrap items-end gap-xs">
-                {liste("traits").map((trait) => (
-                  <li key={trait} className="type-caption-regular rounded-xs bg-shape-brand-bright p-xs text-text-neutral-black">
-                    {trait}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            {/* Citation : icône Quotes (text/brand/bright) devant la première ligne, écart spacing/xs. */}
-            <p className="type-body-regular text-pretty">
-              <span aria-hidden className="me-xs inline-flex h-(--typography-line-height-body) items-center align-top">
-                <Icon name="Quotes" size="var(--icon-md)" className="text-text-brand-bright" />
-              </span>
-              {fiche.citation}
-            </p>
-          </div>
+          {identite}
           <Divider />
           <p className="type-body-regular text-pretty">{fiche.biographie}</p>
         </div>
@@ -168,28 +289,75 @@ export function Persona() {
 
 /* ---------- User journey ---------- */
 
-type Etape = (typeof t.user_journey_etapes)[number];
+/** Étape d'un user journey : titre, émotion (icône et hauteur sur la rangée Figma de 160) et textes des cases. */
+type JourneyStep = Record<string, string> & { titre: string; emotion: IconName; emotion_hauteur: string };
 
-/** Rangées de cases sous le titre d'étape : deux colonnes par étape ; couleur et catégorie par colonne (Figma). */
-const ROWS: { row: number; cells: [CellKind, keyof Etape][] }[] = [
-  { row: 2, cells: [["contexte", "contexte_1"], ["contexte", "contexte_2"]] },
-  { row: 3, cells: [["pensees", "pensees_1"], ["pensees", "pensees_2"]] },
-  { row: 5, cells: [["insight", "insight"], ["painpoint", "painpoint"]] },
-  { row: 6, cells: [["opportunite", "opportunite_1"], ["opportunite", "opportunite_2"]] },
-];
+/** Case : catégorie (couleur, libellé, rang dans la cascade d'apparition). */
+type JourneyCell = { tone: string; label: string; order: number };
 
-type CellKind = "contexte" | "pensees" | "insight" | "painpoint" | "opportunite";
-
-const CELL: Record<CellKind | "etape", { tone: string; label: string; order: number }> = {
-  etape: { tone: "bg-shape-brand-whitish text-text-neutral-black", label: t.user_journey_etape_label, order: 0 },
-  contexte: { tone: "bg-shape-brand-bright text-text-neutral-black", label: t.user_journey_contexte_label, order: 1 },
-  pensees: { tone: "bg-shape-neutral-white text-text-neutral-black", label: t.user_journey_pensees_label, order: 2 },
-  insight: { tone: "bg-shape-brand-brand text-text-neutral-black", label: t.user_journey_insight_label, order: 4 },
-  painpoint: { tone: "bg-shape-brand-darkest text-text-neutral-black", label: t.user_journey_painpoint_label, order: 4 },
-  opportunite: { tone: "bg-shape-brand-somber text-text-neutral-white", label: t.user_journey_opportunite_label, order: 5 },
+/**
+ * User journey d'un projet : deux colonnes par étape. rows : rangées de cases sous le titre d'étape (champ de l'étape,
+ * catégorie, span : nombre de colonnes occupées) ; emotionRow : rangée de la courbe des émotions.
+ */
+export type JourneyData = {
+  titre: string;
+  sousTitre: string;
+  voirEtape: string;
+  precedente: string;
+  suivante: string;
+  etapes: JourneyStep[];
+  etape: JourneyCell;
+  rows: { row: number; cells: { kind: string; field: string; span?: number }[] }[];
+  cells: Record<string, JourneyCell>;
+  emotionRow: number;
+  emotionOrder: number;
 };
-/** Rang de l'émotion dans la cascade d'une étape (après les pensées). */
-const EMOTION_ORDER = 3;
+
+/** User journey de Flash Invaders (Figma 6424:5697). */
+const flashJourney: JourneyData = {
+  titre: t.user_journey_titre,
+  sousTitre: t.user_journey_sous_titre,
+  voirEtape: t.user_journey_voir_etape,
+  precedente: t.user_journey_precedente,
+  suivante: t.user_journey_suivante,
+  etapes: t.user_journey_etapes,
+  etape: { tone: "bg-shape-brand-whitish text-text-neutral-black", label: t.user_journey_etape_label, order: 0 },
+  rows: [
+    { row: 2, cells: [{ kind: "contexte", field: "contexte_1" }, { kind: "contexte", field: "contexte_2" }] },
+    // Rangée 3 : motivations | pensées (motivations toujours à gauche, demande de l'utilisateur).
+    { row: 3, cells: [{ kind: "motivations", field: "motivations" }, { kind: "pensees", field: "pensees" }] },
+    { row: 5, cells: [{ kind: "insight", field: "insight" }, { kind: "painpoint", field: "painpoint" }] },
+    { row: 6, cells: [{ kind: "opportunite", field: "opportunite_1" }, { kind: "opportunite", field: "opportunite_2" }] },
+  ],
+  cells: {
+    contexte: { tone: "bg-shape-brand-bright text-text-neutral-black", label: t.user_journey_contexte_label, order: 1 },
+    pensees: { tone: "bg-shape-neutral-white text-text-neutral-black", label: t.user_journey_pensees_label, order: 2 },
+    // Motivations : color/brand/700, teinte de la marque absente des autres catégories (choix de l'utilisateur).
+    motivations: { tone: "bg-brand-700 text-text-neutral-white", label: t.user_journey_motivations_label, order: 2 },
+    insight: { tone: "bg-shape-brand-brand text-text-neutral-black", label: t.user_journey_insight_label, order: 4 },
+    painpoint: { tone: "bg-shape-brand-darkest text-text-neutral-black", label: t.user_journey_painpoint_label, order: 4 },
+    opportunite: { tone: "bg-shape-brand-somber text-text-neutral-white", label: t.user_journey_opportunite_label, order: 5 },
+  },
+  emotionRow: 4,
+  // Rang de l'émotion dans la cascade d'une étape (après les pensées).
+  emotionOrder: 3,
+};
+
+type JourneyRowCells = JourneyData["rows"][number]["cells"];
+
+/** Cases d'une rangée dans l'ordre d'affichage : les motivations toujours à gauche, dans tous les user journeys
+    (demande de l'utilisateur). */
+function ordered(cells: JourneyRowCells) {
+  return [...cells].sort((a, b) => Number(b.kind === "motivations") - Number(a.kind === "motivations"));
+}
+
+/** Rangées de la grille : à la hauteur de leur texte, sauf celle des émotions. */
+function gridRows(data: JourneyData) {
+  const count = Math.max(data.emotionRow, ...data.rows.map((r) => r.row));
+  return Array.from({ length: count }, (_, i) =>
+    i + 1 === data.emotionRow ? "minmax(0,var(--project-flash-journey-emotion-height))" : "auto",
+  ).join(" ");
+}
 
 /** Fondu et remontée à l'apparition ; delay : rang dans la cascade de l'étape. */
 function revealClass(shown: boolean) {
@@ -201,19 +369,19 @@ function revealClass(shown: boolean) {
 }
 
 function Cell({
-  kind,
+  cell,
   text,
   shown,
   style,
   titleStyle = false,
 }: {
-  kind: CellKind | "etape";
+  cell: JourneyCell;
   text: string;
   shown: boolean;
   style: CSSProperties;
   titleStyle?: boolean;
 }) {
-  const { tone, label, order } = CELL[kind];
+  const { tone, label, order } = cell;
   return (
     <div
       style={{ ...style, "--order": order } as CSSProperties}
@@ -227,8 +395,126 @@ function Cell({
   );
 }
 
-export function UserJourney() {
-  const etapes = t.user_journey_etapes;
+export function UserJourney({ data = flashJourney }: { data?: JourneyData }) {
+  const desktop = useMediaQuery(projectQuery);
+  return desktop ? <UserJourneyDesktop data={data} /> : <UserJourneyMobile data={data} />;
+}
+
+/**
+ * Mobile (proposition B choisie par l'utilisateur) : carrousel au doigt, une étape par écran (ses deux colonnes),
+ * accroché à chaque étape (scroll-snap). Courbe des émotions au-dessus : un point par étape, l'étape montrée affiche son
+ * icône d'émotion (demande de l'utilisateur) ; toucher un point montre son étape. Dessous : indicateur d'étapes (StepIndicator)
+ * (iconButton tertiary white, sans texte au curseur : tactile).
+ */
+function UserJourneyMobile({ data }: { data: JourneyData }) {
+  const etapes = data.etapes;
+  const slider = useRef<HTMLDivElement>(null);
+  const [current, setCurrent] = useState(0);
+
+  /* Pas d'une étape à la suivante : largeur d'une étape et écart entre deux. */
+  const step = (el: HTMLDivElement) => {
+    const first = el.firstElementChild as HTMLElement | null;
+    return first ? first.offsetWidth + parseFloat(getComputedStyle(el).columnGap) : el.clientWidth;
+  };
+  const go = (index: number) => {
+    const el = slider.current;
+    if (!el) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollTo({ left: index * step(el), behavior: reduce ? "instant" : "smooth" });
+  };
+  const onScroll = () => {
+    const el = slider.current;
+    if (el && el.clientWidth) setCurrent(Math.round(el.scrollLeft / step(el)));
+  };
+  // Flèches ← → du clavier (tablette, demande de l'utilisateur) : étape voisine, sans boucle, si ce user journey est le
+  // carrousel le plus visible à l'écran.
+  useArrowKeys(slider, (direction) => go(Math.min(etapes.length - 1, Math.max(0, current + direction))));
+
+  // Points de la courbe : centre de chaque part égale de la largeur ; hauteur Figma (rangée de 160) en pourcentage.
+  const x = (i: number) => ((i + 0.5) / etapes.length) * 100;
+  const y = (i: number) => (Number(etapes[i].emotion_hauteur) / 160) * 100;
+  const number = (i: number) => String(i + 1).padStart(2, "0");
+
+  return (
+    <div className="flex w-full flex-col gap-lg py-lg">
+      <div className="flex flex-col gap-xs">
+        <h3 className="type-subheading">{data.titre}</h3>
+        <p className="type-caption-small-italic">{data.sousTitre}</p>
+      </div>
+      <div className="relative h-(--project-flash-journey-curve-height-mobile)">
+        <svg aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible">
+          <polyline
+            points={etapes.map((_, i) => `${x(i)},${y(i)}`).join(" ")}
+            fill="none"
+            vectorEffect="non-scaling-stroke"
+            className="stroke-shape-brand-bright [stroke-width:var(--project-flash-journey-curve-width)]"
+          />
+        </svg>
+        {etapes.map((etape, i) => (
+          <button
+            key={etape.titre}
+            type="button"
+            aria-label={`${data.voirEtape} ${number(i)}`}
+            aria-current={i === current}
+            onClick={() => go(i)}
+            style={{ left: `${x(i)}%`, top: `${y(i)}%` }}
+            className="absolute flex size-(--icon-lg) -translate-1/2 items-center justify-center"
+          >
+            {i === current ? (
+              <span className="flex rounded-full bg-background-neutral-black">
+                <Icon name={etape.emotion} size="var(--icon-lg)" className="text-shape-brand-brand" />
+              </span>
+            ) : (
+              <span className="size-(--project-flash-journey-dot-mobile) rounded-full bg-shape-brand-brand" />
+            )}
+          </button>
+        ))}
+      </div>
+      {/* Les étapes glissent jusqu'au bord de l'écran (hors des marges spacing/md de la page), écart spacing/md entre
+          deux étapes (demande de l'utilisateur) ; au repos, l'étape montrée reste dans les marges. */}
+      <div
+        ref={slider}
+        onScroll={onScroll}
+        className="-mx-md flex snap-x snap-mandatory scroll-px-md gap-md overflow-x-auto overscroll-x-contain px-md [scrollbar-width:none]"
+      >
+        {etapes.map((etape) => (
+          <div key={etape.titre} className="grid w-full shrink-0 snap-start grid-cols-2 content-start gap-sm">
+            <div className="col-span-2 flex">
+              <Cell cell={data.etape} text={etape.titre} shown style={{ flex: 1 }} titleStyle />
+            </div>
+            {data.rows.flatMap(({ row, cells }) =>
+              ordered(cells).map(({ kind, field, span }, j) => (
+                <Cell
+                  key={`${row}-${j}`}
+                  cell={data.cells[kind]}
+                  text={etape[field]}
+                  shown
+                  style={span ? { gridColumn: `span ${span}` } : {}}
+                />
+              )),
+            )}
+          </div>
+        ))}
+      </div>
+      {/* Indicateur d'étapes du schéma Double Diamant (demande de l'utilisateur) : une pastille par étape ; pas de boucle,
+          boutons désactivés aux extrémités. */}
+      <StepIndicator
+        groups={[etapes.map((_, i) => ({ key: String(i), label: `${data.voirEtape} ${number(i)}` }))]}
+        current={String(current)}
+        onSelect={(key) => go(Number(key))}
+        previousLabel={data.precedente}
+        nextLabel={data.suivante}
+        onPrevious={() => go(current - 1)}
+        onNext={() => go(current + 1)}
+        previousDisabled={current === 0}
+        nextDisabled={current === etapes.length - 1}
+      />
+    </div>
+  );
+}
+
+function UserJourneyDesktop({ data }: { data: JourneyData }) {
+  const etapes = data.etapes;
   const track = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLDivElement>(null);
   const grid = useRef<HTMLDivElement>(null);
@@ -328,35 +614,44 @@ export function UserJourney() {
           className="sticky top-(--project-flash-journey-top) flex h-(--project-flash-journey-height) flex-col gap-lg overflow-hidden py-lg"
         >
           <div className="flex flex-col gap-xs">
-            <h3 className="type-subheading">{t.user_journey_titre}</h3>
-            <p className="type-caption-small-italic">{t.user_journey_sous_titre}</p>
+            <h3 className="type-subheading">{data.titre}</h3>
+            <p className="type-caption-small-italic">{data.sousTitre}</p>
           </div>
           <div
             ref={grid}
-            className="grid min-h-0 w-max flex-1 grid-cols-[repeat(20,var(--project-flash-journey-column))] grid-rows-[auto_auto_auto_minmax(0,var(--project-flash-journey-emotion-height))_auto_auto] content-start gap-sm will-change-transform"
+            style={{
+              gridTemplateColumns: `repeat(${etapes.length * 2},var(--project-flash-journey-column))`,
+              gridTemplateRows: gridRows(data),
+            }}
+            className="grid min-h-0 w-max flex-1 content-start gap-sm will-change-transform"
           >
             {etapes.map((etape, i) => {
               const shown = i < revealed;
               const col = i * 2 + 1;
               return [
                 <div key={`t${i}`} data-step-title style={{ gridColumn: `${col} / span 2`, gridRow: 1 }} className="flex">
-                  <Cell kind="etape" text={etape.titre} shown={shown} style={{ flex: 1 }} titleStyle />
+                  <Cell cell={data.etape} text={etape.titre} shown={shown} style={{ flex: 1 }} titleStyle />
                 </div>,
-                ...ROWS.flatMap(({ row, cells }) =>
-                  cells.map(([kind, field], j) => (
-                    <Cell
-                      key={`${row}-${i}-${j}`}
-                      kind={kind}
-                      text={etape[field] as string}
-                      shown={shown}
-                      style={{ gridColumn: col + j, gridRow: row }}
-                    />
-                  )),
-                ),
+                ...data.rows.flatMap(({ row, cells }) => {
+                  let start = col;
+                  return ordered(cells).map(({ kind, field, span = 1 }, j) => {
+                    const cell = (
+                      <Cell
+                        key={`${row}-${i}-${j}`}
+                        cell={data.cells[kind]}
+                        text={etape[field]}
+                        shown={shown}
+                        style={{ gridColumn: `${start} / span ${span}`, gridRow: row }}
+                      />
+                    );
+                    start += span;
+                    return cell;
+                  });
+                }),
               ];
             })}
             {/* Émotions : courbe (shape/brand/bright) entre les centres des étapes, icône (shape/brand/brand) sur chaque point. */}
-            <div ref={emotions} style={{ gridColumn: "1 / -1", gridRow: 4 }} className="relative">
+            <div ref={emotions} style={{ gridColumn: "1 / -1", gridRow: data.emotionRow }} className="relative">
               <svg
                 aria-hidden
                 style={{ clipPath: `inset(0 calc(100% - ${lastShown ? lastShown.x : 0}px) 0 0)` }}
@@ -368,7 +663,7 @@ export function UserJourney() {
                 <span key={i} style={{ left: p.x, top: p.y }} className="absolute flex -translate-1/2">
                   {/* Fond noir rond sous l'icône : la courbe ne se voit pas à travers les yeux et la bouche (demande de l'utilisateur). */}
                   <span
-                    style={{ "--order": EMOTION_ORDER } as CSSProperties}
+                    style={{ "--order": data.emotionOrder } as CSSProperties}
                     className={`flex rounded-full bg-background-neutral-black ${revealClass(i < revealed)}`}
                   >
                     <Icon name={etapes[i].emotion} size="var(--icon-lg)" className="text-shape-brand-brand" />

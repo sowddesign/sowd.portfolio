@@ -21,7 +21,8 @@ import { FloatingScrollBar } from "../FloatingScrollBar";
  *   « Télécharger au format PNG » (textualButton primary brand, DownloadSimple) : image haute qualité.
  * Mobile (pas de maquette Figma, choix de l'utilisateur) : ouverte sous la tuile Bonus, à sa hauteur (défile avec le site),
  *   sans trait du haut (celui sous la tuile) ; marges spacing/md comme les autres pages mobiles, mêmes écarts et même image ;
- *   boutons comme les autres pages mobiles de la méthode (demande de l'utilisateur) : côte à côte, écart spacing/md ;
+ *   boutons comme les autres pages mobiles de la méthode (demande de l'utilisateur) : l'un sous l'autre, primary au-dessus,
+ *   écart spacing/md ;
  *   trait noir sous les boutons, après la marge spacing/sm.
  * Boutons, à toutes les tailles d'écran comme les autres pages : si un texte ne tient pas sur une ligne à côté de son icône,
  * les deux prennent leur texte court ; si un texte court ne tient toujours pas,
@@ -244,10 +245,18 @@ export function MethodeFinish({
         )}
         {mobile && caption}
       </div>
-      <div ref={navRef} className={`grid w-full grid-cols-2 ${mobile ? "gap-x-md" : "gap-x-lg"} ${side}`}>
-        <div className="min-w-0">{secretButton}</div>
-        <div className="min-w-0">{nextButton}</div>
-      </div>
+      {/* Mobile : l'un sous l'autre, primary au-dessus (demande de l'utilisateur). */}
+      {mobile ? (
+        <div ref={navRef} className={`flex w-full flex-col gap-md ${side}`}>
+          <div className="min-w-0">{nextButton}</div>
+          <div className="min-w-0">{secretButton}</div>
+        </div>
+      ) : (
+        <div ref={navRef} className={`grid w-full grid-cols-2 gap-x-lg ${side}`}>
+          <div className="min-w-0">{secretButton}</div>
+          <div className="min-w-0">{nextButton}</div>
+        </div>
+      )}
     </div>
   );
 

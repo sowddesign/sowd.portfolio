@@ -498,9 +498,61 @@ function MethodeContainerMobile({ steps, className }: MethodeContainerProps) {
     }
   }, [selected, bonusOpen, open, smoothNextRef, stickyRow]);
 
+  /* Étape refermée : retour aux lignes des étapes, toutes visibles, la dernière (« Livrer ») calée en bas de l'écran
+     (sinon on arrive sur le haut de la section et ses boutons), en défilement doux et court (quickScrollTo, demandes de
+     l'utilisateur) ; lignes déjà toutes à l'écran : pas de défilement. */
+  const closedRef = useRef(false);
+  /* Ligne de l'étape refermée et sa position à l'écran juste avant la fermeture. */
+  const closedRow = useRef<{ index: number; top: number } | null>(null);
+  /* Repli en cours : un second clic est ignoré. */
+  const closingRef = useRef(false);
+  useLayoutEffect(() => {
+    const closed = closedRef.current;
+    closedRef.current = false;
+    const block = closed ? rootRef.current : null;
+    if (!block) return;
+    /* Avant l'affichage : la ligne refermée garde sa place à l'écran (sinon le contenu retiré fait sauter la page,
+       qui semble descendre puis remonter) ; le défilement doux part ensuite de là (demande de l'utilisateur). */
+    const before = closedRow.current;
+    closedRow.current = null;
+    const row = before ? block.children[before.index] : null;
+    if (before && row) window.scrollTo({ top: window.scrollY + row.getBoundingClientRect().top - before.top, behavior: "instant" });
+    /* Marge spacing/lg sous « Livrer » (demande de l'utilisateur). */
+    const gap = cssPx("--spacing-lg");
+    const box = block.getBoundingClientRect();
+    if (box.top >= cssNumber("--page-header-height") && box.bottom + gap <= window.innerHeight) return;
+    return quickScrollTo(() => block.getBoundingClientRect().bottom + gap + window.scrollY - window.innerHeight);
+  }, [open]);
+
   const toggle = (index: number) => {
     backToRowRef.current = open !== null && open !== index;
-    setOpen((current) => (current === index ? null : index));
+    if (open === index) {
+      if (closingRef.current) return;
+      const wrapper = rowRef.current?.parentElement;
+      const content = wrapper?.children[1];
+      const close = () => {
+        closingRef.current = false;
+        closedRef.current = true;
+        const top = wrapper?.getBoundingClientRect().top;
+        if (top !== undefined) closedRow.current = { index, top };
+        setOpen(null);
+        setSelected(null);
+      };
+      if (!(content instanceof HTMLElement)) return close();
+      closingRef.current = true;
+      const clipTop = Math.max(cssNumber("--page-header-height"), rowRef.current?.getBoundingClientRect().bottom ?? 0);
+      collapseContent(content, clipTop, close, (height) => {
+        const block = rootRef.current;
+        if (!block) return null;
+        const gap = cssPx("--spacing-lg");
+        const box = block.getBoundingClientRect();
+        const bottom = box.bottom - height;
+        if (box.top >= cssNumber("--page-header-height") && bottom + gap <= window.innerHeight) return null;
+        return window.scrollY + bottom + gap - window.innerHeight;
+      });
+      return;
+    }
+    setOpen(index);
     setSelected(null);
   };
 
@@ -583,6 +635,14 @@ function cssNumber(name: string) {
   return parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name)) || 0;
 }
 
+/** Longueur lue dans un token CSS, en px (« 24px » ou « 1.5rem »). */
+export function cssPx(name: string) {
+  const root = document.documentElement;
+  const value = getComputedStyle(root).getPropertyValue(name).trim();
+  const number = parseFloat(value) || 0;
+  return value.endsWith("rem") ? number * parseFloat(getComputedStyle(root).fontSize) : number;
+}
+
 /** Courbe cubic-bezier(x1, y1, x2, y2) lue dans un token CSS : progression (0 à 1) selon le temps (0 à 1). */
 function cssEasing(name: string) {
   const value = getComputedStyle(document.documentElement).getPropertyValue(name);
@@ -606,20 +666,22 @@ function cssEasing(name: string) {
 /**
  * Défilement de la page jusqu'à top, doux et court : --motion-duration-base, --motion-ease-out
  * (le défilement doux natif est trop long). Interrompu si l'utilisateur fait défiler ; mouvement réduit : direct.
- * Renvoie l'annulation.
+ * target : position, ou fonction relue à chaque image (cible qui bouge pendant le défilement, ex. une ligne qui
+ * s'agrandit au-dessus). Renvoie l'annulation.
  */
-function quickScrollTo(top: number) {
+export function quickScrollTo(target: number | (() => number)) {
+  const read = typeof target === "number" ? () => target : target;
   const from = window.scrollY;
   const duration = cssDuration("--motion-duration-base");
-  if (Math.abs(top - from) < 1 || duration <= 0 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    window.scrollTo({ top, behavior: "instant" });
+  if (Math.abs(read() - from) < 1 || duration <= 0 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    window.scrollTo({ top: read(), behavior: "instant" });
     return () => {};
   }
   const ease = cssEasing("--motion-ease-out");
   const start = performance.now();
   let frame = requestAnimationFrame(function step(now) {
     const t = Math.min(1, (now - start) / duration);
-    window.scrollTo({ top: from + (top - from) * ease(t), behavior: "instant" });
+    window.scrollTo({ top: from + (read() - from) * ease(t), behavior: "instant" });
     if (t < 1) frame = requestAnimationFrame(step);
     else stop();
   });
@@ -631,6 +693,48 @@ function quickScrollTo(top: number) {
   window.addEventListener("wheel", stop, { passive: true });
   window.addEventListener("touchstart", stop, { passive: true });
   return stop;
+}
+
+/**
+ * Repli animé d'un contenu ouvert, avant sa fermeture (option choisie par l'utilisateur) : la partie hors écran est
+ * retirée sans mouvement visible (marges négatives + découpe, défilement compensé), puis la partie visible sous la
+ * ligne (clipTop) se replie en fondu, les lignes suivantes remontant avec elle (--motion-duration-base,
+ * --motion-ease-out). done est appelé à la fin, styles encore posés (le contenu est alors retiré par React).
+ * finalScroll (hauteur repliée → défilement d'arrivée, ou null) : la page glisse vers sa position finale en même temps
+ * que le repli (même durée, même courbe), au lieu de remonter puis redescendre.
+ */
+export function collapseContent(
+  content: HTMLElement,
+  clipTop: number,
+  done: () => void,
+  finalScroll?: (height: number) => number | null,
+) {
+  const duration = cssDuration("--motion-duration-base");
+  const box = content.getBoundingClientRect();
+  const top = Math.max(box.top, clipTop);
+  const bottom = Math.min(box.bottom, window.innerHeight);
+  const height = bottom - top;
+  if (height <= 0 || duration <= 0 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return done();
+  const offset = top - box.top;
+  const rest = box.bottom - bottom;
+  /* Hauteur figée : le contenu ne doit plus changer de taille pendant le repli (ex. hauteurs liées à l'en-tête bloqué). */
+  content.style.height = `${box.height}px`;
+  content.style.overflow = "clip";
+  content.style.marginTop = `${-offset}px`;
+  content.style.marginBottom = `${-rest}px`;
+  content.style.clipPath = `inset(${offset}px 0 ${rest}px 0)`;
+  window.scrollTo({ top: window.scrollY + content.getBoundingClientRect().top + offset - top, behavior: "instant" });
+  const easing = getComputedStyle(document.documentElement).getPropertyValue("--motion-ease-out").trim() || "ease-out";
+  const animation = content.animate(
+    [
+      { marginBottom: `${-rest}px`, clipPath: `inset(${offset}px 0 ${rest}px 0)`, opacity: 1 },
+      { marginBottom: `${-(rest + height)}px`, clipPath: `inset(${offset}px 0 ${rest + height}px 0)`, opacity: 0 },
+    ],
+    { duration, easing, fill: "forwards" },
+  );
+  animation.onfinish = done;
+  const end = finalScroll?.(height);
+  if (end !== null && end !== undefined) quickScrollTo(end);
 }
 
 /** Durée lue dans un token CSS, en ms (le CSS compilé peut l'écrire en secondes, ex. « .3s »). */

@@ -3,8 +3,9 @@ import { flashInvaders as t } from "@/content/texts";
 import { ProjectImage } from "@/components/ui/ProjectImage";
 import { RichLines } from "@/components/ui/RichText";
 import { parseLine } from "@/lib/markdown";
-import { AuditScreens, BenchmarkZoom, DesignSystemScreens, Phases, ScrollZoom } from "./FlashInvadersMedia";
+import { ArborescenceMobile, AuditScreens, BenchmarkZoom, DesignSystemScreens, Phases, ScrollZoom } from "./FlashInvadersMedia";
 import { ProjectVideo } from "./ProjectVideo";
+import { Block, BlockTitle, Divider, Field, FixedMedia, Media, PhaseBlocks } from "./ProjectBlocks";
 import { Persona, UserJourney } from "./FlashInvadersDefinir";
 
 /*
@@ -30,14 +31,6 @@ function Rich({ text }: { text: string }) {
   return <RichLines lines={text.split("\n").map((line) => parseLine(line, fail))} size="body" background="dark" />;
 }
 
-function Divider({ vertical = false }: { vertical?: boolean }) {
-  return vertical ? (
-    <span aria-hidden className="w-0 shrink-0 self-stretch border-l border-shape-neutral-white" />
-  ) : (
-    <span aria-hidden className="w-full shrink-0 border-t border-shape-neutral-white" />
-  );
-}
-
 function Bullets({ items }: { items: string[] }) {
   return (
     <ul className="type-body-regular list-disc ps-lg text-pretty">
@@ -47,46 +40,6 @@ function Bullets({ items }: { items: string[] }) {
         </li>
       ))}
     </ul>
-  );
-}
-
-/** Titre de bloc (headings/H4) et sous-titre facultatif (captionText/small/italic), écart spacing/xs. */
-function BlockTitle({ title, subtitle }: { title: string; subtitle?: string }) {
-  return (
-    <div className="flex flex-col gap-xs">
-      <h3 className="type-h4">{title}</h3>
-      {subtitle && <p className="type-caption-small-italic">{subtitle}</p>}
-    </div>
-  );
-}
-
-/** Libellé (body/accentuation) puis son contenu, écart spacing/sm. */
-function Field({ label, labelClassName = "", children }: { label: string; labelClassName?: string; children: ReactNode }) {
-  return (
-    <div className="flex flex-col gap-sm">
-      <p className={`type-body-accentuation ${labelClassName}`}>{label}</p>
-      {children}
-    </div>
-  );
-}
-
-/** Bloc : texte (écarts spacing/lg, marges haut et bas spacing/lg), trait vertical, média ; mediaFirst : média à gauche. */
-function Block({ text, media, mediaFirst = false }: { text: ReactNode; media: ReactNode; mediaFirst?: boolean }) {
-  return (
-    <div className={`flex w-full gap-lg ${mediaFirst ? "flex-row-reverse" : ""}`}>
-      <div className="flex min-w-0 flex-1 flex-col gap-lg py-lg">{text}</div>
-      <Divider vertical />
-      {media}
-    </div>
-  );
-}
-
-/** Colonne média : remplit la hauteur du bloc, donnée par le texte (marges haut et bas spacing/lg). */
-function Media({ children }: { children: ReactNode }) {
-  return (
-    <div className="relative min-w-0 flex-1 self-stretch">
-      <div className="absolute inset-x-none inset-y-lg flex flex-col">{children}</div>
-    </div>
   );
 }
 
@@ -110,11 +63,12 @@ function Entretiens() {
             <Bullets items={t.entretiens_criteres} />
           </Field>
           <Divider />
-          {/* Questions : une rangée par question (question | objectif, moitié chacun, écart spacing/sm). */}
+          {/* Questions : une rangée par question (question | objectif, moitié chacun, écart spacing/sm).
+              Mobile : objectif sous la question, écart spacing/xs (choix de l'utilisateur). */}
           <div className="flex flex-col gap-sm">
             <p className="type-body-accentuation">{t.entretiens_questions_label}</p>
             {t.entretiens_questions.map(({ question, objectif }, i) => (
-              <div key={question} className="flex w-full gap-sm">
+              <div key={question} className="flex w-full flex-col gap-xs project-desktop:flex-row project-desktop:gap-sm">
                 <ol start={i + 1} className="type-body-regular min-w-0 flex-1 list-decimal ps-lg text-pretty">
                   <li>{question}</li>
                 </ol>
@@ -189,7 +143,7 @@ function Benchmark() {
       media={
         <Media>
           {/* Image entière, à spacing/lg du trait, du bord de page et des bords haut et bas du bloc (demande de l'utilisateur). */}
-          <div className="min-h-0 flex-1">
+          <div className="aspect-(--project-flash-benchmark-image-ratio) min-h-0 project-desktop:aspect-auto project-desktop:flex-1">
             <BenchmarkZoom src={`${IMG}/benchmark.webp`} />
           </div>
         </Media>
@@ -217,7 +171,7 @@ function Observation() {
       media={
         <Media>
           {/* Figma : image « Fill » sur toute la hauteur du bloc. */}
-          <div className="relative flex-1 overflow-hidden rounded-xs">
+          <div className="relative aspect-(--project-flash-observation-ratio) overflow-hidden rounded-xs project-desktop:aspect-auto project-desktop:flex-1">
             <ProjectImage
               src={`${IMG}/observation.webp`}
               mobile={{ mode: "fill", ratio: "671.5 / 593" }}
@@ -258,13 +212,14 @@ function Questionnaire() {
       media={
         <Media>
           {/* Questionnaire intégré (annotation Figma) : à la hauteur du bloc, défilé à l'intérieur ; pas plus haut que la
-              place visible sous les en-têtes bloqués, centré dans le bloc (demande de l'utilisateur, comme l'audit). */}
+              place visible sous les en-têtes bloqués, centré dans le bloc (demande de l'utilisateur, comme l'audit).
+              Mobile : même hauteur que les embeds Figma, --project-flash-embed-height-mobile (demande de l'utilisateur). */}
           <div className="flex size-full items-center">
             <iframe
               src={t.questionnaire_embed}
               title={t.questionnaire_lien_texte}
               loading="lazy"
-              className="h-full max-h-(--project-flash-visible-height) w-full rounded-xs border-0"
+              className="h-(--project-flash-embed-height-mobile) w-full rounded-xs border-0 project-desktop:h-full project-desktop:max-h-(--project-flash-visible-height)"
             />
           </div>
         </Media>
@@ -306,11 +261,6 @@ function colorOf(page: string) {
 
 /* ---------- Blocs des phases Développer et Livrer (Figma 6458:8809) ---------- */
 
-/** Colonne média à sa propre hauteur (proportions du cadre Figma), marges haut et bas spacing/lg. */
-function FixedMedia({ children }: { children: ReactNode }) {
-  return <div className="min-w-0 flex-1 py-lg">{children}</div>;
-}
-
 /** Arborescence : titre, trait, puis texte (moitié gauche) et tableau de post-it de la page Flash Invaders
     sur toute la largeur (Figma : grille de 2 colonnes, écart spacing/lg). */
 function Arborescence() {
@@ -318,14 +268,28 @@ function Arborescence() {
     <div className="flex w-full flex-col gap-lg py-lg">
       <BlockTitle title={t.arborescence_titre} />
       <Divider />
-      <div className="grid w-full grid-cols-2 gap-lg">
+      <div className="grid w-full grid-cols-1 gap-lg project-desktop:grid-cols-2">
         <Field label={t.arborescence_audit_label}>
           <p className="type-body-regular text-pretty">{t.arborescence_audit}</p>
         </Field>
+        {/* Mobile (proposition B choisie par l'utilisateur) : post-it regroupés par page, dans l'ordre du tableau
+            (rangée puis colonne), chaque page dans une ligne à ouvrir. */}
+        <ArborescenceMobile
+          className="project-desktop:hidden"
+          groups={t.arborescence_legende.map(({ page, nom }) => ({
+            page,
+            nom,
+            color: colorOf(page),
+            items: t.arborescence_postits
+              .filter((p) => p.page === page)
+              .sort((a, b) => Number(a.ligne) - Number(b.ligne) || Number(a.colonne) - Number(b.colonne))
+              .map(({ ligne, colonne, texte }) => ({ key: `${ligne}-${colonne}`, text: <Rich text={texte} /> })),
+          }))}
+        />
         {/* Tableau de post-it (Figma 6424:7732) : grille de 10 colonnes et 6 rangées égales, écart spacing/sm, hauteur
             fixe --project-flash-board-height ; post-it de la page Flash Invaders décalés d'une colonne (sa grille en a 12,
-            la première vide). Légende sur les 2 dernières colonnes des rangées 5 et 6. */}
-        <div className="col-span-2 grid h-(--project-flash-board-height) grid-cols-10 grid-rows-6 gap-sm">
+            la première vide). Légende sur les 2 dernières colonnes des rangées 5 et 6. Desktop et tablette. */}
+        <div className="col-span-2 hidden h-(--project-flash-board-height) grid-cols-10 grid-rows-6 gap-sm project-desktop:grid">
           {t.arborescence_postits.map(({ ligne, colonne, page, texte, etiquette }) => (
             <div
               key={`${ligne}-${colonne}`}
@@ -360,15 +324,31 @@ function Wireframe() {
         <>
           <BlockTitle title={t.wireframe_titre} subtitle={t.wireframe_sous_titre} />
           <Field label={t.wireframe_deroule_label}>
-            <p className="type-body-regular text-pretty">{t.wireframe_deroule}</p>
+            <p className="type-body-regular text-pretty">
+              <Rich text={t.wireframe_deroule} />
+            </p>
           </Field>
           <Divider />
+          <Field label={t.wireframe_methode_label}>
+            <p className="type-body-regular text-pretty">
+              <Rich text={t.wireframe_methode} />
+            </p>
+          </Field>
         </>
       }
       media={
-        /* Marges haut et bas spacing/lg, comme les autres médias (demande de l'utilisateur ; Figma : sans marges). */
+        /* Marges haut et bas spacing/lg, comme les autres médias (demande de l'utilisateur ; Figma : sans marges).
+           Mobile (demande de l'utilisateur) : cadre pleine largeur, 3/5 de la hauteur de l'écran
+           (--project-flash-embed-height-mobile). Tablette et desktop (demande de l'utilisateur) : toute la largeur de la
+           colonne, à la place visible de l'écran sous l'en-tête du site et l'en-tête de phase, marges spacing/lg
+           (--project-flash-visible-height). */
         <FixedMedia>
-          <FigmaEmbed src={t.wireframe_embed} title={t.wireframe_titre} ratio="var(--project-flash-wireframe-ratio)" />
+          <FigmaEmbed
+            src={t.wireframe_embed}
+            title={t.wireframe_titre}
+            ratio="var(--project-flash-wireframe-ratio)"
+            className="aspect-auto! h-(--project-flash-embed-height-mobile) project-desktop:h-(--project-flash-visible-height)"
+          />
         </FixedMedia>
       }
     />
@@ -384,7 +364,6 @@ function DesignSystem() {
           <Field label={t.design_system_label}>
             <p className="type-body-regular text-pretty">{t.design_system_texte}</p>
           </Field>
-          <Divider />
         </>
       }
       mediaFirst
@@ -406,15 +385,21 @@ function Prototype() {
           <Field label={t.prototype_deroule_label}>
             <p className="type-body-regular text-pretty">{t.prototype_deroule}</p>
           </Field>
-          <Divider />
         </>
       }
       media={
         <FixedMedia>
           {/* Figma : vidéo en « Fit » dans un cadre de 671,5 × 537 : le cadre de la vidéo (coins, contrôles) prend la
               taille de la vidéo (496 × 1072, comme la page Flash Invaders), toute la hauteur du cadre, centré. */}
-          <div className="flex aspect-(--project-flash-prototype-ratio) w-full justify-center">
-            <ProjectVideo src={`${IMG}/prototype.mp4`} title={t.prototype_titre} ratio="496 / 1072" className="h-full w-auto! aspect-(--video-ratio)" />
+          {/* Mobile (demande de l'utilisateur) : vidéo à la hauteur de la place visible de l'écran
+              (--project-flash-visible-height), à ses proportions, centrée. */}
+          <div className="flex w-full justify-center project-desktop:aspect-(--project-flash-prototype-ratio)">
+            <ProjectVideo
+              src={`${IMG}/prototype.mp4`}
+              title={t.prototype_titre}
+              ratio="496 / 1072"
+              className="aspect-(--video-ratio) h-(--project-flash-visible-height) w-auto! project-desktop:h-full"
+            />
           </div>
         </FixedMedia>
       }
@@ -431,33 +416,22 @@ function Presentation() {
           <Field label={t.presentation_label}>
             <p className="type-body-regular text-pretty">{t.presentation_texte}</p>
           </Field>
-          <Divider />
         </>
       }
       mediaFirst
       media={
-        /* Figma : cadre de 380 avec ses propres marges haut et bas spacing/lg, dans la colonne déjà à spacing/lg. */
+        /* Figma : cadre de 380 avec ses propres marges haut et bas spacing/lg, dans la colonne déjà à spacing/lg
+           (mobile : marges de la colonne seules, comme les autres médias ; cadre pleine largeur, 3/5 de la hauteur de
+           l'écran, --project-flash-embed-height-mobile, demande de l'utilisateur). */
         <FixedMedia>
-          <div className="py-lg">
-            <FigmaEmbed src={t.presentation_embed} title={t.presentation_titre} ratio="var(--project-flash-presentation-ratio)" />
+          <div className="project-desktop:py-lg">
+            <FigmaEmbed src={t.presentation_embed} title={t.presentation_titre} ratio="var(--project-flash-presentation-ratio)"
+              className="not-tablet:aspect-auto! not-tablet:h-(--project-flash-embed-height-mobile)"
+            />
           </div>
         </FixedMedia>
       }
     />
-  );
-}
-
-/** Blocs d'une phase séparés par un trait (le trait avant l'encart du bas est dans PhaseOutro). */
-function PhaseBlocks({ blocks }: { blocks: ReactNode[] }) {
-  return (
-    <div className="flex w-full flex-col px-lg">
-      {blocks.map((block, i) => (
-        <div key={i} className="flex w-full flex-col">
-          {i > 0 && <Divider />}
-          {block}
-        </div>
-      ))}
-    </div>
   );
 }
 
@@ -466,14 +440,15 @@ export function FlashInvadersContent() {
   return (
     <div className="flex w-full flex-col pt-xxl text-text-neutral-white">
       {/* Contexte : grille de 4 colonnes (gouttière spacing/lg) ; titre et rôles sur la première ligne, texte dessous. */}
-      <div className="grid grid-cols-4 gap-lg px-lg pb-lg">
-        <h2 className="type-h4 col-span-2">{t.contexte_titre}</h2>
-        <ul className="type-swiss-accentuation col-span-2 flex items-center justify-end gap-lg">
+      {/* Mobile (demande de l'utilisateur) : rôles tout en haut, puis titre et texte sur toute la largeur. */}
+      <div className="grid grid-cols-4 gap-lg px-md pb-lg project-desktop:px-lg">
+        <h2 className="type-h4 col-span-4 project-desktop:col-span-2">{t.contexte_titre}</h2>
+        <ul className="type-swiss-accentuation -order-1 col-span-4 flex items-center gap-lg project-desktop:order-none project-desktop:col-span-2 project-desktop:justify-end">
           {t.roles.map((role) => (
             <li key={role}>{role}</li>
           ))}
         </ul>
-        <div className="type-caption-regular col-span-2 flex flex-col text-pretty">
+        <div className="type-caption-regular col-span-4 flex flex-col text-pretty project-desktop:col-span-2">
           {t.contexte_paragraphes.map((paragraph) => (
             <p key={paragraph}>
               <Rich text={paragraph} />
@@ -485,6 +460,7 @@ export function FlashInvadersContent() {
       {/* Figma : spacing/xxl avant l'en-tête de phase, bloqué en haut de l'écran avec son trait (demande de l'utilisateur) ;
           une phase à la fois, « suivante » / « précédente » de l'en-tête passent de l'une à l'autre (demande de l'utilisateur). */}
       <Phases
+        labels={{ methode: t.encart_methode, suite: t.encart_suite, debut: t.encart_debut }}
         phases={[
           {
             title: t.phase_1_titre,
@@ -494,7 +470,7 @@ export function FlashInvadersContent() {
             outro: t.phase_1_encart,
             content: (
               <>
-                <div className="flex w-full flex-col px-lg">
+                <div className="flex w-full flex-col px-md project-desktop:px-lg">
                   {blocks.map((block, i) => (
                     <div key={i} className="flex w-full flex-col">
                       {i > 0 && <Divider />}
@@ -514,7 +490,7 @@ export function FlashInvadersContent() {
             outro: t.phase_2_encart,
             content: (
               <>
-                <div className="flex w-full flex-col px-lg">
+                <div className="flex w-full flex-col px-md project-desktop:px-lg">
                   <Persona />
                   <Divider />
                   <UserJourney />

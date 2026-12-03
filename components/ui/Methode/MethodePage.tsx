@@ -37,7 +37,7 @@ import { FloatingScrollBar } from "../FloatingScrollBar";
  *   de la visite pour cette page (demandes de l'utilisateur).
  *   Écarts spacing/xl (en-tête → contenu, contenu → trait, trait → partie suivante), marges spacing/md ;
  *   groupes de « En quelques mots » à spacing/md, paragraphes à spacing/xs. Sous l'accordéon : boutons du projet
- *   et de l'étape suivante côte à côte (gouttière spacing/md, textes courts du mobile).
+ *   et de l'étape suivante l'un sous l'autre, étape suivante (primary) au-dessus (écart spacing/md, demande de l'utilisateur).
  *
  * Agrandissement (desktop et mobile, demande de l'utilisateur) : un clic sur une image l'affiche en grand
  * par-dessus la page (ImageLightbox, carrousel des images de la page), « Agrandir » au curseur.
@@ -443,9 +443,10 @@ export function MethodePage({
               {projet}
             </AccordionPart>
             {divider}
-            <div ref={navRef} className="grid grid-cols-2 gap-x-md px-md">
-              {projectButton}
+            {/* Boutons l'un sous l'autre, primary au-dessus (demande de l'utilisateur). */}
+            <div ref={navRef} className="flex flex-col gap-md px-md">
               {nextButton}
+              {projectButton}
             </div>
           </div>
         </div>

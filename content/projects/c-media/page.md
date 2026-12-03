@@ -20,6 +20,28 @@ roles:
   - Prototype
   - Documentation
 
+# Phases : chaque section (L'entreprise, Les projets, Apprentissages) est une phase, comme sur Flash Invaders.
+# Titre de la phase : entreprise_titre, projets_titre, apprentissages_titre (plus bas).
+# Numéro, sous-titre (replié quand l'en-tête est bloqué), texte de l'encart du bas (desktop)
+# et page de la méthode ouverte par le bouton de l'encart (nom du fichier dans content/methode/intros/ ou sections/).
+# « ??? » : à remplir.
+phase_1_numero: (01)
+phase_1_sous_titre: "Comprendre le contexte"
+phase_1_encart: "Les méthodes que j'ai appliquées dans ce contexte sont détaillées une à une dans ma démarche UX."
+phase_1_methode: "???"
+phase_2_numero: (02)
+phase_2_sous_titre: "Concevoir les solutions"
+phase_2_encart: "Les méthodes utilisées sur ces projets sont détaillées une à une dans la démarche UX, avec leurs livrables."
+phase_2_methode: "???"
+phase_3_numero: (03)
+phase_3_sous_titre: "Retenir l'essentiel"
+phase_3_encart: "Ce que j'ai appris chez C-Média se retrouve dans la démarche UX, détaillée méthode par méthode."
+phase_3_methode: "???"
+# Boutons de l'encart : vers la méthode, vers la phase suivante, et sur la dernière phase retour à la première
+encart_methode: Voir ma démarche UX
+encart_suite: Voir l’étape suivante
+encart_debut: Retourner au début
+
 # L'entreprise
 entreprise_titre: L'entreprise
 entreprise_groupe_titre: Cegedim & C-Media
@@ -34,9 +56,13 @@ entreprise_canaux:
 entreprise_solutions_texte: "Les solutions proposées s'adressent aux laboratoires, aux enseignes et aux pharmacies, pour déployer des campagnes de communication, animer les points de vente et mettre en valeur les produits."
 entreprise_logo_groupe: Logo Cegedim
 entreprise_logo_filiale: Logo C-Media
+# Libellé au-dessus des trois textes de l'entreprise
+# Note sous un titre de bloc (L'entreprise, projet 1) : capture vidéo à venir
 
 # L'équipe
 equipe_titre: L'équipe
+# Libellé au-dessus des textes de l'équipe
+equipe_label: "Organisation :"
 equipe_texte_1: "Mon tuteur, lead designer, m'accompagnait tout en me laissant une réelle autonomie sur mes sujets."
 equipe_texte_2: "Nous travaillions en binôme, avec des revues croisées et un design system partagé. "
 equipe_texte_3: "J'ai eu l'occasion de collaborer avec les PO/PM sur le cadrage et la récolte des besoins, ainsi qu'avec les développeurs basés au Maroc, via les outils Zoom, Figma et Jira."
@@ -66,7 +92,7 @@ schema_apprentissages: Apprentissages
 
 # Les projets
 projets_titre: Les projets
-projets_intervention: Mon intervention
+projets_intervention: "Mon intervention :"
 
 projet_1_titre: Application Mobile
 projet_1_texte: "Cette application accompagne les promoteurs dans la négociation et l'installation de supports publicitaires en pharmacie. Son interface était vieillissante et certains parcours comportaient des saisies redondantes."
@@ -101,6 +127,8 @@ projet_3_action_3_texte: "J'ai présenté mes propositions aux administrateurs i
 
 # Apprentissages : ce que j'ai appris, puis ce que j'aimerais faire (en couleur)
 apprentissages_titre: Apprentissages
+# Libellé (en couleur) devant ce que j'aimerais faire
+appris_suite_label: "A l'avenir"
 appris_1_titre: Ateliers
 appris_1_texte: "J'ai appris à préparer et à structurer un atelier sans commencer directement par les maquettes. Poser le contexte, formuler une problématique claire et utiliser des schémas pour m'aider à lancer la discussion et à cadrer les échanges."
 appris_1_suite: "J'aimerais maintenant animer des ateliers avec des participants que je ne connais pas. Je souhaite aussi développer des techniques pour maintenir l'attention pendant les sessions longues et recentrer les échanges lorsque des sujets annexes prennent le dessus."

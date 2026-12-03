@@ -125,7 +125,7 @@
      l'en-tête du site, pour que tout reste visible au survol sans défiler (demande de l'utilisateur ; ancien plafond 720). */
   --double-flower-height: calc(100svh - var(--page-header-height, 0px));
   --double-flower-mobile-scene-height: 32.1875rem; /* 515 : hauteur fixe de la scène mobile dans Figma (sans variable) */
-  --double-flower-step-dot: var(--spacing-xs); /* mobile : pastilles de l'indicateur d'étapes, 8 comme le guide de l'éditeur (essai, choix de l'utilisateur) */
+  --step-indicator-dot: var(--spacing-xs); /* StepIndicator (mobile) : pastilles de l'indicateur d'étapes, 8 comme le guide de l'éditeur (essai, choix de l'utilisateur) */
   --double-flower-credit-height: 3.25rem; /* 52 : hauteur fixe du copyright desktop dans Figma (sans variable) */
 
   /*
@@ -520,17 +520,24 @@
   --project-flash-visible-height: calc(100svh - var(--page-header-height, 0px) - var(--project-flash-step-height, 0px) - 2 * var(--spacing-lg));
   /* Benchmark : proportions de l'image des quatre écrans (1920 × 969 px). */
   --project-flash-benchmark-image-ratio: 1920 / 969;
+  /* Observation (mobile) : proportions du cadre Figma de l'image (671,5 × 593). */
+  --project-flash-observation-ratio: 671.5 / 593;
   /* Développer et Livrer (page d'essai FlashinvadersBis) : proportions des cadres médias Figma (6458:8809). */
   --project-flash-wireframe-ratio: 671.5 / 649;
   --project-flash-design-system-ratio: 671.5 / 377.72;
   --project-flash-prototype-ratio: 671.5 / 537;
-  --project-flash-presentation-ratio: 671.5 / 332; /* cadre 380 moins ses marges spacing/lg */
+  /* Tablette et desktop : cadre 380 moins ses marges spacing/lg (mobile : hauteur de l'écran, voir FlashInvadersContent). */
+  --project-flash-presentation-ratio: 671.5 / 332;
+  /* Mobile : hauteur des embeds Figma (Wireframe, Présentation), 3/5 de l'écran (choix de l'utilisateur). */
+  --project-flash-embed-height-mobile: calc(100svh * 3 / 5);
   --project-flash-board-height: 36.6875rem; /* 587, hauteur fixe du tableau de l'arborescence (sans variable Figma) */
   /* Persona (Figma 6424:6819) : largeur des boutons Principal / Secondaire (120), des libellés Âge, Études… (80) et écart
      entre ces lignes (10), valeurs Figma sans variable. */
   --project-flash-persona-button-width: var(--p-number-120);
   --project-flash-persona-label-width: var(--p-number-80);
   --project-flash-persona-info-gap: 0.625rem; /* 10 */
+  /* Mobile : proportions de la photo pleine largeur, au-dessus du nom (aperçu validé par l'utilisateur). */
+  --project-flash-persona-photo-ratio-mobile: 4 / 3;
   /* User journey (Figma 6424:5697) : colonnes de 180 et trait de la courbe de 2, sans variable. Les rangées de cases
      prennent la hauteur de leur texte ; la rangée des émotions prend la place qui reste à l'écran, 160 au plus (Figma),
      émojis icon/lg comme Figma (option A, en test, choix de l'utilisateur). Hauteur du bloc bloqué, titre compris. */
@@ -538,6 +545,9 @@
   --project-flash-journey-emotion-height: 10rem; /* 160 */
   --project-flash-journey-height: calc(100svh - var(--project-flash-journey-top));
   --project-flash-journey-curve-width: var(--p-number-2);
+  /* Mobile (carrousel) : hauteur de la courbe des émotions et taille des points des étapes non montrées (à l'essai). */
+  --project-flash-journey-curve-height-mobile: var(--p-number-80);
+  --project-flash-journey-dot-mobile: var(--spacing-sm);
   /* Bloqué sous l'en-tête du site et l'en-tête de phase pendant le défilement horizontal. */
   --project-flash-journey-top: calc(var(--page-header-height, 0px) + var(--project-flash-step-height, 0px));
   /* Défilement vertical sans glissement, au début et à la fin du bloc bloqué : 1/4 d'écran (choix de l'utilisateur). */
@@ -549,9 +559,29 @@
 
   /* Pages projet — images des projets en 4 colonnes : pas plus larges que dans la maquette (Figma 684), demande de l'utilisateur. */
   --project-image-max-width: 42.75rem; /* 684 */
-  /* Page C-Média — images de « Mon intervention » en desktop : même hauteur pour toutes, largeur de la colonne
-     (choix de l'utilisateur : 240, sans variable Figma). */
-  --project-intervention-image-height: 15rem; /* 240 */
+  /* Page C-Média (Figma 6468:11655, valeurs sans variable) — images de « Mon intervention » en desktop : même hauteur
+     pour toutes, largeur de la colonne (344) ; logos de l'entreprise : rangée à la hauteur du logo C-Média (130),
+     logo Cegedim 61,157 de haut ; image de l'entreprise 278 de haut. */
+  --project-intervention-image-height: 21.5rem; /* 344 */
+  --project-cmedia-logos-height: 8.125rem; /* 130 */
+  --project-cmedia-logo-groupe-height: 3.8223rem; /* 61,157 */
+  --project-cmedia-entreprise-image-height: 17.375rem; /* 278 */
+
+  /* Page graine (Figma 6474:45846, valeurs sans variable) — proportions des cadres d'images (mobile) et durée
+     d'affichage d'un écran du benchmark avant le suivant (demande de l'utilisateur, valeur d'essai). */
+  --project-graine-idees-ratio: 671.5 / 328;
+  --project-graine-recherche-ratio: 671.5 / 439;
+  --project-graine-logo-ratio: 332.437 / 96.499; /* Livrer : cadre du logo en sticker (Figma « image 41 », image en « Fit ») */
+  --project-graine-benchmark-interval: 7s;
+  /* Persona : largeur des libellés (Âge, Métier…), valeur Figma sans variable (laissée en dur, demande de l'utilisateur). */
+  --project-graine-persona-label-width: 6rem; /* 96 */
+  /* Valeurs Figma sans variable, laissées en dur (demande de l'utilisateur) : écart de 10 (motivations du persona,
+     schéma de l'arborescence), hauteur des images des carrousels de Développer, hauteur du schéma de l'arborescence. */
+  --project-graine-gap: 0.625rem; /* 10 */
+  --project-graine-media-height: 23.6074rem; /* 377,72 */
+  --project-graine-arborescence-height: 20.3125rem; /* 325 */
+  /* Atelier : proportions des photos (1434 × 1227), carrousel sur toute la largeur de la colonne. */
+  --project-graine-atelier-ratio: 1434 / 1227;
 
   /* projetHubContainer « autres » — hauteur de la carte (Figma 230, sans variable). */
   --projet-hub-autres-height: 14.375rem; /* 230 */

@@ -16,9 +16,9 @@ import { parseLines, type MdLine } from "@/lib/markdown";
 import { useCursorLabel } from "../CursorLabel";
 import { Icon } from "../Icon";
 import type { IconName } from "../Icon/icon-names";
-import { colorTransition } from "../button-tones";
 import { IconButton } from "../IconButton";
 import { RichLines } from "../RichText";
+import { StepIndicator } from "../StepIndicator";
 import { TextualButton } from "../TextualButton";
 import { tokenDuration } from "../token-duration";
 import { reducedMotionQuery, touchQuery, useMediaQuery } from "../use-media-query";
@@ -1033,56 +1033,26 @@ export function DoubleFlower({ diamonds = false, className = "" }: DoubleFlowerP
               {looped ? commun.double_redecouvrir : commun.double_commencer}
             </TextualButton>
           ) : (
-            <div className="flex items-center gap-xs">
-              {/* Précédent : à diamonds, ramène à l'état initial (demande de l'utilisateur). */}
-              <IconButton
-                icon="CaretLeft"
-                label={commun.double_etape_precedente}
-                cursorLabel={null}
-                variant="tertiary"
-                color="white"
-                onClick={() =>
-                  navigate(phaseIndex < 0 ? "default" : phaseIndex === 0 ? "diamonds" : phases[phaseIndex - 1])
-                }
-              />
-              {/* Repères en pastilles (choix de l'utilisateur, comme le guide de l'éditeur), centrés entre précédent et
-                  suivant ; zone d'appui de la taille d'une icône. */}
-              <div className="flex flex-1 justify-center gap-sm">
-                {[phases.slice(0, 3), phases.slice(3)].map((group, g) => (
-                  <div key={g} className="flex">
-                    {group.map((phase) => (
-                      <button
-                        key={phase}
-                        type="button"
-                        aria-label={zoneLabel[phase]}
-                        aria-current={step === phase ? "step" : undefined}
-                        onClick={() => toggle(phase)}
-                        className="flex size-(--icon-lg) cursor-pointer items-center justify-center"
-                      >
-                        <span
-                          aria-hidden
-                          className={`size-(--double-flower-step-dot) rounded-full ${colorTransition} ${step === phase ? "bg-shape-brand-bright" : "bg-faded-white-40"}`}
-                        />
-                      </button>
-                    ))}
-                  </div>
-                ))}
-              </div>
-              {/* Suivant : en boucle, 04 ramène à l'état initial (le bouton devient Re-découvrir). */}
-              <IconButton
-                icon="CaretRight"
-                label={commun.double_etape_suivante}
-                cursorLabel={null}
-                variant="tertiary"
-                color="white"
-                onClick={() => {
-                  if (phaseIndex >= phases.length - 1) {
-                    setLooped(true);
-                    navigate("default");
-                  } else navigate(phases[phaseIndex + 1]);
-                }}
-              />
-            </div>
+            /* Précédent : à diamonds, ramène à l'état initial (demande de l'utilisateur). Suivant : en boucle, 04 ramène
+               à l'état initial (le bouton devient Re-découvrir). Pastilles en deux groupes (3 + le reste). */
+            <StepIndicator
+              groups={[phases.slice(0, 3), phases.slice(3)].map((group) =>
+                group.map((phase) => ({ key: phase, label: zoneLabel[phase] })),
+              )}
+              current={step}
+              onSelect={(phase) => toggle(phase as Phase)}
+              previousLabel={commun.double_etape_precedente}
+              nextLabel={commun.double_etape_suivante}
+              onPrevious={() =>
+                navigate(phaseIndex < 0 ? "default" : phaseIndex === 0 ? "diamonds" : phases[phaseIndex - 1])
+              }
+              onNext={() => {
+                if (phaseIndex >= phases.length - 1) {
+                  setLooped(true);
+                  navigate("default");
+                } else navigate(phases[phaseIndex + 1]);
+              }}
+            />
           )}
         </div>
       </div>

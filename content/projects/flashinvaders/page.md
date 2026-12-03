@@ -154,6 +154,9 @@ persona_attentes_label: Attentes sur ce type d’application
 persona_frustrations_label: Frustrations sur ce type d’application
 persona_deplacement_label: Méthode de déplacement
 persona_gps_label: GPS
+# Mobile : titres des lignes à ouvrir (biographie ; déplacement et GPS ensemble).
+persona_biographie_label: Biographie
+persona_outils_label: Déplacement et GPS
 # Une fiche par cible (« cible » : principal ou secondaire) ; photo dans public/projects/flashinvaders/.
 persona_fiches:
   - cible: principal
@@ -218,39 +221,44 @@ persona_outils:
 user_journey_etape_label: Étape
 user_journey_contexte_label: Contexte
 user_journey_pensees_label: Pensées
+user_journey_motivations_label: Motivations
 user_journey_insight_label: Insight
 user_journey_painpoint_label: Painpoint
 user_journey_opportunite_label: Opportunité
+# Mobile : carrousel des étapes (boutons et points de la courbe, lecteurs d'écran).
+user_journey_precedente: Étape précédente
+user_journey_suivante: Étape suivante
+user_journey_voir_etape: Voir l'étape
 # Une ligne par étape ; chaque étape a deux colonnes (_1 et _2). Laisse "" pour une case vide.
 # « emotion » = icône de public/icons ; « emotion_hauteur » = centre de l'icône, en px depuis le haut de la rangée (0 à 160).
 user_journey_etapes:
   - titre: "Regarder sa collection"
     contexte_1: "Accro, elle consulte sa collection chaque jour et la montre à ses ami·es et collègues."
     contexte_2: ""
-    pensees_1: "\"J’aime voir mes Invaders et ceux qu’il me reste à découvrir.\""
-    pensees_2: "Prendre plaisir à voir ses Invaders flashés."
+    pensees: "\"J’aime voir mes Invaders et ceux qu’il me reste à découvrir.\""
+    motivations: "Prendre plaisir à voir ses Invaders flashés."
     insight: "La collection occupe une place centrale."
     painpoint: ""
     opportunite_1: "Mettre en avant la collection."
     opportunite_2: ""
-    emotion: "SmileyFill"
+    emotion: "SmileyLaughFill"
     emotion_hauteur: "40"
   - titre: "Identifier les Invaders manquants"
     contexte_1: "La collection se trie par nom, de A à Z (ex. : PA_1450)."
     contexte_2: "Elle a le 1448 puis le 1450 : sa cible est donc le PA_1449."
-    pensees_1: "\"À quoi ressemblent ceux que je n’ai pas ?\""
-    pensees_2: "Découvrir encore plus d’Invaders."
+    pensees: "\"À quoi ressemblent ceux que je n’ai pas ?\""
+    motivations: "Découvrir encore plus d’Invaders."
     insight: ""
     painpoint: "Les Invaders manquants sont peu visibles."
     opportunite_1: "Montrer les Invaders manquants pour donner envie de les découvrir."
     opportunite_2: ""
-    emotion: "SmileyFill"
+    emotion: "SmileyLaughFill"
     emotion_hauteur: "40"
   - titre: "Enquêter sur les réseaux sociaux"
     contexte_1: "Sur Instagram, le hashtag de l’Invader mène aux indices d’autres chasseurs."
     contexte_2: "Elle analyse les photos : de l’herbe ? Un parc. Une boutique ? Google Maps view."
-    pensees_1: "\"J’aime ce jeu : je ne cherche pas la solution, j’y joue différemment.\""
-    pensees_2: "Trouver l’Invader par elle-même, grâce aux indices."
+    pensees: "\"J’aime ce jeu : je ne cherche pas la solution, j’y joue différemment.\""
+    motivations: "Trouver l’Invader par elle-même, grâce aux indices."
     insight: ""
     painpoint: "Aucun outil pour enquêter sur la position des Invaders."
     opportunite_1: "Enquêter directement dans l’application."
@@ -260,8 +268,8 @@ user_journey_etapes:
   - titre: "Placer des pin points sur Maps"
     contexte_1: "Joueuse investie, elle a de nombreuses cartes Maps, partagées avec ses ami·es."
     contexte_2: "Une fois l’Invader localisé, elle place un point sur la carte avec le nom de l'Invader."
-    pensees_1: ""
-    pensees_2: "Ne pas retenir les positions, et aider ses ami·es à les trouver."
+    pensees: ""
+    motivations: "Ne pas retenir les positions, et aider ses ami·es à les trouver."
     insight: ""
     painpoint: "Aucun moyen de placer des pin points : tâche fastidieuse."
     opportunite_1: "Placer des pin points directement dans l’application."
@@ -271,8 +279,8 @@ user_journey_etapes:
   - titre: "Créer un itinéraire"
     contexte_1: "Avec plusieurs Invaders proches, elle relie les points en itinéraire Maps."
     contexte_2: "Elle modifie à la main l’ordre de passage."
-    pensees_1: "\"Fan d’Invader, j’adore ce jeu : il me fait sortir et admirer son travail.\""
-    pensees_2: "Se balader entre ami·es en profitant de Paris et d’Invader."
+    pensees: "\"Fan d’Invader, j’adore ce jeu : il me fait sortir et admirer son travail.\""
+    motivations: "Se balader entre ami·es en profitant de Paris et d’Invader."
     insight: ""
     painpoint: "Aucun outil d’itinéraire ne permet de gérer les étapes automatiquement."
     opportunite_1: "Tracer un itinéraire passant par le plus d’Invaders non flashés."
@@ -282,8 +290,8 @@ user_journey_etapes:
   - titre: "Se rendre au point A"
     contexte_1: "Après le travail, elle rejoint ses ami·es en Vélib' au point A de leur carte commune."
     contexte_2: ""
-    pensees_1: ""
-    pensees_2: "Commencer la balade."
+    pensees: ""
+    motivations: "Commencer la balade."
     insight: "Les joueur·euses se coordonnent via WhatsApp, Discord, etc."
     painpoint: "Impossible de voir la position des autres joueur·euses."
     opportunite_1: "Discuter et créer des groupes dans l’application."
@@ -293,30 +301,30 @@ user_journey_etapes:
   - titre: "Chasser les Invaders en balade"
     contexte_1: "À l’affût, le groupe alterne entre la carte et les hauteurs pour repérer les Invaders."
     contexte_2: "La balade du jour se fait à pied : elle dépose son Vélib'."
-    pensees_1: ""
-    pensees_2: "Ajouter les Invaders enregistrés en pin points."
+    pensees: ""
+    motivations: "Ajouter les Invaders enregistrés en pin points."
     insight: ""
     painpoint: "Suivre le chemin augmente la charge cognitive."
     opportunite_1: "Guider sans la vue : vibrations, sons, etc."
     opportunite_2: ""
-    emotion: "SmileyFill"
+    emotion: "SmileyLaughFill"
     emotion_hauteur: "40"
   - titre: "Flasher un Invader"
     contexte_1: "Devant un Invader, chacun·e ouvre Flashinvaders pour le flasher."
     contexte_2: "Une fois l’Invader flashé, l’application est refermée."
-    pensees_1: "\"Ma collection et mes points grimpent ! Je vais peut-être battre mon frère.\""
-    pensees_2: "Ajouter l’Invader à sa collection."
+    pensees: "\"Ma collection et mes points grimpent ! Je vais peut-être battre mon frère.\""
+    motivations: "Ajouter l’Invader à sa collection."
     insight: "Flashinvaders n’est ouvert que le temps de flasher."
     painpoint: "Allers-retours entre Maps et Flashinvaders."
     opportunite_1: "Garder la carte visible sans quitter l’application."
     opportunite_2: ""
-    emotion: "SmileyFill"
+    emotion: "SmileyLaughFill"
     emotion_hauteur: "40"
   - titre: "Finir la balade"
     contexte_1: "Au dernier point, chacun·e fait le check-in des nouveaux Invaders."
     contexte_2: ""
-    pensees_1: ""
-    pensees_2: ""
+    pensees: ""
+    motivations: ""
     insight: ""
     painpoint: ""
     opportunite_1: ""
@@ -326,8 +334,8 @@ user_journey_etapes:
   - titre: "Retirer les Invaders flashés de Maps"
     contexte_1: "Plusieurs Invaders ont été flashés, prévus ou non dans les pin points."
     contexte_2: "Il faut les retirer de toutes les cartes concernées."
-    pensees_1: "\"C’est long de tout retirer de la carte...\""
-    pensees_2: "Ne pas repasser au même endroit lors des prochaines sorties."
+    pensees: "\"C’est long de tout retirer de la carte...\""
+    motivations: "Ne pas repasser au même endroit lors des prochaines sorties."
     insight: ""
     painpoint: "Retirer chaque pin point est fastidieux, voire bloquant sur une carte partagée."
     opportunite_1: "Repérer facilement les Invaders flashés grâce aux pin points."
@@ -411,7 +419,7 @@ phase_4_sous_titre: Finaliser la solution
 phase_4_encart: "Ma façon de traiter la phase Livrer est détaillée méthode par méthode dans la démarche UX, avec des exemples tirés de mes projets."
 
 prototype_titre: Prototype
-prototype_sous_titre: "Vidéo de deux parcours : l'inscription et une balade avec itinéraire."
+prototype_sous_titre: "Vidéo du prototype : l'inscription, puis une balade avec itinéraire."
 
 presentation_titre: Présentation Figma Slides
 presentation_sous_titre: Support de la soutenance orale.
@@ -439,8 +447,10 @@ curseur_benchmark_zoom: Zoomer
 # Questionnaire intégré à la page
 questionnaire_embed: https://docs.google.com/forms/d/e/1FAIpQLSdjNQkbkef8hUgJW9SN87c-1lJnpcvUEkGTFLicixz8YmABRg/viewform?embedded=true
 # Développer et Livrer : textes provisoires (à remplacer)
-wireframe_deroule_label: "Déroulé :"
-wireframe_deroule: Expliquer en quelques mots
+wireframe_deroule_label: "En quelques mots :"
+wireframe_deroule: "Le wireframe basse fidélité est une esquisse d'interface en blocs gris. Il sert à valider la structure et les parcours avant de travailler l'apparence."
+wireframe_methode_label: "Méthode :"
+wireframe_methode: "Le parcours du premier lancement est d'abord posé en post-it, puis traduit en écrans : inscription, tutoriel de la barre de navigation et tutoriel de la carte."
 design_system_sous_titre: Sous-titre à écrire
 design_system_label: "Libellé :"
 design_system_texte: Expliquer en quelques mots
@@ -451,7 +461,7 @@ design_system_image_suivante: Image suivante
 curseur_design_system_precedente: Précédente
 curseur_design_system_suivante: Suivante
 prototype_deroule_label: "Déroulé :"
-prototype_deroule: "Deux parcours : l'inscription et un itinéraire avec des Invaders."
+prototype_deroule: "Le prototype a servi à démontrer le MVP au jury, c'est-à-dire la version minimale de l'application. Deux parcours y sont enregistrés : l'inscription, puis une balade, de l'itinéraire jusqu'au flash d'un Invader."
 presentation_label: "Libellé :"
-presentation_texte: Accompagne une soutenance orale.
+presentation_texte: "Support de la soutenance devant le jury. Il retrace la démarche, de la recherche au design system, avant la démonstration du MVP en vidéo."
 ---

@@ -1,10 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useCursorLabel } from "@/components/ui/CursorLabel";
+import { IconButton } from "@/components/ui/IconButton";
+import { projectQuery, useMediaQuery } from "@/components/ui/use-media-query";
 import { TextualButton } from "@/components/ui/TextualButton";
 import { methodeHref } from "@/components/ui/Methode/methode-href";
+import { collapseContent, cssPx, quickScrollTo } from "@/components/ui/Methode/MethodeContainer";
 import { PhotosViewer } from "@/components/ui/PhotosViewer";
 import { commun, flashInvaders as t } from "@/content/texts";
 
@@ -149,11 +152,15 @@ export type Phase = {
   content: ReactNode;
 };
 
+/** Textes des boutons de l'encart (chaque page projet a les siens dans son fichier de textes). */
+export type PhaseLabels = { methode: string; suite: string; debut: string };
+
 /** Encart du bas de phase (Figma 6448:8711) : texte (captionText/italic) à gauche, trait vertical, puis deux boutons
     à droite (grille de 2 colonnes, écart spacing/lg). « Voir la méthode » ouvre l'introduction de l'étape dans la
     méthode de l'accueil (l'onglet de l'accueil déjà ouvert est réutilisé ; flèche droite : lien dans le site) ; « Voir l'étape suivante » passe à la phase
-    suivante ; sur la dernière phase, « Retourner au début » ramène à la première (demande de l'utilisateur). */
-function PhaseOutro({ phase, next }: { phase: Phase; next: { label: string; onClick: () => void } }) {
+    suivante ; sur la dernière phase, « Retourner au début » ramène à la première (demande de l'utilisateur).
+    Desktop et tablette seulement : pas d'encart en mobile (demande de l'utilisateur). */
+function PhaseOutro({ phase, methodeLabel, next }: { phase: Phase; methodeLabel: string; next: { label: string; onClick: () => void } }) {
   return (
     <>
       {/* Trait plein au-dessus (demande de l'utilisateur) ; marges verticales spacing/lg. */}
@@ -181,7 +188,7 @@ function PhaseOutro({ phase, next }: { phase: Phase; next: { label: string; onCl
               href={methodeHref(phase.methode)}
               newTab
             >
-              {t.encart_methode}
+              {methodeLabel}
             </TextualButton>
             <TextualButton
               variant="primary"
@@ -229,22 +236,308 @@ function StepHeader({ phase, nav }: { phase: Phase; nav: ReactNode }) {
   );
 }
 
+/* Phase en cours dans l'adresse (#decouvrir, #definir…, demande de l'utilisateur) : au rechargement ou au passage
+   mobile ↔ desktop, la lecture reprend au début de cette phase. Remplacée sans nouvelle entrée d'historique. */
+const phaseId = (title: string) =>
+  title.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const phaseFromUrl = (phases: Phase[]) => {
+  const id = decodeURIComponent(window.location.hash.slice(1));
+  return id ? phases.findIndex((phase) => phaseId(phase.title) === id) : -1;
+};
+const phaseToUrl = (phase: Phase) => {
+  const hash = `#${phaseId(phase.title)}`;
+  if (window.location.hash !== hash) window.history.replaceState(window.history.state, "", hash);
+};
+
 /** Une phase à la fois (demande de l'utilisateur) : « suivante » / « précédente » de l'en-tête affichent la phase voisine,
     à la place de la phase en cours ; la page revient au début de la phase si l'en-tête était bloqué en haut.
     upcoming : nom de la phase après la dernière (bouton sans action, pas encore intégrée). */
 export function Phases({
   phases,
+  labels,
   upcoming,
 }: {
   phases: Phase[];
+  labels: PhaseLabels;
+  upcoming?: string;
+}) {
+  const desktop = useMediaQuery(projectQuery);
+  return desktop ? <PhasesDesktop phases={phases} labels={labels} upcoming={upcoming} /> : <PhasesMobile phases={phases} />;
+}
+
+/** Mobile : phases en accordéon, comme la méthode de l'accueil en mobile (MethodeContainerMobile, demande de
+    l'utilisateur) : titre H3 et numéro, description dessous, iconButton tertiary Plus / X (white sur fond noir),
+    trait sous chaque ligne. Phase ouverte : ses blocs, sans encart (demande de l'utilisateur).
+    Arrivé en bas d'une phase ouverte, la suivante s'ouvre dessous pour continuer le défilement (demande de l'utilisateur) ;
+    les phases déjà ouvertes le restent. Toucher une ligne n'ouvre ou ne ferme que sa phase. */
+function PhasesMobile({ phases }: { phases: Phase[] }) {
+  const [open, setOpen] = useState<number[]>([]);
+  /* Phase de l'adresse : ouverte à l'arrivée, puis la page se place sur sa ligne, sous l'en-tête du site. */
+  const restore = useRef<number | null>(null);
+  useEffect(() => {
+    const index = phaseFromUrl(phases);
+    if (index < 0) return;
+    restore.current = index;
+    const frame = requestAnimationFrame(() => setOpen([index]));
+    return () => cancelAnimationFrame(frame);
+  }, [phases]);
+  useEffect(() => {
+    const index = restore.current;
+    const mark = index === null ? null : marks.current[index];
+    if (!mark) return;
+    restore.current = null;
+    window.scrollTo({ top: mark.getBoundingClientRect().top + window.scrollY - cssPx("--page-header-height"), behavior: "instant" });
+  }, [open]);
+  /* Phase refermée, défilement doux et court comme la méthode (quickScrollTo, demandes de l'utilisateur) :
+     - toutes les phases fermées : leurs lignes toutes visibles, la dernière (« Livrer ») calée en bas de l'écran
+       (sinon on arrive sur le haut de la page) ;
+     - une autre phase encore ouverte : retour à la ligne refermée, sous l'en-tête du site.
+     Lignes déjà à l'écran : pas de défilement. */
+  const closed = useRef<number | null>(null);
+  /* Position à l'écran de la ligne refermée, juste avant la fermeture. */
+  const closedTop = useRef(0);
+  /* Repli en cours : un second clic est ignoré. */
+  const closing = useRef(false);
+  const toggle = (index: number) => {
+    if (!open.includes(index)) {
+      setOpen((current) => [...current, index]);
+      return;
+    }
+    if (closing.current) return;
+    const row = rows.current[index];
+    const content = row?.nextElementSibling;
+    const close = () => {
+      closing.current = false;
+      closed.current = index;
+      closedTop.current = row?.getBoundingClientRect().top ?? 0;
+      setOpen((current) => current.filter((i) => i !== index));
+    };
+    if (!row || !(content instanceof HTMLElement)) return close();
+    closing.current = true;
+    const header = cssPx("--page-header-height");
+    collapseContent(content, Math.max(header, row.getBoundingClientRect().bottom), close, (height) => {
+      /* Dernière phase refermée : les 4 lignes visibles, « Livrer » calée en bas (même règle qu'après la fermeture). */
+      const first = marks.current[0];
+      const last = rows.current[phases.length - 1];
+      if (open.length > 1 || !first || !last) return null;
+      const gap = cssPx("--spacing-lg");
+      /* Sous-titre de la ligne bloquée, replié : il se redéplie après la fermeture, la cible en tient compte. */
+      const fold = row.querySelector<HTMLElement>("[data-subtitle]");
+      const unfold = fold ? (fold.firstElementChild as HTMLElement).scrollHeight - fold.offsetHeight : 0;
+      const bottom = last.getBoundingClientRect().bottom - (index < phases.length - 1 ? height : 0) + unfold;
+      if (first.getBoundingClientRect().top >= header && bottom + gap <= window.innerHeight) return null;
+      return window.scrollY + bottom + gap - window.innerHeight;
+    });
+  };
+  useLayoutEffect(() => {
+    const index = closed.current;
+    closed.current = null;
+    if (index === null) return;
+    /* Avant l'affichage : la ligne refermée garde sa place à l'écran (sinon le contenu retiré fait sauter la page,
+       qui semble descendre puis remonter) ; le défilement doux part ensuite de là (demande de l'utilisateur). */
+    const row = rows.current[index];
+    if (row) window.scrollTo({ top: window.scrollY + row.getBoundingClientRect().top - closedTop.current, behavior: "instant" });
+    const header =
+      parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--page-header-height")) || 0;
+    const first = marks.current[0];
+    const last = rows.current[phases.length - 1];
+    if (open.length === 0 && first && last) {
+      const top = first.getBoundingClientRect().top;
+      const bottom = last.getBoundingClientRect().bottom;
+      /* Marge spacing/lg sous « Livrer » (demande de l'utilisateur). Cible relue à chaque image : la ligne qui était
+         bloquée reprend son sous-titre pendant le défilement. */
+      const gap = cssPx("--spacing-lg");
+      if (top >= header && bottom + gap <= window.innerHeight) return;
+      const target = () => last.getBoundingClientRect().bottom + gap + window.scrollY - window.innerHeight;
+      let stop = quickScrollTo(target);
+      /* Le sous-titre peut finir de se déplier après le défilement : recalage à la fin de sa transition. */
+      const section = first.parentElement?.parentElement;
+      const settle = (event: TransitionEvent) => {
+        if (event.propertyName !== "grid-template-rows") return;
+        section?.removeEventListener("transitionend", settle);
+        if (Math.abs(target() - window.scrollY) > 1) stop = quickScrollTo(target);
+      };
+      section?.addEventListener("transitionend", settle);
+      return () => {
+        stop();
+        section?.removeEventListener("transitionend", settle);
+      };
+    }
+    const mark = marks.current[index];
+    if (!mark) return;
+    const top = mark.getBoundingClientRect().top + window.scrollY - header;
+    if (top < window.scrollY) return quickScrollTo(top);
+  }, [open, phases.length]);
+
+  /* Repère en bas de chaque phase ouverte : visible à l'écran → la phase suivante s'ouvre, une seule fois par phase
+     (une phase refermée à la main ne se rouvre pas d'elle-même). */
+  const ends = useRef<(HTMLDivElement | null)[]>([]);
+  const triggered = useRef(new Set<number>());
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const index = Number((entry.target as HTMLElement).dataset.phase);
+        if (!entry.isIntersecting || triggered.current.has(index)) return;
+        triggered.current.add(index);
+        const next = index + 1;
+        if (next < phases.length) setOpen((current) => (current.includes(next) ? current : [...current, next]));
+      });
+    });
+    ends.current.forEach((el) => el && observer.observe(el));
+    return () => observer.disconnect();
+  }, [open, phases.length]);
+
+  /* En-tête de la phase ouverte bloqué sous l'en-tête du site (demande de l'utilisateur). Une fois bloqué, il se réduit :
+     le sous-titre s'efface en fondu pendant que sa hauteur se replie, en --motion-duration-base / --motion-ease-out
+     (choix de l'utilisateur). Repère juste au-dessus de chaque ligne : passé sous l'en-tête du site → ligne bloquée.
+     La hauteur de la ligne bloquée est publiée dans --project-flash-step-height, comme en desktop (StickyStep). */
+  const marks = useRef<(HTMLDivElement | null)[]>([]);
+  const rows = useRef<(HTMLDivElement | null)[]>([]);
+  const [stuck, setStuck] = useState<number | null>(null);
+  useEffect(() => {
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      const header =
+        parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--page-header-height")) || 0;
+      const next = open.findLast((i) => {
+        const mark = marks.current[i];
+        const row = rows.current[i];
+        return mark && row && mark.getBoundingClientRect().top < header && row.parentElement!.getBoundingClientRect().bottom > header + row.offsetHeight;
+      });
+      setStuck(next ?? null);
+    };
+    const onScroll = () => void (frame ||= requestAnimationFrame(check));
+    check();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [open]);
+  /* Hauteur publiée : celle d'une ligne bloquée (sous-titre replié), dès qu'une phase est ouverte, qu'une ligne soit
+     bloquée ou non. Elle ne dépend plus du blocage : les carrousels à la hauteur visible (--project-flash-visible-height)
+     changeaient de taille quand une ligne se bloquait, ce qui la débloquait, et la page bouclait entre deux phases
+     (bug signalé par l'utilisateur). */
+  /* Adresse : la phase dont la ligne est bloquée (celle qu'on lit). */
+  useEffect(() => {
+    if (stuck !== null && phases[stuck]) phaseToUrl(phases[stuck]);
+  }, [stuck, phases]);
+  const firstOpen = open.length ? Math.min(...open) : null;
+  useEffect(() => {
+    const root = document.documentElement;
+    const row = firstOpen === null ? null : rows.current[firstOpen];
+    if (!row) {
+      root.style.removeProperty("--project-flash-step-height");
+      return;
+    }
+    const fold = row.querySelector<HTMLElement>("[data-subtitle]");
+    const publish = () =>
+      root.style.setProperty("--project-flash-step-height", `${row.offsetHeight - (fold?.offsetHeight ?? 0)}px`);
+    publish();
+    const observer = new ResizeObserver(publish);
+    observer.observe(row);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--project-flash-step-height");
+    };
+  }, [firstOpen]);
+
+  return (
+    /* Mobile : première ligne collée au trait du contexte (demande de l'utilisateur ; desktop : spacing/xxl). */
+    <section className="flex w-full flex-col">
+      {phases.map((phase, i) => {
+        const isOpen = open.includes(i);
+        const reduced = stuck === i;
+        return (
+          <div key={phase.title} className="flex flex-col">
+            <div aria-hidden ref={(el) => void (marks.current[i] = el)} />
+            <div
+              ref={(el) => void (rows.current[i] = el)}
+              className={isOpen ? "sticky top-(--page-header-height,0px) z-1 bg-background-neutral-black" : ""}
+            >
+              <div className="flex cursor-pointer items-center gap-md px-md" onClick={() => toggle(i)}>
+                <div className="flex min-w-0 flex-1 flex-col py-sm">
+                  <div className="flex items-start">
+                    <h2 className="type-h3 whitespace-nowrap">{phase.title}</h2>
+                    <p className="type-swiss-small-regular whitespace-nowrap">{phase.number}</p>
+                  </div>
+                  {/* Écart spacing/xs dans la partie repliée, pour qu'il disparaisse avec le sous-titre. */}
+                  <div
+                    data-subtitle
+                    className={`grid transition-[grid-template-rows,opacity] duration-(--motion-duration-base) ease-(--motion-ease-out) motion-reduce:transition-none ${
+                      reduced ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr] opacity-100"
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="type-swiss-regular pt-xs">{phase.subtitle}</p>
+                    </div>
+                  </div>
+                </div>
+                <IconButton
+                  icon="Plus"
+                  turned={isOpen}
+                  label={`${isOpen ? commun.methode_fermer : commun.methode_ouvrir} ${phase.title}`}
+                  cursorLabel={null}
+                  variant="tertiary"
+                  color="white"
+                  aria-expanded={isOpen}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    toggle(i);
+                  }}
+                />
+              </div>
+              <span aria-hidden className="block w-full shrink-0 border-t border-shape-neutral-white" />
+            </div>
+            {isOpen && (
+              <div className="flex w-full flex-col">
+                {phase.content}
+                {/* Pas d'encart en mobile (demande de l'utilisateur) : un trait ferme la phase. */}
+                <span aria-hidden className="w-full shrink-0 border-t border-shape-neutral-white" />
+                <div aria-hidden data-phase={i} ref={(el) => void (ends.current[i] = el)} />
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </section>
+  );
+}
+
+function PhasesDesktop({
+  phases,
+  labels,
+  upcoming,
+}: {
+  phases: Phase[];
+  labels: PhaseLabels;
   upcoming?: string;
 }) {
   const [index, setIndex] = useState(0);
   const section = useRef<HTMLElement>(null);
   const phase = phases[index];
 
+  /* Phase de l'adresse : affichée à l'arrivée, la page se place au début de la phase. */
+  useEffect(() => {
+    const next = phaseFromUrl(phases);
+    if (next < 0) return;
+    const frame = requestAnimationFrame(() => {
+      setIndex(next);
+      const el = section.current;
+      if (!el) return;
+      const top =
+        el.getBoundingClientRect().top + window.scrollY + parseFloat(getComputedStyle(el).paddingTop) - cssPx("--page-header-height");
+      window.scrollTo({ top, behavior: "instant" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [phases]);
+
   const go = (next: number) => {
     setIndex(next);
+    if (phases[next]) phaseToUrl(phases[next]);
     const el = section.current;
     if (!el) return;
     const style = getComputedStyle(el);
@@ -284,10 +577,11 @@ export function Phases({
         {phase.content}
         <PhaseOutro
           phase={phase}
+          methodeLabel={labels.methode}
           next={
             index < phases.length - 1
-              ? { label: t.encart_suite, onClick: () => go(index + 1) }
-              : { label: t.encart_debut, onClick: () => go(0) }
+              ? { label: labels.suite, onClick: () => go(index + 1) }
+              : { label: labels.debut, onClick: () => go(0) }
           }
         />
       </div>
@@ -364,6 +658,61 @@ export function ScrollZoom({ children }: { children: ReactNode }) {
   );
 }
 
+/** Arborescence en mobile : une ligne par page (pastille de sa couleur, nom en body/accentuation, iconButton tertiary
+    white Plus / X comme les phases), fermées au départ, chacune s'ouvre seule ; post-it de la page sur 2 colonnes
+    (écart spacing/sm), texte seul (captionText/small/regular), trait sous chaque ligne. */
+export function ArborescenceMobile({
+  groups,
+  className = "",
+}: {
+  groups: { page: string; nom: string; color: string; items: { key: string; text: ReactNode }[] }[];
+  className?: string;
+}) {
+  const [open, setOpen] = useState<string[]>([]);
+  const toggle = (page: string) =>
+    setOpen((current) => (current.includes(page) ? current.filter((p) => p !== page) : [...current, page]));
+  return (
+    <div className={`flex flex-col ${className}`}>
+      {groups.map(({ page, nom, color, items }) => {
+        const isOpen = open.includes(page);
+        return (
+          <div key={page} className="flex flex-col">
+            <span aria-hidden className="w-full shrink-0 border-t border-shape-neutral-white" />
+            <div className="flex cursor-pointer items-center gap-md py-sm" onClick={() => toggle(page)}>
+              <div className="flex min-w-0 flex-1 items-center gap-xs">
+                <span aria-hidden className={`block h-(--icon-md) w-(--icon-md) shrink-0 rounded-xs ${color}`} />
+                <p className="type-body-accentuation">{nom}</p>
+              </div>
+              <IconButton
+                icon="Plus"
+                turned={isOpen}
+                label={`${isOpen ? commun.methode_fermer : commun.methode_ouvrir} ${nom}`}
+                cursorLabel={null}
+                variant="tertiary"
+                color="white"
+                aria-expanded={isOpen}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  toggle(page);
+                }}
+              />
+            </div>
+            {isOpen && (
+              <div className="grid grid-cols-2 gap-sm pb-lg">
+                {items.map(({ key, text }) => (
+                  <p key={key} className={`type-caption-small-regular rounded-xs p-xs text-pretty ${color}`}>
+                    {text}
+                  </p>
+                ))}
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 /** Carrousel des écrans de l'application (audit). */
 export function AuditScreens() {
   const screens = t.audit_ecrans.map((file) => ({
@@ -379,12 +728,13 @@ export function AuditScreens() {
   return (
     <div className="flex size-full items-center">
       {/* Pas plus haut que la place visible sous les en-têtes bloqués (demande de l'utilisateur), centré dans le bloc. */}
-      <div className="h-full max-h-(--project-flash-visible-height) w-full overflow-clip rounded-xs">
+      <div className="h-(--project-flash-visible-height) w-full overflow-clip rounded-xs project-desktop:h-full project-desktop:max-h-(--project-flash-visible-height)">
         <PhotosViewer
           photos={screens}
           start={start}
           fit="contain"
           screenEffect={false}
+          adaptiveButtons
           sizes="(width > 1300px) 50vw, 100vw"
           labels={{
             previous: t.audit_ecran_precedent,
@@ -413,6 +763,7 @@ export function DesignSystemScreens() {
         fit="contain"
         quality={90}
         screenEffect={false}
+        adaptiveButtons
         sizes="(width > 1300px) 50vw, 100vw"
         labels={{
           previous: t.design_system_image_precedente,

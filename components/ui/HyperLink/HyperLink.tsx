@@ -30,7 +30,8 @@ export type HyperLinkProps = {
   children: string;
   /** Taille du texte autour : captionText ou body. */
   /** project : taille du texte des pages projet en 4 colonnes (body, caption en tablette, voir breakpoints.css). */
-  size?: "caption" | "body" | "project";
+  /** small : captionText/small (sources des chiffres clés, page graine). */
+  size?: "caption" | "body" | "project" | "small";
   /** Texte qui remplace le curseur au survol (CursorLabel). */
   cursorLabel?: string;
   /** Fond sous le lien : adapte l'état « déjà visité » (dark = fond sombre). */
@@ -98,7 +99,9 @@ export function HyperLink({ href, children, size = "caption", cursorLabel, backg
         "group/link",
         size === "caption"
           ? "type-caption-hyperlien"
-          : size === "project"
+          : size === "small"
+            ? "type-caption-small-hyperlien"
+            : size === "project"
             ? "type-body-hyperlien project-desktop:type-caption-hyperlien project-wide:type-body-hyperlien"
             : "type-body-hyperlien",
         "transition-colors duration-(--motion-duration-fast) ease-(--motion-ease-out) motion-reduce:transition-none",

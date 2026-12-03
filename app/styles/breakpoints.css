@@ -17,7 +17,8 @@
  *   chevauchent pas dans une colonne étroite : format réduit jusqu'à 780px de large, desktop au-delà (largeur mesurée :
  *   au-delà, les intitulés et les liens du milieu tiennent dans leurs cases sans se chevaucher). Intitulés courts du format réduit : voir le composant. */
 @custom-variant schema-equipe (@container schema-equipe (width > 780px));
-/*   page projet C-Média : une colonne en mobile, mise en page 4 colonnes au-delà de 740px (choix de l'utilisateur). */
-@custom-variant project-desktop (@media (width > 740px)); /* mise en page 4 colonnes dès la tablette */
+/*   contenu des pages projet : version mobile (une colonne, phases en accordéon) jusqu'à 1080px, mise en page desktop
+ *   au-delà (choix de l'utilisateur ; même seuil que tablet-lg). En JS : projectQuery (use-media-query.ts). */
+@custom-variant project-desktop (@media (width > 1080px));
 /*   au-delà de 972px : textes et écarts à leur taille desktop (en tablette : réduits, choix de l'utilisateur). */
 @custom-variant project-wide (@media (width > 972px));

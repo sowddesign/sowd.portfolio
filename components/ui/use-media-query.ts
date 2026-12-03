@@ -18,4 +18,6 @@ export const touchQuery = "(hover: none)";
 export const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
 /** Tablette et au-delà (breakpoint tablet: de app/styles/breakpoints.css). */
 export const tabletQuery = "(width > 740px)";
+/** Contenu des pages projet en mise en page desktop (variante project-desktop: de app/styles/breakpoints.css). */
+export const projectQuery = "(width > 1080px)";
 export const desktopQuery = "(width > 1300px)";

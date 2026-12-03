@@ -7,13 +7,16 @@
  * H3 : titre de section dans une page (ex. pages projet) — titre seul, sans marge latérale (celle de la section),
  * marges verticales spacing/sm (spacing/xs en mobile).
  * Dans headPage Container, l'instance n'a pas de trait (divider={false}) et nomme la page (headingLevel="h1").
+ * details accepte un lien (fil d'Ariane « Projet / » des pages projet).
  */
+
+import type { ReactNode } from "react";
 
 export type PageHeadProps = {
   type?: "H1" | "H2" | "H3";
   title: string;
   /** Texte au-dessus du titre en H2, ex. « Découvrir : ». */
-  details?: string;
+  details?: ReactNode;
   /** Balise du titre (style inchangé) : par défaut h1 en H1, h2 en H2 et H3. Ex. h2 pour un H1 de section dans une page. */
   headingLevel?: "h1" | "h2";
   /** Trait blanc sous le bloc (masqué dans l'instance de headPage Container). */
