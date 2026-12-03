@@ -5,10 +5,10 @@
 
 # Titre et texte sous le « 404 »
 entete_titre: "Page introuvable :"
-entete_texte: Cette page n’existe pas ou a été déplacée.
+entete_texte: Cette page n'existe pas ou a été déplacée.
 
 # Bouton vers l'accueil
-retour_accueil: Retourner à l’accueil
+retour_accueil: Retourner à l'accueil
 # Même bouton sur mobile
 retour_accueil_court: Accueil
 
@@ -22,7 +22,7 @@ tout_reveler: Révéler tous les secrets
 # Éditeur de dessin (après « Dessiner »)
 # Guide de découverte, à la première ouverture de l'éditeur (3 étapes)
 # Nom du guide (lu par les lecteurs d'écran), puis numéro d'étape ({n} : étape, {total} : nombre d'étapes)
-editeur_guide: Découvrir l’éditeur
+editeur_guide: Découvrir l'éditeur
 editeur_guide_etape: "Étape {n} / {total}"
 editeur_guide_1_titre: Le pinceau
 editeur_guide_1_texte: "Clique et glisse sur la toile : le motif apparaît sous ton trait. Choisis 1, 3 ou 6 logos par point."
@@ -68,12 +68,12 @@ editeur_touche_ctrl: Ctrl
 editeur_touche_cmd: Commande
 # Raccourcis, 3 par 3 (« {mod} » : Ctrl, ou l'icône Commande sur Mac)
 editeur_raccourci_1: "{mod} + Z : annuler la dernière action"
-editeur_raccourci_2: "{mod} + Y : rétablir l’action annulée"
+editeur_raccourci_2: "{mod} + Y : rétablir l'action annulée"
 editeur_raccourci_3: "Ctrl + molette : zoomer ou dézoomer"
 editeur_raccourci_4: "Ctrl maintenu : passer à la main"
 editeur_raccourci_9: "Ctrl + glisser : déplacer la vue"
 editeur_raccourci_5: "Molette : faire défiler la vue"
-editeur_raccourci_6: "Maj + molette : faire défiler à l’horizontale"
+editeur_raccourci_6: "Maj + molette : faire défiler à l'horizontale"
 editeur_raccourci_7: "Espace maintenu : gommer"
 editeur_raccourci_8: "Espace + molette : changer la taille de la gomme"
 # Bouton du fond du dessin (nom lu et texte du curseur)
@@ -101,22 +101,22 @@ editeur_zoom: Zoom
 editeur_exporter: Télécharger en PNG
 # Bouton de partage de l'en-tête (nom lu et texte du curseur), puis alerte une fois le lien copié
 editeur_copier_lien: Copier le lien
-editeur_lien_copie: Lien copié dans le presse-papier, tu peux maintenant le garder ou le partager.
+editeur_lien_copie: Lien copié dans le presse-papiers, tu peux maintenant le garder ou le partager.
 # Petite ligne sous l'alerte (lien court seulement) : durée de validité du lien
 editeur_lien_duree: Le lien est valable 30 jours, il expirera ensuite.
 # Alerte d'erreur : lien d'un dessin expiré (après 30 jours) ou inconnu
-editeur_dessin_indisponible: Ce dessin n’est plus disponible.
+editeur_dessin_indisponible: Ce dessin n'est plus disponible.
 # Réglages du PNG (pop-up de « Télécharger en PNG »)
 # Interrupteur : allumé, le PNG téléchargé n'a pas de fond
 editeur_fond_transparent: Fond transparent
 # Éteint : couleur du fond du PNG (tuile, puis palette)
 editeur_fond: "Fond :"
 # Interrupteur : allumé, le PNG est recadré autour du dessin
-editeur_recadrer: Recadrer l’image à la taille du dessin
+editeur_recadrer: Recadrer l'image à la taille du dessin
 editeur_valider: Valider le dessin
 # Pop-up « Quitter l'éditeur ? » : lien du site cliqué pendant un dessin (textes proposés, à valider)
-editeur_quitter_titre: Quitter l’éditeur ?
-editeur_quitter_texte: Ton dessin n’est pas enregistré. Si tu quittes maintenant, il sera perdu.
+editeur_quitter_titre: Quitter l'éditeur ?
+editeur_quitter_texte: Ton dessin n'est pas enregistré. Si tu quittes maintenant, il sera perdu.
 editeur_quitter_rester: Continuer mon dessin
 editeur_quitter_partir: Quitter
 # Mobile : bouton de l'en-tête qui ouvre la pop-up (copier le lien, télécharger, valider)
@@ -126,6 +126,6 @@ editeur_telecharge: Dessin téléchargé, tu le retrouveras dans tes télécharg
 # Nom du fichier exporté
 editeur_fichier: dessin.png
 # Indice de la page secrète
-indice: Cette page est remplie de secrets. Sauras-tu tous les découvrir?
+indice: Cette page est remplie de secrets. Sauras-tu tous les découvrir ?
 
 ---

@@ -30,14 +30,14 @@ image_textes:
     desktop: { x: 39.0, y: 76.8 }
     mobile: { x: 40.4, y: 82.3, rotation: -2.9 }
 
-# « En quelques mots » : une ligne par paragraphe ; ligne vide = nouveau groupe (plus d’espace).
+# « En quelques mots » : une ligne par paragraphe ; ligne vide = nouveau groupe (plus d'espace).
 # *texte* = italique.
 definition: |
-  Le persona est la description fictive, mais réaliste, d’un **[utilisateur type]{dark}**, construite à partir de la recherche. Il représente les utilisateurs cibles : leurs objectifs, leurs besoins, leurs comportements et leurs contraintes.
+  Le persona est la description fictive, mais réaliste, d'un **[utilisateur type]{dark}**, construite à partir de la recherche. Il représente les utilisateurs cibles : leurs objectifs, leurs besoins, leurs comportements et leurs contraintes.
 
   Chaque idée, chaque décision et chaque choix de design est alors confronté à une question :
   *« Est-ce que cela conviendrait à notre persona ? »*
-  Cette **[référence commune]{dark}** aide l’équipe à appuyer ses choix sur les besoins réels des utilisateurs, plutôt que sur des intuitions ou des opinions internes.
+  Cette **[référence commune]{dark}** aide l'équipe à appuyer ses choix sur les besoins réels des utilisateurs, plutôt que sur des intuitions ou des opinions internes.
 
 # Projet cité : nom du fichier dans content/methode/projets/ (introduction au projet et bouton vers le projet)
 projet: graine
@@ -59,29 +59,29 @@ Lors du projet graine, nous avons identifié **[deux cibles]{dark}** : une princ
 Nous avons réalisé un persona pour chacune :
 
 1. Sara, 24 ans.
-2. Un couple de 35 à 40 ans, avec un enfant d’environ 10 ans.
+2. Un couple de 35 à 40 ans, avec un enfant d'environ 10 ans.
 
 ---
 
-{petit} *Le procédé étant le même pour les deux, je n’en présente qu’un ici.*
+{petit} *Le procédé étant le même pour les deux, je n'en présente qu'un ici.*
 
 ## Données utilisateurs
 
-Pour construire le persona principal, Sara, j’ai croisé plusieurs enseignements issus de sources différentes :
+Pour construire le persona principal, Sara, j'ai croisé plusieurs enseignements issus de sources différentes :
 
 ---
 
-Les 18 à 34 ans sont les plus susceptibles d’être intéressés par l’application.
+Les 18 à 34 ans sont les plus susceptibles d'être intéressés par l'application.
 {petit} *→ Recherche quantitative (études)*
 
 ||
 
-Les femmes sont plus nombreuses que les hommes à trouver l’entretien des plantes contraignant.
+Les femmes sont plus nombreuses que les hommes à trouver l'entretien des plantes contraignant.
 {petit} *→ Recherche quantitative (études)*
 
 ---
 
-Les répondants s’informent sur les plantes surtout sur internet et auprès de leurs proches.
+Les répondants s'informent sur les plantes surtout sur internet et auprès de leurs proches.
 {petit} *→ Recherche quantitative (questionnaire)*
 
 ||

@@ -289,6 +289,23 @@
   text-decoration-skip-ink: auto;
 }
 
+/* captionText/small/hyperlien (sources des chiffres clés de la page graine : pas de style Figma, demande de
+   l'utilisateur ; même soulignement que captionText/hyperlien, taille small-caption) */
+@utility type-caption-small-hyperlien {
+  font-family: var(--typography-font-caption);
+  font-weight: var(--typography-weight-paragraph-italic);
+  font-style: italic;
+  font-size: var(--typography-size-small-caption);
+  line-height: var(--typography-line-height-caption);
+  letter-spacing: var(--typography-letter-spacing-default);
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-color: var(--border-brand-bright);
+  text-decoration-thickness: var(--hyperlink-thickness);
+  text-underline-offset: var(--hyperlink-offset);
+  text-decoration-skip-ink: auto;
+}
+
 /* captionText/small */
 @utility type-caption-small-accentuation {
   font-family: var(--typography-font-body);

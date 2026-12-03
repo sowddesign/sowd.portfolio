@@ -30,11 +30,11 @@ image_textes:
     desktop: { x: 49.5, y: 33.3, rotation: 8.3 }
     mobile: { x: 49.4, y: 32.8, rotation: 8.3 }
 
-# « En quelques mots » : une ligne par paragraphe ; ligne vide = nouveau groupe (plus d’espace).
+# « En quelques mots » : une ligne par paragraphe ; ligne vide = nouveau groupe (plus d'espace).
 # *texte* = italique.
 definition: |
   La recherche quantitative mesure des comportements, des usages et des opinions à grande échelle, à partir de données chiffrées. Elle répond aux questions « **[combien ?]{dark}** » et « **[à quelle fréquence ?]{dark}** ».
-  Elle s’appuie sur des questionnaires, des sondages ou l’analyse d’études existantes. Ses résultats permettent de confirmer ou d’écarter des **[hypothèses]{dark}** (des idées de départ à vérifier) et de prioriser les décisions de conception.
+  Elle s'appuie sur des questionnaires, des sondages ou l'analyse d'études existantes. Ses résultats permettent de confirmer ou d'écarter des **[hypothèses]{dark}** (des idées de départ à vérifier) et de prioriser les décisions de conception.
   *Elle complète la recherche qualitative, qui explique le « pourquoi ».*
 
 # Projet cité : nom du fichier dans content/methode/projets/ (introduction au projet et bouton vers le projet)
@@ -86,7 +86,7 @@ Pour y répondre, nous avons utilisé deux méthodes :
 
 <<
 
-- l’analyse d’études existantes ;
+- l'analyse d'études existantes ;
 
 ||
 
@@ -96,9 +96,9 @@ Pour y répondre, nous avons utilisé deux méthodes :
 
 ---
 
-*J’ai mené l’**[analyse]{dark}** des études et des réponses au questionnaire.*
+*J'ai mené l'**[analyse]{dark}** des études et des réponses au questionnaire.*
 
-## Analyse d’études
+## Analyse d'études
 
 ### Quatre études :
 
@@ -122,19 +122,19 @@ Et deux sur la gamification :
 
 ||
 
-- [« EFL learners’ motivation in a gamified formative assessment: The case of Quizizz »](https://link.springer.com/article/10.1007/s10639-023-12034-7#Sec1)
+- [« EFL learners' motivation in a gamified formative assessment: The case of Quizizz »](https://link.springer.com/article/10.1007/s10639-023-12034-7#Sec1)
 
 ---
 
-![Graphique adapté de l’étude SELL 2024 : part de joueurs par tranche d’âge](etudes.png)
+![Graphique adapté de l'étude SELL 2024 : part de joueurs par tranche d'âge](etudes.png)
 
 || bas
 
-> Adaptation d’un graphique de l’étude SELL 2024 : part de joueurs par tranche d’âge (documentation graine).
+> Adaptation d'un graphique de l'étude SELL 2024 : part de joueurs par tranche d'âge (documentation graine).
 
 ### Ce que les études ont révélé :
 
-1. Pour les 18-34 ans, l’entretien des plantes est une **[contrainte]{dark}**. L’application doit donc le rendre plus simple et plus engageant.
+1. Pour les 18-34 ans, l'entretien des plantes est une **[contrainte]{dark}**. L'application doit donc le rendre plus simple et plus engageant.
 
 ||
 
@@ -143,11 +143,11 @@ Et deux sur la gamification :
 ---
 
 3. Les classements et les badges motivent, mais peuvent aussi générer de la pression. Une motivation durable repose sur des retours immédiats qui valorisent la **[progression personnelle]{dark}**. La compétition reste optionnelle.
-{petit} *L’étude Quizizz porte sur des enfants de 8 à 10 ans. Nous en avons retenu le mécanisme (se comparer aux autres ou à soi-même), à vérifier auprès de notre cible.*
+{petit} *L'étude Quizizz porte sur des enfants de 8 à 10 ans. Nous en avons retenu le mécanisme (se comparer aux autres ou à soi-même), à vérifier auprès de notre cible.*
 
 ###
 
-Ces données ont fixé notre cible principale, les **[18-34 ans]{dark}**. Elles ont aussi orienté le questionnaire : à qui l’envoyer, quelles questions poser et sur quel ton.
+Ces données ont fixé notre cible principale, les **[18-34 ans]{dark}**. Elles ont aussi orienté le questionnaire : à qui l'envoyer, quelles questions poser et sur quel ton.
 
 ## Questionnaire
 
@@ -157,7 +157,7 @@ Ces données ont fixé notre cible principale, les **[18-34 ans]{dark}**. Elles 
 
 ---
 
-Nous l’avons diffusé de deux façons :
+Nous l'avons diffusé de deux façons :
 
 <<
 
@@ -165,7 +165,7 @@ Nous l’avons diffusé de deux façons :
 
 ||
 
-- auprès de notre entourage, dans la tranche d’âge visée (18-34 ans).
+- auprès de notre entourage, dans la tranche d'âge visée (18-34 ans).
 
 ---
 
@@ -208,7 +208,7 @@ Pour protéger les répondants, les réponses brutes ne sont pas publiées.
 ### Ce que le questionnaire a révélé :
 
 1. ![Extrait du projet graine](page-maker-1.png)
-83 % des répondants sont prêts à s’occuper de leurs plantes dès la plantation d’une graine.
+83 % des répondants sont prêts à s'occuper de leurs plantes dès la plantation d'une graine.
 
 ||
 
@@ -221,11 +221,11 @@ Ces tendances ont conforté deux choix de conception :
 
 <<
 
-- un parcours d’entretien qui commence **[dès la plantation]{dark}** de la graine ;
+- un parcours d'entretien qui commence **[dès la plantation]{dark}** de la graine ;
 
 ||
 
-- des **[missions quotidiennes]{dark}**, qui transforment l’entretien en petits objectifs.
+- des **[missions quotidiennes]{dark}**, qui transforment l'entretien en petits objectifs.
 
 >>
 

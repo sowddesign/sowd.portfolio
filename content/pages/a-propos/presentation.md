@@ -28,7 +28,7 @@ Avant de comprendre que ma vocation était l'UX/UI, mon parcours atypique m'a fa
 
 ***
 
-*Mes points forts en tant qu’**[UX.UI]{brand}**?*
+*Mes points forts en tant qu'**[UX.UI]{brand}** ?*
 
 [Empathie]{bright} : je me mets facilement à la place des utilisateurs pour comprendre leurs besoins.
 

@@ -20,7 +20,7 @@ lien: /projects/souffle
 
 [Souffle](/projects/souffle) est une application qui aide les soignants, principalement les infirmiers et infirmières en psychiatrie, à mieux vivre la **[charge émotionnelle]{dark}** de leur travail, afin de prévenir le burn-out.
 
-À travers des exercices basés sur la méthode ACT (thérapie d’acceptation et d’engagement), l’utilisateur apprend à mieux comprendre et gérer ses émotions.
+À travers des exercices basés sur la méthode ACT (thérapie d'acceptation et d'engagement), l'utilisateur apprend à mieux comprendre et gérer ses émotions.
 
 ---
 

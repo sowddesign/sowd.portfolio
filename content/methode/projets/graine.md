@@ -18,9 +18,9 @@ lien: /projects/graine
 
 #### Le projet
 
-[graine](/projects/graine) est une application mobile pour apprendre à s’occuper de ses plantes en s’amusant.
+[graine](/projects/graine) est une application mobile pour apprendre à s'occuper de ses plantes en s'amusant.
 
-Elle repose sur la **[gamification]{dark}** : l’utilisation de mécanismes de jeu (points, badges, défis) pour entretenir la motivation et installer des habitudes d’entretien.
+Elle repose sur la **[gamification]{dark}** : l'utilisation de mécanismes de jeu (points, badges, défis) pour entretenir la motivation et installer des habitudes d'entretien.
 
 ---
 
@@ -38,4 +38,4 @@ Elle repose sur la **[gamification]{dark}** : l’utilisation de mécanismes de 
 
 >>
 
-> Projet de fin d’études (Mastère UX Design), réalisé en binôme.
+> Projet de fin d'études (Mastère UX Design), réalisé en binôme.

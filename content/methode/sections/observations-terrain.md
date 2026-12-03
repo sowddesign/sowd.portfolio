@@ -33,12 +33,12 @@ image_textes:
     desktop: { x: 72.9, y: 33.3 }
     mobile: { x: 60.2, y: 20.0 }
 
-# « En quelques mots » : une ligne par paragraphe ; ligne vide = nouveau groupe (plus d’espace)
+# « En quelques mots » : une ligne par paragraphe ; ligne vide = nouveau groupe (plus d'espace)
 definition: |
   Les observations terrain consistent à suivre les utilisateurs dans leur **[environnement réel]{dark}** pour comprendre leurs pratiques, leurs routines et leurs contraintes.
-  Elles prennent plusieurs formes : le shadowing (suivre une personne pendant qu’elle utilise un produit) ou l’étude in situ (observer sur le lieu même de l’usage).
+  Elles prennent plusieurs formes : le shadowing (suivre une personne pendant qu'elle utilise un produit) ou l'étude in situ (observer sur le lieu même de l'usage).
 
-  Elles révèlent en direct ce que les données chiffrées ne montrent pas : les émotions, les échanges entre personnes et les moments où l’utilisateur passe d’un outil à un autre.
+  Elles révèlent en direct ce que les données chiffrées ne montrent pas : les émotions, les échanges entre personnes et les moments où l'utilisateur passe d'un outil à un autre.
 
 # Projet cité : nom du fichier dans content/methode/projets/ (introduction au projet et bouton vers le projet)
 projet: flashinvaders
@@ -52,11 +52,11 @@ projet: flashinvaders
 
 ## Objectifs
 
-Lors du projet [Flash Invaders](/projects/flashinvaders), pour comprendre comment les joueurs utilisent l’application, j’ai organisé une **[balade dans Paris]{dark}** avec des joueurs de niveaux différents.
+Lors du projet [Flash Invaders](/projects/flashinvaders), pour comprendre comment les joueurs utilisent l'application, j'ai organisé une **[balade dans Paris]{dark}** avec des joueurs de niveaux différents.
 
 ---
 
-*L’application fonctionnant comme un jeu, je parle de joueurs plutôt que d’utilisateurs.*
+*L'application fonctionnant comme un jeu, je parle de joueurs plutôt que d'utilisateurs.*
 
 ---
 
@@ -68,13 +68,13 @@ Lors du projet [Flash Invaders](/projects/flashinvaders), pour comprendre commen
 
 ||
 
-2. Pour aller d’un point A à un point B, les joueurs préfèrent passer par un maximum d’invaders plutôt que prendre le chemin le plus court.
+2. Pour aller d'un point A à un point B, les joueurs préfèrent passer par un maximum d'invaders plutôt que prendre le chemin le plus court.
 
 >>
 
 <<
 
-3. La communauté enrichit l’expérience, que les joueurs se connaissent ou non.
+3. La communauté enrichit l'expérience, que les joueurs se connaissent ou non.
 
 ||
 
@@ -82,19 +82,19 @@ Lors du projet [Flash Invaders](/projects/flashinvaders), pour comprendre commen
 
 ## Organisation
 
-J’ai recruté les participants parmi les répondants au questionnaire et les personnes interrogées en entretien. Trois joueurs ont répondu présent.
+J'ai recruté les participants parmi les répondants au questionnaire et les personnes interrogées en entretien. Trois joueurs ont répondu présent.
 
 ---
 
 **Des profils différents :**
 
-1. L’expérimenté : il a déjà flashé des invaders et utilise souvent l’application.
+1. L'expérimenté : il a déjà flashé des invaders et utilise souvent l'application.
 
-2. L’occasionnel : il ouvre l’application quand il croise un invader.
+2. L'occasionnel : il ouvre l'application quand il croise un invader.
 
-3. Le novice : c’est sa première expérience avec l’application.
+3. Le novice : c'est sa première expérience avec l'application.
 
-*Croiser les profils était essentiel : un joueur expérimenté peut s’être habitué à une fonctionnalité qui freine le novice.*
+*Croiser les profils était essentiel : un joueur expérimenté peut s'être habitué à une fonctionnalité qui freine le novice.*
 
 ## Déroulé
 
@@ -106,7 +106,7 @@ Brève explication du déroulé aux joueurs.
 
 ||
 
-*Aucune restriction : ils pouvaient utiliser n’importe quelle application, se parler et interagir entre eux.*
+*Aucune restriction : ils pouvaient utiliser n'importe quelle application, se parler et interagir entre eux.*
 
 ---
 
@@ -126,19 +126,19 @@ Brève explication du déroulé aux joueurs.
 
 <<
 
-À mi-parcours, j’ai interrogé chaque joueur **[individuellement]{dark}**, à l’écart du groupe, pour que les réponses ne s’influencent pas.
+À mi-parcours, j'ai interrogé chaque joueur **[individuellement]{dark}**, à l'écart du groupe, pour que les réponses ne s'influencent pas.
 
 ||
 
-*Les questions portaient sur la manière d’enrichir l’expérience.*
+*Les questions portaient sur la manière d'enrichir l'expérience.*
 
 ---
 
 #### Arrivée et remerciements :
 
-À l’arrivée, nous avons fait un bilan collectif : les points forts et les points faibles de l’application, et les fonctionnalités que les joueurs aimeraient y trouver.
+À l'arrivée, nous avons fait un bilan collectif : les points forts et les points faibles de l'application, et les fonctionnalités que les joueurs aimeraient y trouver.
 
-Pour finir, j’ai remercié les participants pour leur temps.
+Pour finir, j'ai remercié les participants pour leur temps.
 
 ---
 
@@ -154,30 +154,32 @@ Pour finir, j’ai remercié les participants pour leur temps.
 
 ## Ce que cela a apporté
 
-**De l’observation à la refonte :**
+**De l'observation à la refonte :**
+
+---
 
 1. **Une carte externe**
-L’expérimenté passait sans cesse de l’application à une carte Google Maps personnalisée. L’hypothèse 1 est confirmée.
-{petit} *→ Refonte : des **[marqueurs personnels]{dark}** directement dans l’application.*
+L'expérimenté passait sans cesse de l'application à une carte Google Maps personnalisée. L'hypothèse 1 est confirmée.
+{petit} *→ Refonte : des **[marqueurs personnels]{dark}** directement dans l'application.*
 
 ||
 
 2. **Des détours pour flasher plus**
-Les joueurs ont choisi un itinéraire qui passait par un maximum d’invaders. L’hypothèse 2 est confirmée.
+Les joueurs ont choisi un itinéraire qui passait par un maximum d'invaders. L'hypothèse 2 est confirmée.
 {petit} *→ Refonte : des balades guidées par des **[indices]{dark}**, qui font passer par les invaders sans les révéler, pour garder le plaisir de tomber dessus.*
 
 ---
 
-3. **L’entraide**
-L’expérimenté a guidé les autres : sans lui, le novice aurait peut-être abandonné. L’hypothèse 3 est confirmée.
+3. **L'entraide**
+L'expérimenté a guidé les autres : sans lui, le novice aurait peut-être abandonné. L'hypothèse 3 est confirmée.
 {petit} *→ Refonte : des fonctionnalités communautaires pour faire des balades **[à plusieurs]{dark}**, organiser des rendez-vous et partager ses parcours.*
 
 ||
 
 4. **Des fonctionnalités délaissées**
-Certaines fonctionnalités n’ont pas été utilisées du tout, d’autres ont été mal comprises. L’hypothèse 4 est confirmée.
+Certaines fonctionnalités n'ont pas été utilisées du tout, d'autres ont été mal comprises. L'hypothèse 4 est confirmée.
 {petit} *→ Refonte : ces écrans ont été repensés côté interface.*
 
 ---
 
-*Un comportement inattendu : nous avons croisé un joueur très pressé. Il marchait vite, s’arrêtait devant un invader, le flashait et repartait aussitôt. En le suivant, nous avons compris qu’il suivait un **[plan]{dark}** préparé à l’avance, ce qui confirme le besoin d’itinéraires dans l’application.*
+*Un comportement inattendu : nous avons croisé un joueur très pressé. Il marchait vite, s'arrêtait devant un invader, le flashait et repartait aussitôt. En le suivant, nous avons compris qu'il suivait un **[plan]{dark}** préparé à l'avance, ce qui confirme le besoin d'itinéraires dans l'application.*

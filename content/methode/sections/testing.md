@@ -30,12 +30,12 @@ image_textes:
     desktop: { x: 56.3, y: 78.3 }
     mobile: { x: 57.4, y: 82.4 }
 
-# « En quelques mots » : une ligne par paragraphe ; ligne vide = nouveau groupe (plus d’espace).
+# « En quelques mots » : une ligne par paragraphe ; ligne vide = nouveau groupe (plus d'espace).
 # *texte* = italique.
 definition: |
-  L’A/B testing compare deux versions d’une interface ou d’un parcours auprès d’utilisateurs réels, répartis au hasard entre une version A et une version B. Le but est de **[mesurer]{dark}** laquelle atteint le mieux un objectif donné.
+  L'A/B testing compare deux versions d'une interface ou d'un parcours auprès d'utilisateurs réels, répartis au hasard entre une version A et une version B. Le but est de **[mesurer]{dark}** laquelle atteint le mieux un objectif donné.
 
-  Sans assez de visiteurs pour mesurer, on peut en appliquer le principe de façon qualitative : c’est le test de préférence. On présente plusieurs versions à des participants pour recueillir leur choix et leurs raisons.
+  Sans assez de visiteurs pour mesurer, on peut en appliquer le principe de façon qualitative : c'est le test de préférence. On présente plusieurs versions à des participants pour recueillir leur choix et leurs raisons.
 
 # Projet cité : nom du fichier dans content/methode/projets/ (introduction au projet et bouton vers le projet)
 projet: portfolio
@@ -52,11 +52,11 @@ projet: portfolio
 
 ## Un portfolio pour tous
 
-Ce [Portfolio](/projects/portfolio) doit parler à tous : recruteurs, designers, futurs clients et personnes extérieures au métier. Pour le vérifier, je le teste en **[deux temps]{dark}** : d’abord auprès de participants, puis en ligne, auprès de vrais visiteurs.
+Ce [Portfolio](/projects/portfolio) doit parler à tous : recruteurs, designers, futurs clients et personnes extérieures au métier. Pour le vérifier, je le teste en **[deux temps]{dark}** : d'abord auprès de participants, puis en ligne, auprès de vrais visiteurs.
 
 ## Étape 1 : comparer avec des participants
 
-Pour la page projet de *Flash Invaders*, j’ai présenté deux dispositions à des participants.
+Pour la page projet de *Flash Invaders*, j'ai présenté deux dispositions à des participants.
 
 ---
 
@@ -66,18 +66,18 @@ Pour la page projet de *Flash Invaders*, j’ai présenté deux dispositions à 
 
 ---
 
-En B, les exemples de questions passent dans la colonne de droite, à côté de la photo. Les participants ont **[préféré]{dark}** cette disposition, que j’ai retenue.
+En B, les exemples de questions passent dans la colonne de droite, à côté de la photo. Les participants ont **[préféré]{dark}** cette disposition, que j'ai retenue.
 
-## Étape 2 : l’A/B test en ligne
+## Étape 2 : l'A/B test en ligne
 
-Une préférence déclarée ne dit pas comment les visiteurs **[se comportent réellement]{dark}**. J’ai donc confronté les deux dispositions sur Maze, un outil de test en ligne, en test non modéré : sans animateur, chaque testeur réalise la tâche seul.
+Une préférence déclarée ne dit pas comment les visiteurs **[se comportent réellement]{dark}**. J'ai donc confronté les deux dispositions sur Maze, un outil de test en ligne, en test non modéré : sans animateur, chaque testeur réalise la tâche seul.
 
 ### Le protocole
 
 <<
 
 1. Hypothèse :
-{petit} *→ la disposition B permet de trouver l’information plus vite et plus facilement.*
+{petit} *→ la disposition B permet de trouver l'information plus vite et plus facilement.*
 
 ||
 
@@ -111,4 +111,4 @@ Une préférence déclarée ne dit pas comment les visiteurs **[se comportent r�
 
 Le test de préférence a déjà orienté la mise en page vers la version B.
 
-*L’A/B test en ligne est en cours : ses résultats diront si cette préférence se confirme dans l’usage.*
+*L'A/B test en ligne est en cours : ses résultats diront si cette préférence se confirme dans l'usage.*

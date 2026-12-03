@@ -33,12 +33,12 @@ image_textes:
     desktop: { x: 65.0, y: 86.4 }
     mobile: { x: 66.2, y: 87.5 }
 
-# « En quelques mots » : une ligne par paragraphe ; ligne vide = nouveau groupe (plus d’espace).
+# « En quelques mots » : une ligne par paragraphe ; ligne vide = nouveau groupe (plus d'espace).
 # *texte* = italique.
 definition: |
   Un design system est la référence commune d'un produit. Il réunit les variables (couleurs, typographies, espacements), les composants construits avec ces variables (boutons, champs, menus) et la documentation qui explique comment les utiliser.
 
-  Son objectif est de faire **[gagner du temps]{dark}** aux équipes et d’assurer une expérience homogène sur les différents écrans et produits. Par exemple, un même bouton doit garder la même apparence et le même comportement sur tout un site ou une application.
+  Son objectif est de faire **[gagner du temps]{dark}** aux équipes et d'assurer une expérience homogène sur les différents écrans et produits. Par exemple, un même bouton doit garder la même apparence et le même comportement sur tout un site ou une application.
 
 # Projet cité : nom du fichier dans content/methode/projets/ (introduction au projet et bouton vers le projet)
 projet: graine
@@ -62,7 +62,7 @@ Lors du projet [graine](/projects/graine), je me suis occupé de la création et
 
 1. Lister tous les éléments à intégrer dans le composant.
 2. Créer un composant de base dans mon UI kit (la bibliothèque de composants du projet), avec tous ces éléments.
-3. Appliquer des **[variables]{dark}**, c’est-à-dire des valeurs nommées et partagées (couleurs, tailles, espacements) : aucune valeur n’est saisie à la main, sauf si c’est nécessaire ou demandé par les développeurs.
+3. Appliquer des **[variables]{dark}**, c'est-à-dire des valeurs nommées et partagées (couleurs, tailles, espacements) : aucune valeur n'est saisie à la main, sauf si c'est nécessaire ou demandé par les développeurs.
 
 ---
 
@@ -70,17 +70,17 @@ Lors du projet [graine](/projects/graine), je me suis occupé de la création et
 
 ---
 
-4. Intégrer ces composants de base dans un composant qui sera injecté dans un autre composant afin de le faire les modifications; une seule fois.
+4. Intégrer ces composants de base dans un composant qui sera injecté dans un autre composant afin de faire les modifications une seule fois.
 
 ---
 
-![Composant d’usage du bouton de graine : variantes, états et déclinaisons de couleur](bouton-composant-usage.webp)
+![Composant d'usage du bouton de graine : variantes, états et déclinaisons de couleur](bouton-composant-usage.webp)
 
 ---
 
 5. Décliner chaque composant pour toutes les couleurs et tous les usages.
-{petit} *L’autre designer de l’équipe n’avait plus qu’à changer le texte du bouton ou encore les icons, sans faire les modification à chaque fois, ce qui limite en plus les erreurs.*
-6. Finaliser la documentation, pour qu’un développeur puisse reprendre le projet ensuite.
+{petit} *L'autre designer de l'équipe n'avait plus qu'à changer le texte du bouton ou encore les icônes, sans faire les modifications à chaque fois, ce qui limite en plus les erreurs.*
+6. Finaliser la documentation, pour qu'un développeur puisse reprendre le projet ensuite.
 
 ## Documentation
 
@@ -88,12 +88,12 @@ Lors du projet [graine](/projects/graine), je me suis occupé de la création et
 
 || légende en bas
 
-Le projet a été pensé pour être repris par un développeur. Pour faciliter cette passation, chaque composant est documenté dans le design system : description, anatomie (les parties qui le composent), tailles, typographie et règles d’usage sur mobile et sur web.
+Le projet a été pensé pour être repris par un développeur. Pour faciliter cette passation, chaque composant est documenté dans le design system : description, anatomie (les parties qui le composent), tailles, typographie et règles d'usage sur mobile et sur web.
 
 *La documentation est rédigée en anglais, la langue de travail des développeurs.*
 
-> Anatomie d’un composant : le bouton (documentation graine).
+> Anatomie d'un composant : le bouton (documentation graine).
 
 ## Ce que cela a apporté
 
-Grâce aux variables et aux composants d’usage, une modification faite dans le composant de base **[se répercute partout]{dark}**. Les écrans restent cohérents, et un futur développeur dispose d’une **[référence unique]{dark}** pour chaque composant.
+Grâce aux variables et aux composants d'usage, une modification faite dans le composant de base **[se répercute partout]{dark}**. Les écrans restent cohérents, et un futur développeur dispose d'une **[référence unique]{dark}** pour chaque composant.

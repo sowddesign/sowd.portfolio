@@ -33,12 +33,12 @@ image_textes:
     desktop: { x: 67.6, y: 32.2 }
     mobile: { x: 66.1, y: 32.2 }
 
-# « En quelques mots » : une ligne par paragraphe ; ligne vide = nouveau groupe (plus d’espace).
+# « En quelques mots » : une ligne par paragraphe ; ligne vide = nouveau groupe (plus d'espace).
 # *texte* = italique.
 definition: |
-  Le user journey, ou parcours utilisateur, représente l’**[ensemble des étapes]{dark}** qu’un utilise traverse pour atteindre un objectif avec un produit ou un service.
+  Le user journey, ou parcours utilisateur, représente l'**[ensemble des étapes]{dark}** qu'un utilisateur traverse pour atteindre un objectif avec un produit ou un service.
 
-  Il réunit généralement ses actions, ses pensées et ses émotions, les outils qu’elle utilise à chaque étape (les points de contact) et les moments où il hésite ou bloque (les points de friction).
+  Il réunit généralement ses actions, ses pensées et ses émotions, les outils qu'il utilise à chaque étape (les points de contact) et les moments où il hésite ou bloque (les points de friction).
 
 # Projet cité : nom du fichier dans content/methode/projets/ (introduction au projet et bouton vers le projet)
 projet: flashinvaders
@@ -54,11 +54,11 @@ projet: flashinvaders
 
 ## Parcours du persona
 
-Lors du projet [Flash Invaders](/projects/flashinvaders), j’ai construit le user journey d’Élodie sur l’application actuelle. Élodie, 33 ans, est le persona principal : une joueuse très impliquée, qui part chasser les invaders partout en France avec ses amis.
+Lors du projet [Flash Invaders](/projects/flashinvaders), j'ai construit le user journey d'Élodie sur l'application actuelle. Élodie, 33 ans, est le persona principal : une joueuse très impliquée, qui part chasser les invaders partout en France avec ses amis.
 
 ---
 
-Ce parcours m’a permis de repérer les **[frictions]{dark}** auxquelles la refonte devait répondre.
+Ce parcours m'a permis de repérer les **[frictions]{dark}** auxquelles la refonte devait répondre.
 
 ---
 
@@ -66,31 +66,31 @@ Ce parcours m’a permis de repérer les **[frictions]{dark}** auxquelles la ref
 
 <<
 
-1. Les étapes du parcours
+1. Les étapes du parcours.
 
 ||
 
-2. Le contexte
+2. Le contexte.
 
 >>
 
 <<
 
-3. Les pensées et les motivations
+3. Les pensées et les motivations.
 
 ||
 
-4. Les émotions
+4. Les émotions.
 
 >>
 
 <<
 
-5. Les apprentissages et les points de friction
+5. Les apprentissages et les points de friction.
 
 ||
 
-6. Les opportunités
+6. Les opportunités.
 
 >>
 
@@ -100,7 +100,7 @@ Ce parcours m’a permis de repérer les **[frictions]{dark}** auxquelles la ref
 
 <<
 
-- Des chiffres clés tirés d’études sourcées.
+- Des chiffres clés tirés d'études sourcées.
 
 ||
 
@@ -110,7 +110,7 @@ Ce parcours m’a permis de repérer les **[frictions]{dark}** auxquelles la ref
 
 <<
 
-- Les entretiens et l’observation terrain.
+- Les entretiens et l'observation terrain.
 
 ||
 
@@ -120,7 +120,7 @@ Ce parcours m’a permis de repérer les **[frictions]{dark}** auxquelles la ref
 
 ## La forme
 
-Le user journey se construit souvent en atelier, avec des post-it. J’ai reproduit ce format sur FigJam, un outil de tableau blanc collaboratif, en ligne.
+Le user journey se construit souvent en atelier, avec des post-it. J'ai reproduit ce format sur FigJam, un outil de tableau blanc collaboratif, en ligne.
 
 ---
 
@@ -136,32 +136,32 @@ Le user journey se construit souvent en atelier, avec des post-it. J’ai reprod
 
 ## Ce que cela a apporté
 
-Le parcours d’Élodie montre que presque tout se passe **[hors de l’application]{dark}** : Instagram pour enquêter, Maps pour placer ses points et tracer son itinéraire, WhatsApp ou Discord pour retrouver ses amis.
+Le parcours d'Élodie montre que presque tout se passe **[hors de l'application]{dark}** : Instagram pour enquêter, Maps pour placer ses points et tracer son itinéraire, WhatsApp ou Discord pour retrouver ses amis.
 
 ---
 
-*Flash Invaders* n’est ouverte que le temps de flasher. La refonte vise donc à **[ramener ces usages]{dark}** dans l’application.
+*Flash Invaders* n'est ouverte que le temps de flasher. La refonte vise donc à **[ramener ces usages]{dark}** dans l'application.
 
 ---
 
 1. Enquêter sur Instagram pour localiser un invader manquant.
-{petit} *→ Refonte : des indices pour le trouver directement dans l’application.*
+{petit} *→ Refonte : des indices pour le trouver directement dans l'application.*
 
 ||
 
 2. Placer des points un par un sur Maps, une tâche jugée très fastidieuse.
-{petit} *→ Refonte : des marqueurs personnels sur la carte de l’application.*
+{petit} *→ Refonte : des marqueurs personnels sur la carte de l'application.*
 
 ---
 
 3. Relier ces points à la main pour créer un itinéraire.
-{petit} *→ Refonte : des itinéraires de balade proposés par l’application.*
+{petit} *→ Refonte : des itinéraires de balade proposés par l'application.*
 
 ||
 
-4. S’organiser via des groupes WhatsApp ou Discord.
-{petit} *→ Refonte : des balades à plusieurs et des rendez-vous dans l’application.*
+4. S'organiser via des groupes WhatsApp ou Discord.
+{petit} *→ Refonte : des balades à plusieurs et des rendez-vous dans l'application.*
 
 ---
 
-*Plusieurs de ces frictions recoupent celles repérées lors des observations terrain : le parcours les situe, étape par étape, dans le quotidien d’Élodie.*
+*Plusieurs de ces frictions recoupent celles repérées lors des observations terrain : le parcours les situe, étape par étape, dans le quotidien d'Élodie.*

@@ -30,13 +30,13 @@ image_textes:
     desktop: { x: 69.8, y: 58.4 }
     mobile: { x: 69.3, y: 60.0 }
 
-# « En quelques mots » : une ligne par paragraphe ; ligne vide = nouveau groupe (plus d’espace).
+# « En quelques mots » : une ligne par paragraphe ; ligne vide = nouveau groupe (plus d'espace).
 # *texte* = italique.
 definition: |
-  L’arborescence est la **[structure hiérarchique]{dark}** des contenus et des fonctionnalités d’une interface (en anglais, information architecture). Elle organise la navigation et les chemins pour accéder à chaque page.
+  L'arborescence est la **[structure hiérarchique]{dark}** des contenus et des fonctionnalités d'une interface (en anglais, information architecture). Elle organise la navigation et les chemins pour accéder à chaque page.
 
-  Cette structure peut ensuite être validée par un **[tree testing]{dark}** : on demande à des utilisateurs de retrouver un contenu dans l’arborescence, sans interface, pour vérifier qu’elle est intuitive.
-  *Sur graine, nous n’avons pas mené de tree testing à ce stade : la structure a été vérifiée plus tard, lors de tests sur les wireframes mid-fi.*
+  Cette structure peut ensuite être validée par un **[tree testing]{dark}** : on demande à des utilisateurs de retrouver un contenu dans l'arborescence, sans interface, pour vérifier qu'elle est intuitive.
+  *Sur graine, nous n'avons pas mené de tree testing à ce stade : la structure a été vérifiée plus tard, lors de tests sur les wireframes mid-fi.*
 
 # Projet cité : nom du fichier dans content/methode/projets/ (introduction au projet et bouton vers le projet)
 projet: graine
@@ -56,7 +56,7 @@ projet: graine
 
 Lors du projet [graine](/projects/graine), nous devions concevoir une application complète. Avant de dessiner les écrans, nous avons construit son arborescence générale.
 
-*L’objectif : mettre à plat toutes les fonctionnalités et voir comment elles s’articulent entre elles.*
+*L'objectif : mettre à plat toutes les fonctionnalités et voir comment elles s'articulent entre elles.*
 
 ## Différencier les pages
 
@@ -64,36 +64,36 @@ Nous avons classé les pages selon deux critères :
 
 ---
 
-**Le point d’accès**
+**Le point d'accès**
 
-1. Accessibles depuis l’en-tête (header)
-2. Accessibles depuis la barre de navigation (le menu fixé en bas de l’écran)
+1. Accessibles depuis l'en-tête (header).
+2. Accessibles depuis la barre de navigation (le menu fixé en bas de l'écran).
 
 ---
 
 **Le niveau**
 
-a. Accessibles directement (niveau 1)
-b. Accessibles depuis au moins une page parente (niveau 2)
+a. Accessibles directement (niveau 1).
+b. Accessibles depuis au moins une page parente (niveau 2).
 
 ---
 
-*Ce double classement nous a permis de réserver la barre de navigation aux **[pages les plus utilisées]{dark}**, et de savoir combien de clics (ou appuis, pour une solution mobile) sépareraient l’utilisateur de chaque fonctionnalité.*
+*Ce double classement nous a permis de réserver la barre de navigation aux **[pages les plus utilisées]{dark}**, et de savoir combien de clics (ou appuis, pour une solution mobile) sépareraient l'utilisateur de chaque fonctionnalité.*
 
 ## Décortiquer une page
 
-Pour chaque page, nous avons d’abord listé ses fonctionnalités. Les liens vers les autres pages en découlaient, parfois de façon évidente, parfois moins.
+Pour chaque page, nous avons d'abord listé ses fonctionnalités. Les liens vers les autres pages en découlaient, parfois de façon évidente, parfois moins.
 
 ---
 
-*Prenons l’exemple de la page de niveau 1 « Photo ».*
+*Prenons l'exemple de la page de niveau 1 « Photo ».*
 
 ---
 
 **Fonctionnalités :**
 
 - Tout ce qui sert à la prise de vue (zoom, flash, mode paysage, déclencheur).
-{petit} *Ces éléments doivent déjà être prévus à l’écran.*
+{petit} *Ces éléments doivent déjà être prévus à l'écran.*
 - Accès à la pellicule.
 {petit} *Identifié plus tard : il faudra une pop-up qui demande cet accès.*
 - Historique des scans précédents.
@@ -101,25 +101,25 @@ Pour chaque page, nous avons d’abord listé ses fonctionnalités. Les liens ve
 
 ---
 
-**Liens identifiés vers d’autres pages :**
+**Liens identifiés vers d'autres pages :**
 
 - La photo, une fois prise.
-- La page d’historique.
-- La pop-up de demande d’accès.
-- La pop-up d’aide à la prise de photo.
+- La page d'historique.
+- La pop-up de demande d'accès.
+- La pop-up d'aide à la prise de photo.
 
 ---
 
-*Ce premier bloc a servi de **[modèle]{dark}** : nous avons répété l’exercice pour chaque page de l’application.*
+*Ce premier bloc a servi de **[modèle]{dark}** : nous avons répété l'exercice pour chaque page de l'application.*
 
 ---
 
-![Extrait de l’arborescence de graine : la page Photo, ses fonctionnalités et ses liens vers d’autres pages](page-photo.webp | page-photo-mobile-1.webp + page-photo-mobile-2.webp){sans cadre}
+![Extrait de l'arborescence de graine : la page Photo, ses fonctionnalités et ses liens vers d'autres pages](page-photo.webp | page-photo-mobile-1.webp + page-photo-mobile-2.webp){sans cadre}
 
-> Extrait de l’arborescence : page « Photo » (documentation graine).
+> Extrait de l'arborescence : page « Photo » (documentation graine).
 
 ## Ce que cela a apporté
 
-L’arborescence a servi de **[plan]{dark}** aux maquettes : chaque écran avait déjà ses fonctionnalités et ses liens définis avant d’être dessiné.
+L'arborescence a servi de **[plan]{dark}** aux maquettes : chaque écran avait déjà ses fonctionnalités et ses liens définis avant d'être dessiné.
 
-Elle a aussi fait apparaître des éléments **[faciles à oublier]{dark}**, comme la pop-up de demande d’accès à la pellicule.
+Elle a aussi fait apparaître des éléments **[faciles à oublier]{dark}**, comme la pop-up de demande d'accès à la pellicule.

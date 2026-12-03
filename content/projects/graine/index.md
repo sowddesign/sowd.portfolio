@@ -9,7 +9,7 @@
 title: graine
 
 # Type de projet, affiché sur la tuile « new » (facultatif)
-type: Projet  de  fin  d'étude
+type: Projet  de  fin  d'études
 
 # Année (obligatoire)
 year: 2026

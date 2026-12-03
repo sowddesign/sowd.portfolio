@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type PointerEvent, type TransitionEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type PointerEvent, type TransitionEvent } from "react";
 import { IconButton } from "../IconButton";
+import { useArrowKeys } from "../use-arrow-keys";
 import { commun } from "@/content/texts";
 import type { Photo } from "../Photos";
 
@@ -27,6 +28,14 @@ import type { Photo } from "../Photos";
  *
  * Calques Figma : photo (object-cover) puis voile extra/backgroundColor/hoverVisual/screeneffect, sans coins arrondis.
  * Pour des coins arrondis, le conteneur parent les applique avec overflow-clip : il recadre les photos.
+ * Réutilisé pour les écrans d'application d'une page projet (page FlashinvadersBis, demande de l'utilisateur : même
+ * animation) : fit="contain" (Figma « Fit »), sans voile (screenEffect={false}) et textes propres (labels).
+ * Défilement automatique facultatif (benchmark de la page graine, demande de l'utilisateur) : autoplay nomme la
+ * variable CSS de la durée d'affichage ; la photo suivante vient après ce délai, compté de nouveau à chaque changement.
+ * Chevrons adaptés au fond (facultatif, adaptiveButtons ; pages projet, demande de l'utilisateur) : sous chaque
+ * chevron, la luminance moyenne de la photo (ou du fond de la page là où la photo ne passe pas) choisit black ou white.
+ * Seul le carrousel à défilement automatique le plus proche du centre de l'écran (et visible) défile ; les autres
+ * attendent (demande de l'utilisateur).
  */
 
 export type PhotosViewerProps = {
@@ -39,15 +48,161 @@ export type PhotosViewerProps = {
   onChange?: (index: number) => void;
   /** Attribut sizes de next/image, selon la largeur du conteneur. */
   sizes?: string;
+  /** cover : la photo couvre le cadre (par défaut) · contain : l'image entière dans le cadre (Figma « Fit »). */
+  fit?: "cover" | "contain";
+  /** Qualité next/image (75 ou 90, voir next.config) ; 90 pour les images avec du texte fin. */
+  quality?: 75 | 90;
+  /** Voile extra/backgroundColor/hoverVisual/screeneffect sur la photo (par défaut). */
+  screenEffect?: boolean;
+  /** Textes des chevrons (libellé accessible et curseur) ; par défaut, ceux des photos (content/commun.md). */
+  labels?: { previous: string; next: string; cursorPrevious: string; cursorNext: string };
+  /** Variable CSS de la durée d'affichage d'une photo (ex. --project-graine-benchmark-interval) : passage automatique à la suivante. */
+  autoplay?: string;
+  /** Couleur de chaque chevron selon ce qu'il recouvre (photo ou fond de la page), au lieu de buttonColor. */
+  adaptiveButtons?: boolean;
   className?: string;
 };
+
+/* ---------- Carrousel au centre de l'écran (défilement automatique) ---------- */
+
+const autoplayFrames = new Set<HTMLElement>();
+const listeners = new Set<() => void>();
+let centered: HTMLElement | null = null;
+let frameRequest = 0;
+
+/** Cherche, parmi les carrousels visibles, celui dont le centre est le plus proche du centre de l'écran. */
+function updateCentered() {
+  frameRequest = 0;
+  const middle = window.innerHeight / 2;
+  let best: HTMLElement | null = null;
+  let bestDistance = Infinity;
+  autoplayFrames.forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.height === 0 || rect.bottom <= 0 || rect.top >= window.innerHeight) return;
+    const distance = Math.abs(rect.top + rect.height / 2 - middle);
+    if (distance < bestDistance) {
+      bestDistance = distance;
+      best = el;
+    }
+  });
+  if (best !== centered) {
+    centered = best;
+    listeners.forEach((listener) => listener());
+  }
+}
+
+function scheduleCentered() {
+  if (!frameRequest) frameRequest = requestAnimationFrame(updateCentered);
+}
+
+function registerAutoplay(el: HTMLElement) {
+  autoplayFrames.add(el);
+  if (autoplayFrames.size === 1) {
+    window.addEventListener("scroll", scheduleCentered, { passive: true });
+    window.addEventListener("resize", scheduleCentered);
+  }
+  scheduleCentered();
+  return () => {
+    autoplayFrames.delete(el);
+    if (autoplayFrames.size === 0) {
+      window.removeEventListener("scroll", scheduleCentered);
+      window.removeEventListener("resize", scheduleCentered);
+    }
+    scheduleCentered();
+  };
+}
+
+function subscribeCentered(listener: () => void) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+/* ---------- Chevrons adaptés au fond ---------- */
+
+type ButtonColor = "black" | "white";
+
+/** Luminance relative (0 à 1) d'une couleur sRGB. */
+function luminance(r: number, g: number, b: number) {
+  const c = (v: number) => {
+    const x = v / 255;
+    return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * c(r) + 0.7152 * c(g) + 0.0722 * c(b);
+}
+
+/** Couleur de chevron lisible sur un fond de cette luminance. */
+const readable = (lum: number): ButtonColor => (lum > 0.18 ? "black" : "white");
+
+/** Fond visible derrière un élément : premier parent au fond opaque. */
+function backdropColor(el: HTMLElement): ButtonColor {
+  for (let node: HTMLElement | null = el; node; node = node.parentElement) {
+    const m = getComputedStyle(node).backgroundColor.match(/[\d.]+/g);
+    if (m && (m.length < 4 || Number(m[3]) > 0.5)) return readable(luminance(+m[0], +m[1], +m[2]));
+  }
+  return "black";
+}
+
+let sampler: CanvasRenderingContext2D | null = null;
+
+/** Couleur du chevron posé sur la zone `zone` (coordonnées de la page) d'une image affichée en contain ou cover. */
+function colorUnder(img: HTMLImageElement, zone: DOMRect, fit: "cover" | "contain", frame: HTMLElement): ButtonColor {
+  const box = img.getBoundingClientRect();
+  const { naturalWidth: nw, naturalHeight: nh } = img;
+  if (!nw || !nh || zone.width === 0) return backdropColor(frame);
+  const scale = fit === "contain" ? Math.min(box.width / nw, box.height / nh) : Math.max(box.width / nw, box.height / nh);
+  const left = box.left + (box.width - nw * scale) / 2;
+  const top = box.top + (box.height - nh * scale) / 2;
+  // Partie de la zone couverte par l'image.
+  const x0 = Math.max(zone.left, left, box.left);
+  const x1 = Math.min(zone.right, left + nw * scale, box.right);
+  const y0 = Math.max(zone.top, top, box.top);
+  const y1 = Math.min(zone.bottom, top + nh * scale, box.bottom);
+  const covered = Math.max(0, x1 - x0) * Math.max(0, y1 - y0);
+  if (covered < (zone.width * zone.height) / 2) return backdropColor(frame);
+  try {
+    sampler ??= document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+    if (!sampler) return backdropColor(frame);
+    sampler.canvas.width = 8;
+    sampler.canvas.height = 8;
+    sampler.clearRect(0, 0, 8, 8);
+    sampler.drawImage(img, (x0 - left) / scale, (y0 - top) / scale, (x1 - x0) / scale, (y1 - y0) / scale, 0, 0, 8, 8);
+    const data = sampler.getImageData(0, 0, 8, 8).data;
+    let sum = 0;
+    for (let i = 0; i < data.length; i += 4) sum += luminance(data[i], data[i + 1], data[i + 2]);
+    return readable(sum / (data.length / 4));
+  } catch {
+    return backdropColor(frame);
+  }
+}
 
 /** Part de la largeur à dépasser au glisser pour changer de photo. */
 const SWIPE_THRESHOLD = 0.2;
 
 const slide = "transition-[translate] duration-(--motion-duration-base) ease-(--motion-ease-out) motion-reduce:transition-none";
 
-export function PhotosViewer({ photos, start = 0, onClose, onChange, sizes = "100vw", className = "" }: PhotosViewerProps) {
+const photoLabels = {
+  previous: commun.photos_precedente,
+  next: commun.photos_suivante,
+  cursorPrevious: commun.curseur_photos_precedente,
+  cursorNext: commun.curseur_photos_suivante,
+};
+
+export function PhotosViewer({
+  photos,
+  start = 0,
+  onClose,
+  onChange,
+  sizes = "100vw",
+  fit = "cover",
+  quality = 75,
+  screenEffect = true,
+  labels = photoLabels,
+  autoplay,
+  adaptiveButtons = false,
+  className = "",
+}: PhotosViewerProps) {
   const count = photos.length;
   /** Position dans la piste : 0 = copie de la dernière, 1 à count = photos, count + 1 = copie de la première. */
   const [position, setPosition] = useState(start + 1);
@@ -149,8 +304,57 @@ export function PhotosViewer({ photos, start = 0, onClose, onChange, sizes = "10
     if (start.horizontal) release(event.clientX - start.x);
   };
 
+  // Défilement automatique : la photo suivante après la durée de la variable CSS, comptée depuis le dernier changement.
+  const goRef = useRef(go);
+  useEffect(() => {
+    goRef.current = go;
+  });
+  // Flèches ← → du clavier : le carrousel le plus visible à l'écran change de photo (demande de l'utilisateur).
+  useArrowKeys(frame, (direction) => goRef.current(direction));
+  useEffect(() => {
+    if (!autoplay || !frame.current) return;
+    return registerAutoplay(frame.current);
+  }, [autoplay]);
+  const isCentered = useSyncExternalStore(
+    subscribeCentered,
+    () => centered !== null && centered === frame.current,
+    () => false,
+  );
+  useEffect(() => {
+    if (!autoplay || !isCentered || count < 2) return;
+    const value = getComputedStyle(document.documentElement).getPropertyValue(autoplay).trim();
+    const delay = value.endsWith("ms") ? parseFloat(value) : parseFloat(value) * 1000;
+    if (!delay) return;
+    const id = window.setTimeout(() => goRef.current(1), delay);
+    return () => window.clearTimeout(id);
+  }, [autoplay, isCentered, count, position]);
+
   // Index de la photo visée (une copie de bord vaut la photo qu'elle copie).
   const index = count ? (((position - 1) % count) + count) % count : 0;
+
+  // Chevrons adaptés au fond : recalculés au changement de photo, au chargement de l'image et au redimensionnement.
+  const buttons = useRef<HTMLDivElement>(null);
+  const [adapted, setAdapted] = useState<[ButtonColor, ButtonColor] | null>(null);
+  const [loaded, setLoaded] = useState(0);
+  useEffect(() => {
+    const el = frame.current;
+    const row = buttons.current;
+    if (!adaptiveButtons || !el || !row) return;
+    const update = () => {
+      const img = el.querySelectorAll<HTMLImageElement>("img")[count > 1 ? index + 1 : 0];
+      const [prev, next] = Array.from(row.children) as HTMLElement[];
+      if (!img || !prev || !next) return;
+      // L'image visée, à sa place finale (la piste peut être en plein glissement).
+      const shift = el.getBoundingClientRect().left - img.getBoundingClientRect().left;
+      const place = (zone: DOMRect) => new DOMRect(zone.left - shift, zone.top, zone.width, zone.height);
+      const color = (b: HTMLElement) => colorUnder(img, place(b.getBoundingClientRect()), fit, el);
+      setAdapted([color(prev), color(next)]);
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [adaptiveButtons, index, count, fit, loaded]);
   useEffect(() => {
     onChange?.(index);
   }, [index, onChange]);
@@ -184,27 +388,27 @@ export function PhotosViewer({ photos, start = 0, onClose, onChange, sizes = "10
             aria-hidden={i !== shown}
             className="relative h-full w-full shrink-0"
           >
-            <Image src={photo.src} alt={photo.description} fill sizes={sizes} draggable={false} className="object-cover select-none" />
+            <Image src={photo.src} alt={photo.description} fill sizes={sizes} quality={quality} draggable={false} onLoad={adaptiveButtons ? () => setLoaded((n) => n + 1) : undefined} className={`${fit === "contain" ? "object-contain" : "object-cover"} select-none`} />
           </div>
         ))}
       </div>
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-extra-screeneffect" />
+      {screenEffect && <div aria-hidden className="pointer-events-none absolute inset-0 bg-extra-screeneffect" />}
 
-      <div className="relative flex w-full items-center justify-between">
+      <div ref={buttons} className="relative flex w-full items-center justify-between">
         <IconButton
           icon="CaretLeft"
-          label={commun.photos_precedente}
-          cursorLabel={commun.curseur_photos_precedente}
+          label={labels.previous}
+          cursorLabel={labels.cursorPrevious}
           variant="tertiary"
-          color={buttonColor}
+          color={adapted?.[0] ?? buttonColor}
           onClick={() => go(-1)}
         />
         <IconButton
           icon="CaretRight"
-          label={commun.photos_suivante}
-          cursorLabel={commun.curseur_photos_suivante}
+          label={labels.next}
+          cursorLabel={labels.cursorNext}
           variant="tertiary"
-          color={buttonColor}
+          color={adapted?.[1] ?? buttonColor}
           onClick={() => go(1)}
         />
       </div>

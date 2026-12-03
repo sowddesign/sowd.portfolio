@@ -31,12 +31,12 @@ image_textes:
     mobile: { x: 54.6, y: 41.4, rotation: 27.5 }
 
 
-# « En quelques mots » : une ligne par paragraphe ; ligne vide = nouveau groupe (plus d’espace).
+# « En quelques mots » : une ligne par paragraphe ; ligne vide = nouveau groupe (plus d'espace).
 # *texte* = italique.
 definition: |
   Les spécifications UX/UI décrivent précisément comment une solution doit être comprise et développée. Elles détaillent la structure, les composants et leurs comportements, les états (survol, erreur, chargement…), l'adaptation aux tailles d'écran et l'accessibilité.
 
-  Elles transmettent aux développeurs l’apparence des écrans, mais aussi l’intention d’usage et la logique du parcours. Elles assurent ainsi une **[compréhension commune]{dark}** de la solution et limitent les erreurs d’interprétation au moment du développement.
+  Elles transmettent aux développeurs l'apparence des écrans, mais aussi l'intention d'usage et la logique du parcours. Elles assurent ainsi une **[compréhension commune]{dark}** de la solution et limitent les erreurs d'interprétation au moment du développement.
 
 # Projet cité : nom du fichier dans content/methode/projets/ (introduction au projet et bouton vers le projet)
 projet: c-media
@@ -52,17 +52,17 @@ projet: c-media
 
 ## Plusieurs équipes, une même méthode
 
-Lors de mon alternance chez C-Media, j’ai travaillé sur plusieurs interfaces, avec plusieurs équipes de développement. Une **[méthode commune]{dark}** rendait la transmission très simple, en trois étapes.
+Lors de mon alternance chez C-Media, j'ai travaillé sur plusieurs interfaces, avec plusieurs équipes de développement. Une **[méthode commune]{dark}** rendait la transmission très simple, en trois étapes.
 
 {petit} *Les détails du projet restent confidentiels : cette fiche présente uniquement la démarche.*
 
-## 1. Les tickets de cas d’usage
+## 1. Les tickets de cas d'usage
 
-Les cas d’usage (aussi appelés use cases) étaient rédigés principalement par les PO, et parfois par les designers, sous forme de tickets : des fiches de tâche dans l’outil de suivi utilisé par l’équipe (JIRA).
+Les cas d'usage (aussi appelés use cases) étaient rédigés principalement par les PO, et parfois par les designers, sous forme de tickets : des fiches de tâche dans l'outil de suivi utilisé par l'équipe (JIRA).
 
 ---
 
-Chaque ticket décrivait précisément ce qu’il fallait pour répondre au besoin, les interactions existantes, ainsi que les données d’entrée et de sortie d’un parcours ou d’une fonctionnalité.
+Chaque ticket décrivait précisément ce qu'il fallait pour répondre au besoin, les interactions existantes, ainsi que les données d'entrée et de sortie d'un parcours ou d'une fonctionnalité.
 
 ## 2. Les maquettes en dev mode
 
@@ -70,17 +70,17 @@ Une fois le besoin analysé et le ticket écrit, nous réalisions les maquettes,
 
 ---
 
-Chaque fonctionnalité avait sa page Figma et sa section en dev mode, sans aucun écran superflu : le développeur savait **[immédiatement]{dark}** ce qu’il devait développer.
+Chaque fonctionnalité avait sa page Figma et sa section en dev mode, sans aucun écran superflu : le développeur savait **[immédiatement]{dark}** ce qu'il devait développer.
 
 ---
 
-*Le dev mode est une fonctionnalité de Figma qui permet d’inspecter les maquettes et d’accéder aux spécifications et aux ressources nécessaires à leur intégration.*
+*Le dev mode est une fonctionnalité de Figma qui permet d'inspecter les maquettes et d'accéder aux spécifications et aux ressources nécessaires à leur intégration.*
 
 ---
 
 ![Page Figma du portfolio ouverte en dev mode : maquette de la page Démarche UX et panneau des spécifications](dev-mode-portfolio.webp)
 
-*Par souci de confidentialité, j’illustre avec mon portfolio, conçu selon la même méthode.*
+*Par souci de confidentialité, j'illustre avec mon portfolio, conçu selon la même méthode.*
 
 ## 3. La passation (handoff)
 
@@ -90,7 +90,7 @@ Une validation avec le développeur et le PO confirmait ensuite que la solution 
 
 ||
 
-![Illustration : un designer présente la maquette Figma à une développeuse, qui valide d’un pouce levé](passation.webp){sans cadre}
+![Illustration : un designer présente la maquette Figma à une développeuse, qui valide d'un pouce levé](passation.webp){sans cadre}
 
 ## Ce que cela a apporté
 

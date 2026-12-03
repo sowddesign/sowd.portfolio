@@ -33,12 +33,12 @@ image_textes:
     desktop: { x: 62.8, y: 46.8 }
     mobile: { x: 63.1, y: 80.7 }
 
-# « En quelques mots » : une ligne par paragraphe ; ligne vide = nouveau groupe (plus d’espace).
+# « En quelques mots » : une ligne par paragraphe ; ligne vide = nouveau groupe (plus d'espace).
 # *texte* = italique.
 definition: |
-  Le wireframe papier est une esquisse d’interface en **[très basse fidélité]{dark}**, c’est-à-dire volontairement sommaire : dessinée ou assemblée à la main à partir de découpes, sans logiciel.
+  Le wireframe papier est une esquisse d'interface en **[très basse fidélité]{dark}**, c'est-à-dire volontairement sommaire : dessinée ou assemblée à la main à partir de découpes, sans logiciel.
 
-  Il se concentre sur le « quoi » et le « où » (éléments, navigation, fonctionnalités) plutôt que sur l’apparence. Il permet d’explorer rapidement la structure, la hiérarchie des contenus et les parcours, et de les faire évoluer très tôt à partir des besoins identifiés pendant la recherche.
+  Il se concentre sur le « quoi » et le « où » (éléments, navigation, fonctionnalités) plutôt que sur l'apparence. Il permet d'explorer rapidement la structure, la hiérarchie des contenus et les parcours, et de les faire évoluer très tôt à partir des besoins identifiés pendant la recherche.
 
 # Projet cité : nom du fichier dans content/methode/projets/ (introduction au projet et bouton vers le projet)
 projet: scholar
@@ -52,40 +52,40 @@ projet: scholar
 
 ## Première version papier
 
-Lors du projet [Scholar](/projects/scholar), j’ai préféré travailler sur papier avant d’ouvrir Figma, l’outil de conception d’interfaces. Grâce au benchmark mené en amont, j’avais déjà beaucoup de matière : des écrans, un parcours, mais aussi des idées d’interactions et d’animations.
+Lors du projet [Scholar](/projects/scholar), j'ai préféré travailler sur papier avant d'ouvrir Figma, l'outil de conception d'interfaces. Grâce au benchmark mené en amont, j'avais déjà beaucoup de matière : des écrans, un parcours, mais aussi des idées d'interactions et d'animations.
 
-*Dessiner à la main m’a permis de poser tout le parcours **[d’un coup]{dark}**, sans me laisser freiner par l’outil.*
+*Dessiner à la main m'a permis de poser tout le parcours **[d'un coup]{dark}**, sans me laisser freiner par l'outil.*
 
-## D’une interface au parcours complet
+## D'une interface au parcours complet
 
-En une **[seule planche]{dark}**, j’ai dessiné l’ensemble de l’onboarding (les premiers écrans qui accueillent l’utilisateur), du premier écran jusqu’au test de niveau.
-
----
-
-![Planche de wireframes papier de Scholar dessinée au stylo : écrans d’onboarding, de test de niveau et d’accueil](planche-scholar.webp)
-
-> Planche de wireframes papier de Scholar : l’onboarding (ligne du haut), le test de niveau (lignes du milieu) et l’écran d’accueil (en bas à gauche).
+En une **[seule planche]{dark}**, j'ai dessiné l'ensemble de l'onboarding (les premiers écrans qui accueillent l'utilisateur), du premier écran jusqu'au test de niveau.
 
 ---
 
-#### L’onboarding
+![Planche de wireframes papier de Scholar dessinée au stylo : écrans d'onboarding, de test de niveau et d'accueil](planche-scholar.webp)
 
-Accueil, consentement, puis une série de questions pour connaître l’utilisateur : qui il est, ce qu’il veut apprendre, son niveau estimé et le temps qu’il souhaite consacrer à chaque session.
+> Planche de wireframes papier de Scholar : l'onboarding (ligne du haut), le test de niveau (lignes du milieu) et l'écran d'accueil (en bas à gauche).
+
+---
+
+#### L'onboarding
+
+Accueil, consentement, puis une série de questions pour connaître l'utilisateur : qui il est, ce qu'il veut apprendre, son niveau estimé et le temps qu'il souhaite consacrer à chaque session.
 
 ---
 
 #### Le test de niveau
 
-Des questions à choix multiple ou à saisie libre. Après chaque réponse, un écran d’explication indique si elle est juste et pourquoi.
+Des questions à choix multiple ou à saisie libre. Après chaque réponse, un écran d'explication indique si elle est juste et pourquoi.
 
 ---
 
 #### Les premières idées graphiques
 
-Sur l’écran d’accueil, j’ai noté des pistes pour la direction artistique : une illustration à l’**[encre]{dark}**, la mise en avant de la typographie étudiée, un chargement animé autour des lettres.
+Sur l'écran d'accueil, j'ai noté des pistes pour la direction artistique : une illustration à l'**[encre]{dark}**, la mise en avant de la typographie étudiée, un chargement animé autour des lettres.
 
 La barre de navigation y est aussi dessinée : cours, suivi de progression, collection, communauté et profil.
 
 ## Ce que cela a apporté
 
-Le papier m’a permis de **[valider l’enchaînement]{dark}** des écrans avant de passer sur Figma. Les maquettes ont ensuite repris cette structure, en se concentrant sur l’interface et la direction artistique.
+Le papier m'a permis de **[valider l'enchaînement]{dark}** des écrans avant de passer sur Figma. Les maquettes ont ensuite repris cette structure, en se concentrant sur l'interface et la direction artistique.

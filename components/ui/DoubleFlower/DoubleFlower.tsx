@@ -16,9 +16,9 @@ import { parseLines, type MdLine } from "@/lib/markdown";
 import { useCursorLabel } from "../CursorLabel";
 import { Icon } from "../Icon";
 import type { IconName } from "../Icon/icon-names";
-import { colorTransition } from "../button-tones";
 import { IconButton } from "../IconButton";
 import { RichLines } from "../RichText";
+import { StepIndicator } from "../StepIndicator";
 import { TextualButton } from "../TextualButton";
 import { tokenDuration } from "../token-duration";
 import { reducedMotionQuery, touchQuery, useMediaQuery } from "../use-media-query";
@@ -432,7 +432,7 @@ function PlacedVisual({ visual, frame, sizes }: { visual: Visual; frame: Frame; 
 
 /**
  * Scène desktop : cadre 1440 × 721,33 contenu dans le composant (centré, réduit pour tenir en entier).
- * Le composant suit ce format jusqu'à 720 de haut : pas de bandes en dessous, bandes sur les côtés au-delà.
+ * Le composant suit ce format jusqu'à --double-flower-height (hauteur d'écran sous l'en-tête) : pas de bandes en dessous, bandes sur les côtés au-delà.
  */
 function DesktopStage({ children }: { children: ReactNode }) {
   return (
@@ -450,9 +450,9 @@ function DesktopStage({ children }: { children: ReactNode }) {
 
 /** Taille d'affichage d'un visuel desktop : sa part de la scène, qui fait au plus la largeur de l'écran. */
 const desktopSizes = (width: number) => {
-  /* 720 : --double-flower-height ; la scène ne dépasse pas cette hauteur × le format de la maquette. */
-  const maxStage = (720 * desktopFrame.width) / desktopFrame.height;
-  return `min(${((width / desktopFrame.width) * 100).toFixed(2)}vw, ${Math.ceil((width / desktopFrame.width) * maxStage)}px)`;
+  /* --double-flower-height (hauteur d'écran sous l'en-tête, majorée ici par 100vh) × le format de la maquette. */
+  const part = width / desktopFrame.width;
+  return `min(${(part * 100).toFixed(2)}vw, ${(part * 100 * (desktopFrame.width / desktopFrame.height)).toFixed(2)}vh)`;
 };
 
 /** Scène mobile : cadre 402 × 515 à taille fixe, centré (rogné sur les côtés sous 402 px, comme l'image de fond). */
@@ -896,7 +896,7 @@ export function DoubleFlower({ diamonds = false, className = "" }: DoubleFlowerP
       </div>
 
       {/* ---------- Scène desktop et tablette ---------- */}
-      {/* Hauteur proportionnelle à la largeur, plafonnée à 720 ; libellés et textes sur la grille (choix validé). */}
+      {/* Hauteur proportionnelle à la largeur, plafonnée à la hauteur d'écran sous l'en-tête ; libellés et textes sur la grille (choix validé). */}
       <div
         ref={desktopSceneRef}
         className="relative hidden max-h-(--double-flower-height) overflow-clip tablet:block"
@@ -1033,56 +1033,26 @@ export function DoubleFlower({ diamonds = false, className = "" }: DoubleFlowerP
               {looped ? commun.double_redecouvrir : commun.double_commencer}
             </TextualButton>
           ) : (
-            <div className="flex items-center gap-xs">
-              {/* Précédent : à diamonds, ramène à l'état initial (demande de l'utilisateur). */}
-              <IconButton
-                icon="CaretLeft"
-                label={commun.double_etape_precedente}
-                cursorLabel={null}
-                variant="tertiary"
-                color="white"
-                onClick={() =>
-                  navigate(phaseIndex < 0 ? "default" : phaseIndex === 0 ? "diamonds" : phases[phaseIndex - 1])
-                }
-              />
-              {/* Repères en pastilles (choix de l'utilisateur, comme le guide de l'éditeur), centrés entre précédent et
-                  suivant ; zone d'appui de la taille d'une icône. */}
-              <div className="flex flex-1 justify-center gap-sm">
-                {[phases.slice(0, 3), phases.slice(3)].map((group, g) => (
-                  <div key={g} className="flex">
-                    {group.map((phase) => (
-                      <button
-                        key={phase}
-                        type="button"
-                        aria-label={zoneLabel[phase]}
-                        aria-current={step === phase ? "step" : undefined}
-                        onClick={() => toggle(phase)}
-                        className="flex size-(--icon-lg) cursor-pointer items-center justify-center"
-                      >
-                        <span
-                          aria-hidden
-                          className={`size-(--double-flower-step-dot) rounded-full ${colorTransition} ${step === phase ? "bg-shape-brand-bright" : "bg-faded-white-40"}`}
-                        />
-                      </button>
-                    ))}
-                  </div>
-                ))}
-              </div>
-              {/* Suivant : en boucle, 04 ramène à l'état initial (le bouton devient Re-découvrir). */}
-              <IconButton
-                icon="CaretRight"
-                label={commun.double_etape_suivante}
-                cursorLabel={null}
-                variant="tertiary"
-                color="white"
-                onClick={() => {
-                  if (phaseIndex >= phases.length - 1) {
-                    setLooped(true);
-                    navigate("default");
-                  } else navigate(phases[phaseIndex + 1]);
-                }}
-              />
-            </div>
+            /* Précédent : à diamonds, ramène à l'état initial (demande de l'utilisateur). Suivant : en boucle, 04 ramène
+               à l'état initial (le bouton devient Re-découvrir). Pastilles en deux groupes (3 + le reste). */
+            <StepIndicator
+              groups={[phases.slice(0, 3), phases.slice(3)].map((group) =>
+                group.map((phase) => ({ key: phase, label: zoneLabel[phase] })),
+              )}
+              current={step}
+              onSelect={(phase) => toggle(phase as Phase)}
+              previousLabel={commun.double_etape_precedente}
+              nextLabel={commun.double_etape_suivante}
+              onPrevious={() =>
+                navigate(phaseIndex < 0 ? "default" : phaseIndex === 0 ? "diamonds" : phases[phaseIndex - 1])
+              }
+              onNext={() => {
+                if (phaseIndex >= phases.length - 1) {
+                  setLooped(true);
+                  navigate("default");
+                } else navigate(phases[phaseIndex + 1]);
+              }}
+            />
           )}
         </div>
       </div>

@@ -7,9 +7,9 @@
 # Les lignes commençant par « # » sont des commentaires.
 
 - c-media
-- graine: off
+- graine
+- flashinvaders
 - portfolio: off
-- flashinvaders: off
 - souffle: off
 - dirty-rains: off
 - scholar: off

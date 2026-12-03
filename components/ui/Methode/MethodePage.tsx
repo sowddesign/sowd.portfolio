@@ -20,7 +20,7 @@ import { FloatingScrollBar } from "../FloatingScrollBar";
  * Textes et images : content/methode/sections/<page>.md et content/methode/projets/<projet>.md.
  * Variantes Figma → props : device → device ; la page choisie → le fichier lu (content).
  *
- * Desktop : remplit son parent (conteneur de 830 de haut en usage) et son contenu défile à l'intérieur,
+ * Desktop : remplit son parent (conteneur à la hauteur de l'écran sous l'en-tête en usage) et son contenu défile à l'intérieur,
  * avec la barre de défilement discrète (8 de large, choix de l'utilisateur).
  *   Traits du haut et du bas ; image d'en-tête (hauteur --header-image-height-desktop : bas aligné sur celui
  *   de la 3e tuile de la liste, demande de l'utilisateur ; mobile : --header-image-height) et trait ;
@@ -37,7 +37,7 @@ import { FloatingScrollBar } from "../FloatingScrollBar";
  *   de la visite pour cette page (demandes de l'utilisateur).
  *   Écarts spacing/xl (en-tête → contenu, contenu → trait, trait → partie suivante), marges spacing/md ;
  *   groupes de « En quelques mots » à spacing/md, paragraphes à spacing/xs. Sous l'accordéon : boutons du projet
- *   et de l'étape suivante côte à côte (gouttière spacing/md, textes courts du mobile).
+ *   et de l'étape suivante l'un sous l'autre, étape suivante (primary) au-dessus (écart spacing/md, demande de l'utilisateur).
  *
  * Agrandissement (desktop et mobile, demande de l'utilisateur) : un clic sur une image l'affiche en grand
  * par-dessus la page (ImageLightbox, carrousel des images de la page), « Agrandir » au curseur.
@@ -377,7 +377,7 @@ export function MethodePage({
     <TextualButton
       variant="secondary"
       color="black"
-      icon={compactNav ? undefined : "ArrowUpRight"}
+      icon={compactNav ? undefined : "ArrowRight"}
       iconPosition="right"
       href={content.project.href}
       // Renvoi vers une autre page : nouvel onglet (demande de l'utilisateur).
@@ -443,9 +443,10 @@ export function MethodePage({
               {projet}
             </AccordionPart>
             {divider}
-            <div ref={navRef} className="grid grid-cols-2 gap-x-md px-md">
-              {projectButton}
+            {/* Boutons l'un sous l'autre, primary au-dessus (demande de l'utilisateur). */}
+            <div ref={navRef} className="flex flex-col gap-md px-md">
               {nextButton}
+              {projectButton}
             </div>
           </div>
         </div>

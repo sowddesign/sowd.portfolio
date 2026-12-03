@@ -31,11 +31,11 @@ image_textes:
     desktop: { x: 46.1, y: 22.6 }
     mobile: { x: 47.5, y: 22.2 }
 
-# « En quelques mots » : une ligne par paragraphe ; ligne vide = nouveau groupe (plus d’espace).
+# « En quelques mots » : une ligne par paragraphe ; ligne vide = nouveau groupe (plus d'espace).
 # *texte* = italique.
 definition: |
   La synthèse des recherches consiste à organiser, regrouper et interpréter les données issues des différentes méthodes, quantitatives et qualitatives. Elle les transforme en **[enseignements]{dark}** directement utilisables pour le design.
-  Elle permet de passer d’observations brutes (notes, chiffres, citations d’utilisateurs) à une compréhension structurée des besoins, des frustrations et des opportunités de conception.
+  Elle permet de passer d'observations brutes (notes, chiffres, citations d'utilisateurs) à une compréhension structurée des besoins, des frustrations et des opportunités de conception.
 
 # Projet cité : nom du fichier dans content/methode/projets/ (introduction au projet et bouton vers le projet)
 projet: graine
@@ -53,19 +53,19 @@ projet: graine
 
 ## Le dossier
 
-Lors du projet [graine](/projects/graine), j’ai réalisé le document de design demandé en fin de projet. Ce livrable unique réunit le **[dossier de recherche]{dark}**, de la recherche quantitative jusqu’au user journey, ainsi que toute la partie design.
+Lors du projet [graine](/projects/graine), j'ai réalisé le document de design demandé en fin de projet. Ce livrable unique réunit le **[dossier de recherche]{dark}**, de la recherche quantitative jusqu'au user journey, ainsi que toute la partie design.
 
 ---
 
-*Cette page présente la partie recherche, sur laquelle s’est appuyé le design de l’application.*
+*Cette page présente la partie recherche, sur laquelle s'est appuyé le design de l'application.*
 
 ## Le contenu
 
-1. Des chiffres clés tirés d’études sourcées, qui justifient les enseignements associés.
+1. Des chiffres clés tirés d'études sourcées, qui justifient les enseignements associés.
 
 ||
 
-2. La présentation du questionnaire et l’analyse des réponses.
+2. La présentation du questionnaire et l'analyse des réponses.
 
 ---
 
@@ -77,7 +77,7 @@ Lors du projet [graine](/projects/graine), j’ai réalisé le document de desig
 
 ---
 
-5. Un user journey représentatif du problème identifié, auquel l’application devait répondre.
+5. Un user journey représentatif du problème identifié, auquel l'application devait répondre.
 
 ||
 
@@ -87,7 +87,7 @@ Lors du projet [graine](/projects/graine), j’ai réalisé le document de desig
 
 ## Le support
 
-La direction artistique devait rappeler le réel et le tangible. J’ai donc choisi le format du **[livre numérique]{dark}**, à l’horizontale, plus adapté à la lecture sur écran.
+La direction artistique devait rappeler le réel et le tangible. J'ai donc choisi le format du **[livre numérique]{dark}**, à l'horizontale, plus adapté à la lecture sur écran.
 
 Le contenu et la mise en page ont été conçus sur Figma, puis exportés en PDF.
 
@@ -109,6 +109,6 @@ Voir la [documentation graine](https://heyzine.com/flip-book/c3e6f0745c.html)
 
 ## Ce que cela a apporté
 
-Le dossier a servi de **[référence]{dark}** tout au long de la phase de design : chaque choix pouvait s’appuyer sur un enseignement, un chiffre ou le parcours du persona.
+Le dossier a servi de **[référence]{dark}** tout au long de la phase de design : chaque choix pouvait s'appuyer sur un enseignement, un chiffre ou le parcours du persona.
 
-{petit} *En fin de projet, il a été présenté au jury comme le **[fil conducteur]{dark}** de la démarche, de la recherche jusqu’aux maquettes finales.*
+{petit} *En fin de projet, il a été présenté au jury comme le **[fil conducteur]{dark}** de la démarche, de la recherche jusqu'aux maquettes finales.*
