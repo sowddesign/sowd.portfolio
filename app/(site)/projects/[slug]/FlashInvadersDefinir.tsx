@@ -389,7 +389,7 @@ function Cell({
     >
       {/* Textes : captionText/small/regular, titres d'étape captionText/regular (demande de l'utilisateur) ; catégorie en
           captionText/small/italic. */}
-      <p className={`flex-1 text-pretty ${titleStyle ? "type-caption-regular" : "type-caption-small-regular"}`}>{text}</p>
+      <p className={`flex-1 whitespace-pre-line text-pretty ${titleStyle ? "type-caption-regular" : "type-caption-small-regular"}`}>{text}</p>
       <p className="type-caption-small-italic">{label}</p>
     </div>
   );

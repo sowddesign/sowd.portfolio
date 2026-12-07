@@ -16,10 +16,9 @@ import { Block, BlockTitle, Divider, Field, FixedMedia, Media, PhaseBlocks } fro
 
 /*
  * Page projet graine — maquette Figma « body/projetDescription » (fichier content, node 6474:45846), construite sur le
- * modèle de Flash Invaders (demande de l'utilisateur) : contexte en 4 colonnes, phases une à la fois avec en-tête bloqué,
- * blocs texte | média séparés par un trait, encart en bas de phase.
- * Phases Découvrir, Définir, Développer et Livrer (vide pour l'instant, demande de l'utilisateur) ; l'encart de Livrer
- * ramène au début, comme Flash Invaders.
+ * modèle de Flash Invaders (demande de l'utilisateur) : contexte en 4 colonnes, phases à la suite avec en-tête bloqué,
+ * blocs texte | média séparés par un trait.
+ * Phases Découvrir, Définir, Développer et Livrer.
  * Textes : content/projects/graine/page.md.
  */
 
@@ -557,6 +556,9 @@ function DesignSystem() {
           <Field label={t.ds_composants_label}>
             <p className="type-body-regular text-pretty">{t.ds_composants}</p>
           </Field>
+          <Field label={t.ds_resultat_label}>
+            <p className="type-body-regular text-pretty">{t.ds_resultat}</p>
+          </Field>
         </>
       }
       media={
@@ -628,14 +630,12 @@ export function GraineContent() {
       </div>
       <Divider />
       <Phases
-        labels={{ methode: t.encart_methode, suite: t.encart_suite, debut: t.encart_debut }}
         phases={[
           {
             title: t.phase_1_titre,
             number: t.phase_1_numero,
             subtitle: t.phase_1_sous_titre,
             methode: "decouvrir",
-            outro: t.phase_1_encart,
             content: (
               <PhaseBlocks blocks={[<Idees key="i" />, <Recherche key="r" />, <Questionnaire key="q" />, <GraineBenchmark key="b" />]} />
             ),
@@ -646,7 +646,6 @@ export function GraineContent() {
             number: t.phase_2_numero,
             subtitle: t.phase_2_sous_titre,
             methode: "definir",
-            outro: t.phase_2_encart,
             content: (
               <PhaseBlocks blocks={[<GrainePersona key="p" />, <GraineUserJourney key="u" />, <Problematique key="q" />]} />
             ),
@@ -657,7 +656,6 @@ export function GraineContent() {
             number: t.phase_3_numero,
             subtitle: t.phase_3_sous_titre,
             methode: "developper",
-            outro: t.phase_3_encart,
             content: (
               <PhaseBlocks
                 blocks={[
@@ -677,7 +675,6 @@ export function GraineContent() {
             number: t.phase_4_numero,
             subtitle: t.phase_4_sous_titre,
             methode: "livrer",
-            outro: t.phase_4_encart,
             content: (
               <PhaseBlocks
                 blocks={[<DirectionArtistique key="d" />, <Logo key="l" />, <DesignSystem key="s" />, <Documentation key="o" />]}

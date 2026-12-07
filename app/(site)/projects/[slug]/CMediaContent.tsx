@@ -10,8 +10,8 @@ import { Block, BlockTitle, Divider, Field, FixedMedia, Media, PhaseBlocks } fro
 /*
  * Contenu de la page projet C-Média — maquette Figma (fichier content, section 6468:11655), sur le modèle de la page
  * Flash Invaders (demande de l'utilisateur) : contexte, puis trois phases (L'entreprise 6468:9021, Les projets
- * 6468:10032, Apprentissages 6468:10485). Desktop : une phase à la fois, en-tête bloqué, encart en bas (gardé à la
- * demande de l'utilisateur, absent de la maquette). Mobile : phases en accordéon, comme Flash Invaders.
+ * 6468:10032, Apprentissages 6468:10485). Desktop : phases à la suite, en-tête bloqué (sans encart en bas,
+ * demande de l'utilisateur). Mobile : phases en accordéon, comme Flash Invaders.
  * Chaque bloc : texte | trait vertical | média (deux moitiés) ; Apprentissages : média à gauche un bloc sur deux.
  * Textes : ceux de content/projects/c-media/page.md, déjà relus (libellés repris de la maquette) ; rôles : ceux de
  * l'introduction au projet de la méthode. Images provisoires (images actuelles de la page) en attendant les bonnes.
@@ -39,9 +39,11 @@ function Highlight({ label, text }: { label: string; text: ReactNode }) {
 }
 
 /** Image qui remplit la colonne média (Figma « Fill ») ; mobile : proportions du cadre Figma. */
-function FillImage({ src, ratio }: { src: string; ratio: string }) {
+/* fixed : ratio gardé aussi en desktop, l'image donne la hauteur du bloc si elle dépasse le texte
+   (images 1. 2. 3. des projets, 16:9, demande de l'utilisateur). */
+function FillImage({ src, ratio, fixed = false }: { src: string; ratio: string; fixed?: boolean }) {
   return (
-    <div className="relative overflow-hidden project-desktop:flex-1" style={{ aspectRatio: ratio }}>
+    <div className={`relative overflow-hidden ${fixed ? "" : "project-desktop:flex-1"}`} style={{ aspectRatio: ratio }}>
       <ProjectImage
         src={`${IMG}/${src}`}
         mobile={{ mode: "fill", ratio }}
@@ -72,6 +74,7 @@ function Logo({ file, ratio, label, className = "" }: { file: string; ratio: str
 function Entreprise() {
   return (
     <Block
+      textSpacing="xxl"
       text={
         <>
           <BlockTitle title={t.entreprise_groupe_titre} />
@@ -83,7 +86,7 @@ function Entreprise() {
         </>
       }
       media={
-        <FixedMedia>
+        <FixedMedia spacing="xxl">
           {/* Logos séparés par un trait vertical, trait, puis image et canaux (écart spacing/lg ; Figma : 10 entre
               l'image et les canaux, sans variable → spacing/sm). */}
           <div className="flex flex-col gap-lg">
@@ -123,6 +126,7 @@ function Entreprise() {
 function Equipe() {
   return (
     <Block
+      textSpacing="xxl"
       mediaFirst
       text={
         <>
@@ -138,8 +142,9 @@ function Equipe() {
         </>
       }
       media={
-        <FixedMedia>
+        <FixedMedia spacing="xxl">
           <SchemaUXEquipe
+            className="h-full"
             avatars={{
               leadUX: `${IMG}/equipe-avatar-lead.webp`,
               po: `${IMG}/equipe-avatar-po.webp`,
@@ -214,6 +219,7 @@ function Projet({
   return (
     <div className="flex w-full flex-col">
       <Block
+        textSpacing="xxl"
         text={
           <>
             <BlockTitle title={`${number}. ${title}`} />
@@ -224,9 +230,9 @@ function Projet({
           </>
         }
         media={
-          <Media>
-            <FillImage src={image.src} ratio={image.ratio} />
-          </Media>
+          <FixedMedia spacing="xxl">
+            <FillImage src={image.src} ratio={image.ratio} fixed />
+          </FixedMedia>
         }
       />
       <Divider />
@@ -260,7 +266,7 @@ const projets = (
       title={t.projet_1_titre}
       text={t.projet_1_texte}
       enjeu={t.projet_1_enjeu}
-      image={{ src: "app-mobile-1.webp", ratio: "671.5 / 350" }}
+      image={{ src: "app-mobile-couverture.webp", ratio: "16 / 9" }}
       actions={[
         {
           title: t.projet_1_action_1_titre,
@@ -285,7 +291,7 @@ const projets = (
       title={t.projet_2_titre}
       text={t.projet_2_texte}
       enjeu={t.projet_2_enjeu}
-      image={{ src: "progiciel-1.webp", ratio: "671.5 / 350" }}
+      image={{ src: "progiciel-couverture.webp", ratio: "16 / 9" }}
       actions={[
         {
           title: t.projet_2_action_1_titre,
@@ -311,7 +317,7 @@ const projets = (
       title={t.projet_3_titre}
       text={t.projet_3_texte}
       enjeu={t.projet_3_enjeu}
-      image={{ src: "interface-1.webp", ratio: "671.5 / 318" }}
+      image={{ src: "interface-couverture.webp", ratio: "16 / 9" }}
       actions={[
         {
           title: t.projet_3_action_1_titre,
@@ -339,6 +345,7 @@ const projets = (
 function Learning({ title, text, next, image, mediaFirst }: { title: string; text: string; next: string; image: { src: string; ratio: string }; mediaFirst: boolean }) {
   return (
     <Block
+      textSpacing="xxl"
       mediaFirst={mediaFirst}
       text={
         <>
@@ -352,7 +359,7 @@ function Learning({ title, text, next, image, mediaFirst }: { title: string; tex
         </>
       }
       media={
-        <Media>
+        <Media spacing="xxl">
           <FillImage src={image.src} ratio={image.ratio} />
         </Media>
       }
@@ -384,14 +391,12 @@ export function CMediaContent() {
       </div>
       <Divider />
       <Phases
-        labels={{ methode: t.encart_methode, suite: t.encart_suite, debut: t.encart_debut }}
         phases={[
           {
             title: t.entreprise_titre,
             number: t.phase_1_numero,
             subtitle: t.phase_1_sous_titre,
             methode: t.phase_1_methode,
-            outro: t.phase_1_encart,
             content: <PhaseBlocks blocks={[<Entreprise key="e" />, <Equipe key="q" />]} />,
           },
           {
@@ -399,7 +404,6 @@ export function CMediaContent() {
             number: t.phase_2_numero,
             subtitle: t.phase_2_sous_titre,
             methode: t.phase_2_methode,
-            outro: t.phase_2_encart,
             content: projets,
           },
           {
@@ -407,7 +411,6 @@ export function CMediaContent() {
             number: t.phase_3_numero,
             subtitle: t.phase_3_sous_titre,
             methode: t.phase_3_methode,
-            outro: t.phase_3_encart,
             content: (
               <PhaseBlocks
                 blocks={[

@@ -147,9 +147,10 @@ export function SchemaUXEquipe({
 
   return (
     // Conteneur de la requête schema-equipe : le format suit la largeur du schéma, pas celle de l'écran.
-    <div className={`@container/schema-equipe w-full ${className}`}>
+    // Hauteur donnée par className (ex. h-full) : la rangée du milieu s'étire, les personnes restent aux coins.
+    <div className={`@container/schema-equipe flex w-full flex-col ${className}`}>
       <div
-        className={`grid w-full select-none grid-cols-4 grid-rows-[auto_var(--schema-equipe-annotation-row-mobile)_auto] gap-x-sm gap-y-md bg-background-buttons-neutral-black text-text-neutral-white schema-equipe:grid-cols-8 schema-equipe:grid-rows-[repeat(3,var(--schema-equipe-row-height))] schema-equipe:gap-y-sm`}
+        className={`grid w-full flex-1 select-none grid-cols-4 grid-rows-[auto_var(--schema-equipe-annotation-row-mobile)_auto] gap-x-sm gap-y-md bg-background-buttons-neutral-black text-text-neutral-white schema-equipe:grid-cols-8 schema-equipe:grid-rows-[var(--schema-equipe-row-height)_minmax(var(--schema-equipe-row-height),1fr)_var(--schema-equipe-row-height)] schema-equipe:gap-y-sm`}
       >
         {/* Lead UX */}
         <div

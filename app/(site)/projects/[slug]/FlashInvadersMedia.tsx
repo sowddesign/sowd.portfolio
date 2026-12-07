@@ -6,7 +6,6 @@ import { useCursorLabel } from "@/components/ui/CursorLabel";
 import { IconButton } from "@/components/ui/IconButton";
 import { projectQuery, useMediaQuery } from "@/components/ui/use-media-query";
 import { TextualButton } from "@/components/ui/TextualButton";
-import { methodeHref } from "@/components/ui/Methode/methode-href";
 import { collapseContent, cssPx, quickScrollTo } from "@/components/ui/Methode/MethodeContainer";
 import { PhotosViewer } from "@/components/ui/PhotosViewer";
 import { commun, flashInvaders as t } from "@/content/texts";
@@ -141,75 +140,14 @@ export function StepNav({
   );
 }
 
-/** methode : nom de l'introduction de l'étape dans la méthode (content/methode/intros/<methode>.md) ;
-    outro : texte de l'encart du bas. */
+/** methode : nom de l'introduction de l'étape dans la méthode (content/methode/intros/<methode>.md). */
 export type Phase = {
   title: string;
   number: string;
   subtitle: string;
   methode: string;
-  outro: string;
   content: ReactNode;
 };
-
-/** Textes des boutons de l'encart (chaque page projet a les siens dans son fichier de textes). */
-export type PhaseLabels = { methode: string; suite: string; debut: string };
-
-/** Encart du bas de phase (Figma 6448:8711) : texte (captionText/italic) à gauche, trait vertical, puis deux boutons
-    à droite (grille de 2 colonnes, écart spacing/lg). « Voir la méthode » ouvre l'introduction de l'étape dans la
-    méthode de l'accueil (l'onglet de l'accueil déjà ouvert est réutilisé ; flèche droite : lien dans le site) ; « Voir l'étape suivante » passe à la phase
-    suivante ; sur la dernière phase, « Retourner au début » ramène à la première (demande de l'utilisateur).
-    Desktop et tablette seulement : pas d'encart en mobile (demande de l'utilisateur). */
-function PhaseOutro({ phase, methodeLabel, next }: { phase: Phase; methodeLabel: string; next: { label: string; onClick: () => void } }) {
-  return (
-    <>
-      {/* Trait plein au-dessus (demande de l'utilisateur) ; marges verticales spacing/lg. */}
-      <span
-        aria-hidden
-        className="w-full shrink-0 border-t border-shape-neutral-white"
-      />
-      <div className="flex w-full gap-lg px-lg">
-        <div className="flex min-w-0 flex-1 flex-col py-lg">
-          <p className="type-caption-italic text-pretty text-text-neutral-white">
-            {phase.outro}
-          </p>
-        </div>
-        <span
-          aria-hidden
-          className="w-0 shrink-0 self-stretch border-l border-shape-neutral-white"
-        />
-        <div className="flex min-w-0 flex-1 py-lg">
-          <div className="grid flex-1 grid-cols-2 gap-x-lg">
-            <TextualButton
-              variant="secondary"
-              color="white"
-              icon="ArrowRight"
-              iconPosition="right"
-              href={methodeHref(phase.methode)}
-              newTab
-            >
-              {methodeLabel}
-            </TextualButton>
-            <TextualButton
-              variant="primary"
-              color="white"
-              icon="ArrowRight"
-              iconPosition="right"
-              onClick={next.onClick}
-            >
-              {next.label}
-            </TextualButton>
-          </div>
-        </div>
-      </div>
-      {/* Trait pleine largeur entre l'encart et le pied de page (demande de l'utilisateur). */}
-      <span
-        aria-hidden
-        className="w-full shrink-0 border-t border-shape-neutral-white"
-      />
-    </>
-  );
-}
 
 /** En-tête de phase (Figma « Desktop Step Header ») : même construction que l'en-tête de la méthode (MethodeContainer),
     description, titre et numéro à gauche ; boutons à droite. */
@@ -249,20 +187,12 @@ const phaseToUrl = (phase: Phase) => {
   if (window.location.hash !== hash) window.history.replaceState(window.history.state, "", hash);
 };
 
-/** Une phase à la fois (demande de l'utilisateur) : « suivante » / « précédente » de l'en-tête affichent la phase voisine,
-    à la place de la phase en cours ; la page revient au début de la phase si l'en-tête était bloqué en haut.
-    upcoming : nom de la phase après la dernière (bouton sans action, pas encore intégrée). */
-export function Phases({
-  phases,
-  labels,
-  upcoming,
-}: {
-  phases: Phase[];
-  labels: PhaseLabels;
-  upcoming?: string;
-}) {
+/** Desktop : phases à la suite, en un seul défilement (demande de l'utilisateur) ; l'en-tête bloqué montre la phase dont
+    le premier bloc a passé le milieu de l'écran. « suivante » / « précédente » sautent au début de la phase voisine,
+    sans animation. upcoming : nom de la phase après la dernière (bouton sans action, pas encore intégrée). */
+export function Phases({ phases, upcoming }: { phases: Phase[]; upcoming?: string }) {
   const desktop = useMediaQuery(projectQuery);
-  return desktop ? <PhasesDesktop phases={phases} labels={labels} upcoming={upcoming} /> : <PhasesMobile phases={phases} />;
+  return desktop ? <PhasesDesktop phases={phases} upcoming={upcoming} /> : <PhasesMobile phases={phases} />;
 }
 
 /** Mobile : phases en accordéon, comme la méthode de l'accueil en mobile (MethodeContainerMobile, demande de
@@ -271,7 +201,8 @@ export function Phases({
     Arrivé en bas d'une phase ouverte, la suivante s'ouvre dessous pour continuer le défilement (demande de l'utilisateur) ;
     les phases déjà ouvertes le restent. Toucher une ligne n'ouvre ou ne ferme que sa phase. */
 function PhasesMobile({ phases }: { phases: Phase[] }) {
-  const [open, setOpen] = useState<number[]>([]);
+  /* Première phase (Découvrir) ouverte à l'arrivée (demande de l'utilisateur). */
+  const [open, setOpen] = useState<number[]>([0]);
   /* Phase de l'adresse : ouverte à l'arrivée, puis la page se place sur sa ligne, sous l'en-tête du site. */
   const restore = useRef<number | null>(null);
   useEffect(() => {
@@ -507,57 +438,82 @@ function PhasesMobile({ phases }: { phases: Phase[] }) {
   );
 }
 
-function PhasesDesktop({
-  phases,
-  labels,
-  upcoming,
-}: {
-  phases: Phase[];
-  labels: PhaseLabels;
-  upcoming?: string;
-}) {
+/** Séparation entre deux phases (Figma 6492:12128) : trait, motif du pied de page tout en brand, trait ; 80 px en tout
+    (Figma, sans variable : demande de l'utilisateur). Motif fixe, sans survol : image PNG répétée (demande de
+    l'utilisateur), tirée des tracés du motif (LogoPattern) à l'échelle Figma 0,17, logo centré au milieu de la bande ;
+    une tuile = 8 logos × 2 rangées, soit 522,974 × 109,704 px. */
+const SEPARATOR_TILE = { backgroundImage: "url(/projects/commun/motif-phases.png)", backgroundSize: "522.974px 109.704px" };
+
+function PhaseSeparator() {
+  return (
+    <div aria-hidden className="flex h-(--p-number-80) w-full shrink-0 flex-col">
+      <span className="w-full shrink-0 border-t border-shape-neutral-white" />
+      <div className="min-h-0 flex-1 bg-center bg-repeat" style={SEPARATOR_TILE} />
+      <span className="w-full shrink-0 border-t border-shape-neutral-white" />
+    </div>
+  );
+}
+
+function PhasesDesktop({ phases, upcoming }: { phases: Phase[]; upcoming?: string }) {
   const [index, setIndex] = useState(0);
-  const section = useRef<HTMLElement>(null);
+  /* Repère au début de chaque phase, juste avant son premier bloc. */
+  const starts = useRef<(HTMLDivElement | null)[]>([]);
   const phase = phases[index];
 
-  /* Phase de l'adresse : affichée à l'arrivée, la page se place au début de la phase. */
+  /* Défilement qui place le début de la phase sous l'en-tête du site et l'en-tête de phase bloqués. */
+  const topOf = (i: number) => {
+    const el = starts.current[i];
+    if (!el) return null;
+    return el.getBoundingClientRect().top + window.scrollY - cssPx("--page-header-height") - cssPx("--project-flash-step-height");
+  };
+
+  /* Phase en cours : la dernière dont le début a passé le milieu de l'écran (la première avant cela). L'adresse suit
+     la phase dès que l'en-tête de phase est bloqué. */
+  useEffect(() => {
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      const middle = window.innerHeight / 2;
+      let current = 0;
+      starts.current.forEach((el, i) => {
+        if (el && el.getBoundingClientRect().top <= middle) current = i;
+      });
+      setIndex(current);
+      const first = topOf(0);
+      if (first !== null && window.scrollY >= first - 1 && phases[current]) phaseToUrl(phases[current]);
+    };
+    const onScroll = () => void (frame ||= requestAnimationFrame(check));
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [phases]);
+
+  const go = (next: number) => {
+    const top = topOf(next);
+    if (top === null) return;
+    setIndex(next);
+    window.scrollTo({ top, behavior: "instant" });
+  };
+
+  /* Phase de l'adresse : la page se place au début de la phase à l'arrivée. */
   useEffect(() => {
     const next = phaseFromUrl(phases);
     if (next < 0) return;
     const frame = requestAnimationFrame(() => {
+      const top = topOf(next);
+      if (top === null) return;
       setIndex(next);
-      const el = section.current;
-      if (!el) return;
-      const top =
-        el.getBoundingClientRect().top + window.scrollY + parseFloat(getComputedStyle(el).paddingTop) - cssPx("--page-header-height");
       window.scrollTo({ top, behavior: "instant" });
     });
     return () => cancelAnimationFrame(frame);
   }, [phases]);
 
-  const go = (next: number) => {
-    setIndex(next);
-    if (phases[next]) phaseToUrl(phases[next]);
-    const el = section.current;
-    if (!el) return;
-    const style = getComputedStyle(el);
-    const headerTop =
-      parseFloat(
-        getComputedStyle(document.documentElement).getPropertyValue(
-          "--page-header-height",
-        ),
-      ) || 0;
-    const target =
-      el.getBoundingClientRect().top +
-      window.scrollY +
-      parseFloat(style.paddingTop) -
-      headerTop;
-    if (window.scrollY > target)
-      window.scrollTo({ top: target, behavior: "instant" });
-  };
-
   return (
-    <section ref={section} className="flex w-full flex-col pt-xxl">
+    <section className="flex w-full flex-col pt-xxl">
       <StickyStep>
         <StepHeader
           phase={phase}
@@ -566,25 +522,20 @@ function PhasesDesktop({
               previous={phases[index - 1]?.title}
               next={phases[index + 1]?.title ?? upcoming}
               onPrevious={index > 0 ? () => go(index - 1) : undefined}
-              onNext={
-                index < phases.length - 1 ? () => go(index + 1) : undefined
-              }
+              onNext={index < phases.length - 1 ? () => go(index + 1) : undefined}
             />
           }
         />
       </StickyStep>
-      <div key={index} className="flex w-full flex-col">
-        {phase.content}
-        <PhaseOutro
-          phase={phase}
-          methodeLabel={labels.methode}
-          next={
-            index < phases.length - 1
-              ? { label: labels.suite, onClick: () => go(index + 1) }
-              : { label: labels.debut, onClick: () => go(0) }
-          }
-        />
-      </div>
+      {/* Phases à la suite ; entre deux phases, bande du motif (Figma 6492:12128), trait avant le pied de page. */}
+      {phases.map((item, i) => (
+        <div key={item.title} className="flex w-full flex-col">
+          {i > 0 && <PhaseSeparator />}
+          <div aria-hidden ref={(el) => void (starts.current[i] = el)} />
+          {item.content}
+        </div>
+      ))}
+      <span aria-hidden className="w-full shrink-0 border-t border-shape-neutral-white" />
     </section>
   );
 }

@@ -11,8 +11,9 @@ contexte_paragraphes:
   - "graine est une application mobile pour apprendre à s'occuper de ses plantes en s'amusant : acheter des graines, les planter, s'en occuper, gagner des points, recommencer."
   - "C'est mon **projet de fin d'études** du Mastère UX Design (ICAN, 2024–2026), réalisé en duo avec Lenny Brugier. Il est en lien avec mon mémoire sur la **gamification des outils professionnels** : rendre accessible une activité perçue comme difficile, avec une gamification personnalisable qui motive sans jamais punir."
 roles:
+  - UX / UI Designer
   - UX researcher
-  - DA
+  - Direction artistique
   - Design system manager
   - Documentation
 
@@ -45,9 +46,9 @@ phase_4_encart: "Ma façon de traiter la phase Livrer est détaillée méthode p
 
 # Mindmapping et brainstorming
 idees_titre: Mindmapping et brainstorming
-mindmapping_label: "Mindmapping :"
+mindmapping_label: "Mindmapping"
 mindmapping_texte: "Nous sommes partis de trois mots clés liés à nos deux mémoires, gamification, jeu vidéo et sérieux. La carte mentale construite autour d'eux a fait émerger une intention : rendre accessible un sujet sérieux grâce aux codes du jeu vidéo."
-brainstorming_label: "Brainstorming :"
+brainstorming_label: "Brainstorming"
 brainstorming_texte: "Cette intention a servi de point de départ à un atelier de brainstorming, avec une seule règle : tout dire, sans limite. Nous en avons retenu trois idées, puis pesé le pour et le contre de chacune :"
 brainstorming_idees:
   - Une application pour apprendre à jardiner en s'amusant.
@@ -60,7 +61,7 @@ brainstorming_image_description: Idées retenues du brainstorming, avec leurs av
 # Recherche documentaire
 recherche_titre: Recherche documentaire
 recherche_image_description: Recherche documentaire
-chiffres_label: "Chiffres clés :"
+chiffres_label: "Chiffres clés"
 # Chiffres clés : chiffre, légende, source (texte du lien) et lien de la source
 chiffres:
   - chiffre: "+1 609"
@@ -83,13 +84,13 @@ freins: "[Les freins identifiés]{bright} : le manque de confiance en ses capaci
 
 # Questionnaire
 questionnaire_titre: Questionnaire
-questionnaire_deroule_label: "Déroulé :"
+questionnaire_deroule_label: "Déroulé"
 questionnaire_deroule:
-  - "Réalisé avec l’outil Google Forms, le questionnaire a d'abord été envoyé aux utilisateurs de notre entourage, puis publié dans un post Reddit."
+  - "Réalisé avec l’outil Google Forms, le questionnaire a d'abord été envoyé à notre entourage, puis publié dans un post Reddit."
   - 18 questions (dont 3 facultatives)
-  - "Temps estimé : Entre 10 et 15 minutes"
+  - "Temps estimé : entre 10 et 15 minutes"
   - 47 répondants. Les réponses ont été collectées dans Google Sheets
-questionnaire_resultats_label: "Résultats :"
+questionnaire_resultats_label: "Résultats"
 questionnaire_resultats:
   - chiffre: "47"
     legende: répondants
@@ -114,7 +115,7 @@ benchmark_applications:
     ecrans: benchmark-groww-1.webp, benchmark-groww-2.webp, benchmark-groww-3.webp, benchmark-groww-4.webp, benchmark-groww-5.webp, benchmark-groww-6.webp
   - nom: Komoot
     description: Planification d'itinéraires de randonnée et de vélo.
-    retenir: "À retenir : une carte des points d'intérêt avec une bottom-sheet de détails, et des événements créés par la communauté."
+    retenir: "À retenir : une carte des points d'intérêt avec un panneau de détails qui remonte depuis le bas de l'écran, et des événements créés par la communauté."
     eviter: "À éviter : un classement par niveau peu adapté aux joueurs occasionnels."
     ecrans: benchmark-komoot-1.webp, benchmark-komoot-2.webp, benchmark-komoot-3.webp, benchmark-komoot-4.webp, benchmark-komoot-5.webp, benchmark-komoot-6.webp
 # Texte alternatif d'un écran (suivi du nom de l'application)
@@ -152,7 +153,7 @@ persona_fiches:
     statut: Célibataire
     plantes: 4 en intérieur
     citation: "Le bonheur est une graine qui, lorsqu'on la cultive avec amour et patience, fleurit en un jardin intérieur qui embaume chaque instant de vie."
-    auteur: "- Taha-Hassine Ferhat."
+    auteur: "– Taha-Hassine Ferhat."
     biographie: "Sara s’intéresse aux plantes principalement pour l’aspect décoratif et apaisant. Elle a peu de connaissances sur le sujet, et ne maitrise pas bien l’entretien de ses plantes. En plus, l’aspect contraignant du jardinage ne l’aide pas à en prendre soin correctement. Elle pourrait être motivée par une expérience amusante, agrémentée de rappels pour arroser, couper etc."
   - cible: secondaire
     nom: Jules, Victor et Jade
@@ -163,7 +164,7 @@ persona_fiches:
     statut: Mariés et enfant
     plantes: 15 au total
     citation: "Quelqu'un peut s'asseoir à l'ombre aujourd'hui parce que, quelqu'un d'autre a planté un arbre il y a longtemps."
-    auteur: "- Warren Buffett."
+    auteur: "– Warren Buffett."
     biographie: "Couple amateur de plantes. Jules maîtrise leur entretien, alors que Victor aime jardiner sans avoir la main verte. Ils souhaitent transmettre cette passion à leur fille, Jade, à travers des activités manuelles en famille et la découverte de plantes en balade, tout en continuant d'apprendre."
 # Listes des fiches : « liste » vaut traits, attentes, frustrations, motivations_1 (colonne de gauche) ou motivations_2 (droite).
 persona_listes:
@@ -302,8 +303,8 @@ user_journey_etapes:
 
 # Problématique (texte provisoire)
 problematique_titre: Problématique
-problematique_label: "Déroulé :"
-problematique_texte: Expliquer comment est venue la problématique.
+problematique_label: "Déroulé"
+problematique_texte: "Mon mémoire m’a permis de montrer qu'une gamification bien pensée rend une activité sérieuse plus accessible, à condition de respecter les limites de chacun.\nOr nos recherches ont révélé que l'entretien des plantes est justement vécu comme une contrainte, surtout par manque de confiance en ses capacités.\nComme les 18–34 ans, qui ressentent le plus cette contrainte, sont aussi ceux qui jouent le plus aux jeux vidéo, la gamification devenait une réponse naturelle. Restait à savoir comment rendre l'activité engageante sans la réserver aux connaisseurs, ni aux joueurs."
 # Image : nom d'un fichier de public/projects/graine/ (vide : pas d'image)
 problematique_image: problematique.webp
 problematique_image_description: Problématique
@@ -327,9 +328,9 @@ jeux_applications:
 
 # Atelier d'idéation
 atelier_titre: Atelier d'idéation
-atelier_organisation_label: "Organisation :"
+atelier_organisation_label: "Organisation"
 atelier_organisation: "Dix participants, répartis en deux groupes de cinq. L'atelier a permis de faire la transition entre la recherche et le maquettage."
-atelier_deroule_label: "Déroulé :"
+atelier_deroule_label: "Déroulé"
 atelier_deroule:
   - "Ice-breaker : chaque groupe dessine une plante, puis dessine le fruit de la plante de l'autre groupe."
   - "Visualisation des plantes : chacun dessine l'écran qui affiche toutes les plantes, puis le groupe garde les deux meilleures propositions."
@@ -341,88 +342,81 @@ atelier_suivante: Photo suivante
 
 # Arborescence
 arborescence_titre: Arborescence
-arborescence_methode_label: "Méthode :"
+arborescence_methode_label: "Méthode"
 arborescence_methode:
   - Les pages principales sont réparties en deux groupes.
   - Les pop-ups ne sont pas considérées comme des pages, car elles se superposent au contenu.
 arborescence_groupes:
-  - "Depuis l'en-tête : Profil, Boutique, Social."
-  - "Depuis la barre de navigation : Accueil, Herbier, Photo, Missions, Sorties."
+  - "En-tête : Profil · Boutique · Social"
+  - "Barre de navigation : Accueil · Herbier · Photo · Missions · Sorties (carte)"
 # Schéma : deux groupes de boutons ; au clic, la tuile de la page s'ouvre (croix : retour au schéma)
-arborescence_entete_label: "Entête :"
-arborescence_navigation_label: "Barre de navigation :"
-arborescence_fonctionnalites_label: "Fonctionnalités :"
-arborescence_liens_label: "Lien vers les pages :"
+arborescence_entete_label: "En-tête"
+arborescence_navigation_label: "Barre de navigation"
+arborescence_fonctionnalites_label: "Fonctionnalités"
+arborescence_liens_label: "Lien vers les pages"
 arborescence_fermer: Revenir au schéma
 # Une page par bloc : groupe (entete ou navigation), nom du bouton, titre de la tuile,
 # fonctionnalités et liens (séparés par « | »).
 arborescence_pages:
   - groupe: entete
     nom: Profil
-    titre: "Profil :"
+    titre: "Profil"
     fonctionnalites: Changer sa photo de profil | Changer son nom/pseudo | Mettre en avant ses badges | Mettre en avant un titre
     liens: → Paramètres | → Modification du profil | •• Liste de tous les badges/titres (pop-up)
   - groupe: entete
     nom: Boutique
-    titre: "Boutique :"
+    titre: "Boutique"
     fonctionnalites: Faire des achats physiques (en points et/ou en monnaie réelle) | Faire des achats numériques | S’abonner
     liens: → Paiement | → Informations de facturation / livraison | •• Abonnement (pop-up) | •• Validation d’achat (pop-up)
   - groupe: entete
     nom: Social
-    titre: "Social :"
+    titre: "Social"
     fonctionnalites: Visualiser les classements | Visualiser ses groupes | Créer un groupe | Mettre en avant un titre | Gérer ses amis | Ajouter rapidement un ami | Accéder aux forums
     liens: → Tous les classements | → Tous les groupes | → Tous les amis | → Forums | •• Ajout rapide d’ami (pop-up)
   - groupe: navigation
     nom: Accueil
-    titre: "Accueil :"
+    titre: "Accueil"
     fonctionnalites: Avoir des informations sur la plante du jour | Rappel des tâches d’entretien | Accéder au jeu du jour | Voir les missions enregistrées | Visualiser le prochain évènement
     liens: → Encyclopédie | → Ma plante | → Jeu du jour | •• Tâche d’entretien (pop-up) | •• Évènement
   - groupe: navigation
     nom: Herbier
-    titre: "Herbier :"
+    titre: "Herbier"
     fonctionnalites: Voir toutes “mes plantes enregistrées” | Rappel des tâches d’entretien | Accéder à l’encyclopédie | Trier les plantes par catégories | Action rapide ma plante | Ajouter une plante
     liens: → Encyclopédie | → Ma plante | → Ajouter une plante | → Boutique | •• Action rapide (pop-up)
   - groupe: navigation
     nom: Photo
-    titre: "Photo :"
+    titre: "Photo"
     fonctionnalites: Zoomer / dézoomer | Activer / désactiver le flash | Retourner l’écran | Prendre la photo | Accéder à la pellicule | Historique des scans | Accéder à l’aide photo
     liens: → Photo (prise ou importée) | → Historique des photos | •• Aide photo (pop-up)
   - groupe: navigation
     nom: Missions
-    titre: "Missions :"
+    titre: "Missions"
     fonctionnalites: Accéder au jeu du jour | Visualiser les missions en cours | Visualiser la liste de toutes les missions | Visualiser tous les jeux disponibles | Action rapide ma plante | Ajouter une plante
     liens: → Liste des missions | → Liste des jeux
   - groupe: navigation
     nom: Sorties (carte)
-    titre: "Sorties (carte) :"
+    titre: "Sorties (carte)"
     fonctionnalites: Visualiser les points d’intérêt (parcs, forêts etc.) | Rechercher une plante par localisation | Recentrer la carte sur soi-même | Activer / désactiver la localisation | Suivre une navigation | Chercher une plante (abonnement)
     liens: → Bottom-sheet (évènements) | •• Chercher une plante (pop-up) | •• Informations point d’intérêt (pop-up) | •• Informations évènements (pop-up)
 
 # Scénarios d'usage
 scenario_titre: Scénarios d'usage
-scenario_sous_titre: "“La sortie du week-end” avec Jules, Victor et Jade"
+scenario_sous_titre: "« La sortie du week-end » avec Jules, Victor et Jade"
 scenario_mission: "Mission : trouver une fleur de lotus"
 # Étapes du scénario ; une ligne qui commence par « - » est une sous-liste de l'étape d'avant.
 scenario_etapes:
-  - Jules et Victor ont tous les deux l’application sur leur téléphone, ils utilisent l’application avec leur fille Jade.
-  - Jules reçoit une notification pour lui rappeler que les missions liées à un événement se passant ce week-end sont disponibles.
-  - Il clique sur la notification et est redirigé vers la page de l’événement, montrant un parc botanique qui ouvre le jardin aquatique, tout près de chez eux.
-  - L’événement indique 1h pour compléter le jardin où se trouvent les missions, et 1h de plus pour faire le tour du deuxième jardin.
-  - "Les missions associées à l’événement sont :"
-  - "- “Photographier : 0/1 Lotus en fleur”"
-  - "- “Photographier : 0/5 Familles différentes de plantes aquatiques”"
-  - Ils décident d’y aller, un sticker exclusif est en jeu.
-  - Sur place, ils passent par le jardin botanique, ils prennent des photos pour faire progresser les missions autres que l’événement.
-  - Une fois entrés dans la partie aquatique, c’est Jade qui est missionnée pour aller trouver le lotus en fleur.
-  - Après avoir pris la dernière photo pour finir les missions, la page de l’événement s’ouvre.
-  - La mission se débloque avec une animation spécifique aux événements montrant le sticker de lotus éclore d’un nénuphar, permettant de l’afficher sur le profil.
+  - "Une notification annonce à Jules un événement ce week-end, tout près de chez eux : le jardin aquatique du parc botanique ouvre."
+  - "Deux missions y sont liées : photographier un lotus en fleur et cinq familles de plantes aquatiques. Un sticker exclusif est en jeu."
+  - Sur place, la famille avance dans ses autres missions en photographiant les plantes du jardin.
+  - Dans la partie aquatique, c'est Jade qui part à la recherche du lotus.
+  - "Sa photo termine la mission : le sticker du lotus éclot d'un nénuphar et rejoint leur profil."
 # Visuels (public/projects/graine/), séparés par des virgules ; vide : pas de visuel
 scenario_visuels: scenario-1.webp
 scenario_visuel_description: Visuel du scénario d'usage
 
 # Wireframes : un niveau par bloc, ses écrans dans le carrousel
 wireframes_titre: Wireframes
-wireframes_texte: "La gamification reprend les codes du jeu : nous avons donc analysé des jeux mobiles et une application gamifiée, pour leur gestion de l'espace et leurs leviers de motivation."
+wireframes_texte: "Nous sommes passés du papier à l'écran par étapes, pour valider la structure avant le style."
 wireframes_niveaux:
   - nom: Papier
     texte: "Rendre le projet tangible rapidement, itérer en quelques secondes et faire tester sans prototype."
@@ -442,7 +436,7 @@ concept_titre: Concept art
 concept_sous_titre: Augmenté par IA
 concept_texte: "Nos premiers essais sur Nano Banana n'étaient pas concluants. Nous avons alors travaillé avec une artiste IA ([CreativMaryam](https://www.linkedin.com/in/mariammouzoul/)) sur un concept art."
 concept_apport_label: "Tapisserie de stickers"
-concept_apport: "La tapisserie verticale sur le côté droit nous a inspirés pour créer la nôtre, mais avec des stickers. Ce que nous avons fait dans le premier test : la photo d'une capucine transformée en sticker, à la fois concret comme le jardinage et amusant à collectionner."
+concept_apport: "La tapisserie verticale sur le côté droit nous a inspirés pour créer la nôtre, mais avec des stickers. Premier test : la photo d'une capucine transformée en sticker, concrète comme le jardinage et amusante à collectionner."
 # Visuels (public/projects/graine/), séparés par des virgules ; vide : pas de visuel
 concept_visuels: concept-art-2.webp, concept-art-1.webp
 concept_visuel_description: Concept art
@@ -453,24 +447,24 @@ concept_suivant: Visuel suivant
 # Direction artistique
 da_titre: Direction artistique
 da_sous_titre: Des stickers et des fleurs
-da_ton_label: "Sérieux mais amical :"
+da_ton_label: "Sérieux mais amical"
 da_ton: "Une base sobre, qui rappelle le côté scientifique des plantes, adoucie par l'UX writing (tutoiement, jeux de mots), les micro-interactions et des titres en bas de casse."
-da_stickers_label: "Les stickers :"
-da_stickers: "chaque plante est photographiée telle qu'elle est dans la nature, puis déclinée en deux stickers :"
+da_stickers_label: "Les stickers"
+da_stickers: "Chaque plante est photographiée telle qu'elle est dans la nature, puis déclinée en deux stickers :"
 da_stickers_liste:
   - "un sticker uni (la fleur ou une feuille, avec un liseré blanc) pour les badges et les rappels ;"
   - un sticker pattern, créé avec Figma Pattern, pour les en-têtes de fiches et les articles.
-da_couleurs_label: "Des couleurs tirées des plantes :"
-da_couleurs: "Une couleur (par mode, clair et sombre) sélectionnée depuis la photo de chaque plante, vérifiée au niveau minimum de AA (d’après WCAG), puis déclinée en palette."
-da_couleurs_note: "Elle s'appliquera automatiquement selon la plante affichée à l’écran (grâce notamment à dynamic colors de Material 3)."
-da_signaux_label: "Couleurs de signaux :"
+da_couleurs_label: "Des couleurs tirées des plantes"
+da_couleurs: "Une couleur (par mode, clair et sombre) sélectionnée depuis la photo de chaque plante, vérifiée pour offrir un contraste suffisant (norme d’accessibilité WCAG, niveau AA), puis déclinée en palette."
+da_couleurs_note: "Elle s'appliquera automatiquement selon la plante affichée à l’écran (sur le principe des couleurs dynamiques de Material 3, le système de design de Google)."
+da_signaux_label: "Couleurs de signaux"
 da_signaux: "Les plantes étant souvent vertes et les fleurs souvent rouges, ces deux couleurs ne peuvent pas signaler le succès et l'échec."
 da_signaux_iteration: "Nous avons donc itéré jusqu’à trouver une solution adaptée :"
 da_signaux_liste:
   - "succès : la couleur principale sur fond blanc ;"
-  - "échec : le blanc sur fond noir, et les actions à risque en bouton outline noir."
+  - "échec : le blanc sur fond noir, et les actions à risque en bouton avec un simple contour noir."
 da_signaux_note: Nous avons choisi le quatrième design.
-da_typographies_label: "Typographies :"
+da_typographies_label: "Typographies"
 da_typographies: Alan Sans pour les titres et les boutons, Albert Sans pour le texte courant.
 da_stickers_image_description: "Photo d'une fleur d'hibiscus, puis son sticker uni et son sticker pattern"
 da_palette_image_description: "Sticker pattern de capucine et palette tirée de sa photo, en mode clair et sombre"
@@ -480,27 +474,29 @@ da_typographies_image_description: "Typographies Alan Sans (semibold, bold et bl
 
 # Logo
 logo_titre: Logo
-logo_nom_label: "Trouver un nom :"
+logo_nom_label: "Trouver un nom"
 logo_nom: « Zenith », « Sol », « Root », « Pétales »… puis « graine ».
-logo_logotype_label: "Logotype :"
+logo_logotype_label: "Logotype"
 logo_logotype: "La typographie Berry (Andrei Robu et Cristi Bordeianu), choisie pour son côté arrondi et organique. Le point du « i » devient une petite graine avec trois pousses, qui sert aussi de logo secondaire."
-logo_adaptation_label: "Adaptation :"
+logo_adaptation_label: "Adaptation"
 logo_adaptation: Le logo prend un liseré blanc pour devenir un sticker, comme le reste de la direction artistique.
 logo_noms_image_description: "Quatre essais du logotype graine, le point du « i » remplacé par une graine"
 logo_sticker_image_description: "Logo graine en sticker, avec un liseré blanc"
 
 # Design system et UI kit
 ds_titre: Design system et UI kit
-ds_variables_label: "Tout en variables :"
+ds_variables_label: "Tout en variables"
 ds_variables: "Des primitives (couleurs par fleur, mode et niveau de lumière, par exemple capucine/light/400), puis des tokens par usage, par état et par fonction. Aucune valeur n'est fixée en dur."
-ds_composants_label: "Tout en composants :"
+ds_composants_label: "Tout en composants"
 ds_composants: "Chaque composant part d'un .[BASE] qui contient les éléments et les tailles, puis d'un [USE] qui gère les couleurs et les états. Modifier la base met à jour toutes les variantes."
+ds_resultat_label: "Résultat"
+ds_resultat: Une modification faite une seule fois se répercute sur toute l'application.
 ds_composants_image_description: "Base du composant bouton : tailles, éléments et espacements"
 ds_boutons_image_description: Variantes et états du bouton
 
 # Documentation design
-documentation_titre: Documentation design
-documentation_label: "PDF augmenté avec Heyzine :"
+documentation_titre: Dossier de recherche
+documentation_label: "Version feuilletable"
 documentation_texte: Le dossier de recherche complet de graine, à feuilleter directement.
 documentation_bouton: Voir le e-book
 documentation_lien: https://heyzine.com/flip-book/c3e6f0745c.html
