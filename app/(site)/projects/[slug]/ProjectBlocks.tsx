@@ -35,10 +35,16 @@ export function Field({ label, labelClassName = "", children }: { label: string;
 
 /** Bloc : texte (écarts spacing/lg, marges haut et bas spacing/lg), trait vertical, média ; mediaFirst : média à gauche. */
 /*  Mobile (demande de l'utilisateur) : titre et texte, trait, puis média dessous, quel que soit mediaFirst. */
-export function Block({ text, media, mediaFirst = false }: { text: ReactNode; media: ReactNode; mediaFirst?: boolean }) {
+/* textSpacing : marges haut et bas du texte (lg par défaut ; xxl en test sur C-Média : 48 en desktop, 32 en mobile comme la méthode, demande de l'utilisateur). */
+export function Block({
+  text,
+  media,
+  mediaFirst = false,
+  textSpacing = "lg",
+}: { text: ReactNode; media: ReactNode; mediaFirst?: boolean; textSpacing?: "lg" | "xxl" }) {
   return (
     <div className={`flex w-full flex-col project-desktop:flex-row project-desktop:gap-lg ${mediaFirst ? "project-desktop:flex-row-reverse" : ""}`}>
-      <div className="flex min-w-0 flex-1 flex-col gap-lg py-lg">{text}</div>
+      <div className={`flex min-w-0 flex-1 flex-col gap-lg ${textSpacing === "xxl" ? "py-xl project-desktop:py-xxl" : "py-lg"}`}>{text}</div>
       <span aria-hidden className="w-full shrink-0 self-stretch border-t border-shape-neutral-white project-desktop:w-0 project-desktop:border-t-0 project-desktop:border-l" />
       {media}
     </div>
@@ -46,21 +52,27 @@ export function Block({ text, media, mediaFirst = false }: { text: ReactNode; me
 }
 
 /** Colonne média : remplit la hauteur du bloc, donnée par le texte (marges haut et bas spacing/lg).
-    Mobile : à la hauteur de son contenu, mêmes marges. */
-export function Media({ children }: { children: ReactNode }) {
+    Mobile : à la hauteur de son contenu, mêmes marges. spacing xxl : marges de 48 en desktop, 32 en mobile (test sur C-Média). */
+export function Media({ children, spacing = "lg" }: { children: ReactNode; spacing?: "lg" | "xxl" }) {
   return (
-    <div className="relative min-w-0 flex-1 self-stretch py-lg project-desktop:py-none">
-      <div className="flex flex-col project-desktop:absolute project-desktop:inset-x-none project-desktop:inset-y-lg">{children}</div>
+    <div className={`relative min-w-0 flex-1 self-stretch project-desktop:py-none ${spacing === "xxl" ? "py-xl" : "py-lg"}`}>
+      <div
+        className={`flex flex-col project-desktop:absolute project-desktop:inset-x-none ${
+          spacing === "xxl" ? "project-desktop:inset-y-xxl" : "project-desktop:inset-y-lg"
+        }`}
+      >
+        {children}
+      </div>
     </div>
   );
 }
 
-/** Colonne média à la hauteur de son contenu (marges haut et bas spacing/lg). */
-export function FixedMedia({ children }: { children: ReactNode }) {
-  return <div className="min-w-0 flex-1 py-lg">{children}</div>;
+/** Colonne média à la hauteur de son contenu (marges haut et bas spacing/lg ; spacing xxl en test sur C-Média : 48 en desktop, 32 en mobile). */
+export function FixedMedia({ children, spacing = "lg" }: { children: ReactNode; spacing?: "lg" | "xxl" }) {
+  return <div className={`min-w-0 flex-1 ${spacing === "xxl" ? "py-xl project-desktop:py-xxl" : "py-lg"}`}>{children}</div>;
 }
 
-/** Blocs d'une phase séparés par un trait (le trait avant l'encart du bas est dans PhaseOutro).
+/** Blocs d'une phase séparés par un trait (trait entre deux phases et avant le pied de page : Phases).
     Mobile : 48 après le trait (spacing/lg ajouté au spacing/lg du haut de chaque bloc, demande de l'utilisateur). */
 export function PhaseBlocks({ blocks }: { blocks: ReactNode[] }) {
   return (

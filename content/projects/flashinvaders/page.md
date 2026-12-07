@@ -15,10 +15,11 @@ contexte_note: "L'application étant gamifiée, je parle de joueurs plutôt que 
 # Mes rôles (repris de l'introduction au projet de la méthode)
 roles:
   - UX / UI Designer
-  - Prototype
+  - UX researcher
+  - Chargé de création du prototype
 
 # Libellés communs
-objectif: "Objectif :"
+objectif: "Objectif"
 voir_methode_observation: Voir la méthode Observation terrain
 voir_methode_user_journey: Voir la méthode User journey
 
@@ -36,15 +37,15 @@ phase_1_encart: "Ma façon de traiter la phase Découvrir est détaillée métho
 
 entretiens_titre: Entretiens exploratoires
 entretiens_sous_titre: L'organisation
-entretiens_duree_label: "Durée :"
+entretiens_duree_label: "Durée"
 entretiens_duree: 20 à 30 minutes par entretien.
 entretiens_objectif: "Comprendre les différentes façons de jouer, pour améliorer l'expérience de chacun **sans changer sa façon de jouer**."
-entretiens_criteres_label: "Critères de recrutement :"
+entretiens_criteres_label: "Critères de recrutement"
 entretiens_criteres:
   - Habiter à Paris ou en proche banlieue.
   - Avoir déjà joué ou jouer actuellement.
   - Moitié de joueurs de longue date, moitié de joueurs récents (certains avaient téléchargé l'application juste avant l'entretien).
-entretiens_questions_label: "Exemples de questions posées :"
+entretiens_questions_label: "Exemples de questions posées"
 entretiens_questions:
   - question: "Quand et comment avez-vous découvert Flash Invaders ?"
     objectif: "Comprendre ce qui motive le joueur et, s'il joue depuis longtemps, ce qui lui donne envie de continuer."
@@ -59,42 +60,42 @@ entretiens_questions:
 
 audit_titre: Audit de l'existant
 audit_sous_titre: "Exemple : la page « Live »"
-audit_positifs_label: "Points positifs :"
+audit_positifs_label: "Points positifs"
 audit_positifs:
   - "L'aspect communautaire est mis en avant (pseudos visibles) : on voit que la communauté est active."
   - "L'option « Ville incluse », une fois désactivée, masque les Invaders déjà flashés dans sa ville et évite de se gâcher la surprise."
   - Les joueurs qui débutent leur collection peuvent voir les Invaders existants.
-audit_negatifs_label: "Points négatifs :"
+audit_negatifs_label: "Points négatifs"
 audit_negatifs:
   - Aucune interaction n'est possible avec les photos ou les pseudos des autres joueurs.
   - Impossible de n'afficher que les Invaders flashés par ses amis ou par les joueurs qu'on suit.
-audit_axes_label: "Axes d'amélioration :"
+audit_axes_label: "Axes d'amélioration"
 audit_axes:
   - "Ajouter les Invaders présentés à sa **liste de souhaits**."
   - "Ajouter un **onglet Amis** pour suivre leur activité."
 
 benchmark_titre: Benchmark concurrentiel
 benchmark_sous_titre: "Exemple : la fonctionnalité Routes de Pokémon GO"
-benchmark_retenir_label: "À retenir :"
+benchmark_retenir_label: "À retenir"
 benchmark_retenir:
   - Création de routes à partir du suivi GPS.
   - Départ et arrivée sur des éléments du jeu (les Pokéstops).
   - Partage avec la communauté et choix d'une route sur une carte dédiée.
-benchmark_eviter_label: "À éviter :"
+benchmark_eviter_label: "À éviter"
 benchmark_eviter:
   - Les routes hors de son périmètre ne sont pas visibles.
   - "Pas de dimension communautaire : impossible de faire une route à plusieurs."
 
 observation_titre: Observation terrain
-observation_organisation_label: "Organisation :"
-observation_organisation: "J'ai organisé une balade dans le Marais avec trois joueurs de profils différents : un expérimenté, un occasionnel et un novice."
-observation_deroule_label: "Déroulé :"
+observation_organisation_label: "Organisation"
+observation_organisation: "Une balade dans le Marais avec trois joueurs de profils différents : un expérimenté, un occasionnel et un novice."
+observation_deroule_label: "Déroulé"
 observation_deroule:
   - Pendant la phase d'observation, je ne suis pas intervenu, pour ne pas influencer les joueurs. J'ai suivi, observé et pris des notes.
   - À mi-parcours, j'ai interrogé chaque joueur à l'écart du groupe sur ce qui enrichirait son expérience.
-observation_bonus_label: "Bonus :"
+observation_bonus_label: "Bonus"
 observation_bonus: "Nous avons croisé un autre joueur en train de flasher un Invader. Il suivait un itinéraire sur son téléphone, s'arrêtait à des points précis pour regarder autour de lui et marchait d'un bon pas."
-observation_apports_label: "Ce que cela a apporté :"
+observation_apports_label: "Ce que cela a apporté"
 observation_apports:
   - constat: L'expérimenté passait sans cesse de Flash Invaders à Google Maps.
     refonte: "→ Refonte : des **marqueurs personnels** dans l'application."
@@ -104,12 +105,12 @@ observation_apports:
     refonte: "→ Refonte : des **fonctionnalités communautaires**."
 
 questionnaire_titre: Questionnaire et réseaux sociaux
-questionnaire_deroule_label: "Déroulé :"
+questionnaire_deroule_label: "Déroulé"
 questionnaire_deroule: "J'ai créé le questionnaire sur Google Forms et l'ai envoyé aux joueurs de mon entourage, puis publié sur Reddit. Il comptait 17 questions, pour 3 à 5 minutes de réponse. Les réponses ont été collectées dans Google Sheets."
-questionnaire_lien_label: "Lien :"
+questionnaire_lien_label: "Lien"
 questionnaire_lien_texte: Questionnaire Projet Flash Invaders
 questionnaire_lien: https://docs.google.com/forms/d/e/1FAIpQLSdjNQkbkef8hUgJW9SN87c-1lJnpcvUEkGTFLicixz8YmABRg/viewform?usp=header
-questionnaire_resultats_label: "Résultats :"
+questionnaire_resultats_label: "Résultats"
 questionnaire_resultats:
   - chiffre: "20"
     legende: Joueurs ayant répondu
@@ -167,8 +168,8 @@ persona_fiches:
     metier: PMO à Netflix
     habite: Pantin, France
     statut: Célibataire
-    citation: "Pour moi les vacances ne sont pas faites pour se reposer. En tant que Flashinvadeuse dès que je pars en vacances, j’en profite pour faire du vélo et chasser des Invaders."
-    biographie: "Élodie, habitante de la proche banlieue parisienne, elle se rend à Paris surtout pour le travail. Fan d'Invader, elle s'investit beaucoup dans Flash Invaders : le week-end, elle organise des sorties « flash » entre amis, et dès qu'elle peut, elle part en road trip à vélo, en France ou à l'étranger, pour flasher de nouveaux Invaders."
+    citation: "En tant que Flashinvadeuse, dès que je pars en vacances, j’en profite pour faire du vélo et chasser des Invaders."
+    biographie: "Élodie habite la proche banlieue parisienne et se rend à Paris surtout pour le travail. Fan d'Invader, elle s'investit beaucoup dans Flash Invaders : le week-end, elle organise des sorties « flash » entre amis, et dès qu'elle peut, elle part en road trip à vélo, en France ou à l'étranger, pour flasher de nouveaux Invaders."
   - cible: secondaire
     nom: Romain Breguet
     photo: persona-romain-photo.webp
@@ -233,7 +234,7 @@ user_journey_voir_etape: Voir l'étape
 # « emotion » = icône de public/icons ; « emotion_hauteur » = centre de l'icône, en px depuis le haut de la rangée (0 à 160).
 user_journey_etapes:
   - titre: "Regarder sa collection"
-    contexte_1: "Accro, elle consulte sa collection chaque jour et la montre à ses ami·es et collègues."
+    contexte_1: "Elle consulte sa collection chaque jour et la montre à ses amis et collègues."
     contexte_2: ""
     pensees: "\"J’aime voir mes Invaders et ceux qu’il me reste à découvrir.\""
     motivations: "Prendre plaisir à voir ses Invaders flashés."
@@ -256,7 +257,7 @@ user_journey_etapes:
     emotion_hauteur: "40"
   - titre: "Enquêter sur les réseaux sociaux"
     contexte_1: "Sur Instagram, le hashtag de l’Invader mène aux indices d’autres chasseurs."
-    contexte_2: "Elle analyse les photos : de l’herbe ? Un parc. Une boutique ? Google Maps view."
+    contexte_2: "Elle analyse les photos : de l’herbe ? Un parc. Une boutique ?\n→ Street View."
     pensees: "\"J’aime ce jeu : je ne cherche pas la solution, j’y joue différemment.\""
     motivations: "Trouver l’Invader par elle-même, grâce aux indices."
     insight: ""
@@ -265,14 +266,14 @@ user_journey_etapes:
     opportunite_2: ""
     emotion: "SmileyFill"
     emotion_hauteur: "56"
-  - titre: "Placer des pin points sur Maps"
-    contexte_1: "Joueuse investie, elle a de nombreuses cartes Maps, partagées avec ses ami·es."
+  - titre: "Placer des marqueurs sur Maps"
+    contexte_1: "Elle a de nombreuses cartes Maps, partagées avec ses amis."
     contexte_2: "Une fois l’Invader localisé, elle place un point sur la carte avec le nom de l'Invader."
     pensees: ""
-    motivations: "Ne pas retenir les positions, et aider ses ami·es à les trouver."
+    motivations: "Ne pas retenir les positions, et aider ses amis à les trouver."
     insight: ""
-    painpoint: "Aucun moyen de placer des pin points : tâche fastidieuse."
-    opportunite_1: "Placer des pin points directement dans l’application."
+    painpoint: "Aucun moyen de placer des marqueurs : tâche fastidieuse."
+    opportunite_1: "Placer des marqueurs directement dans l’application."
     opportunite_2: ""
     emotion: "SmileyMehFill"
     emotion_hauteur: "88"
@@ -280,7 +281,7 @@ user_journey_etapes:
     contexte_1: "Avec plusieurs Invaders proches, elle relie les points en itinéraire Maps."
     contexte_2: "Elle modifie à la main l’ordre de passage."
     pensees: "\"Fan d’Invader, j’adore ce jeu : il me fait sortir et admirer son travail.\""
-    motivations: "Se balader entre ami·es en profitant de Paris et d’Invader."
+    motivations: "Se balader entre amis en profitant de Paris et d’Invader."
     insight: ""
     painpoint: "Aucun outil d’itinéraire ne permet de gérer les étapes automatiquement."
     opportunite_1: "Tracer un itinéraire passant par le plus d’Invaders non flashés."
@@ -288,21 +289,21 @@ user_journey_etapes:
     emotion: "SmileySadFill"
     emotion_hauteur: "120"
   - titre: "Se rendre au point A"
-    contexte_1: "Après le travail, elle rejoint ses ami·es en Vélib' au point A de leur carte commune."
+    contexte_1: "Après le travail, elle rejoint ses amis en Vélib' au point A de leur carte commune."
     contexte_2: ""
     pensees: ""
     motivations: "Commencer la balade."
-    insight: "Les joueur·euses se coordonnent via WhatsApp, Discord, etc."
-    painpoint: "Impossible de voir la position des autres joueur·euses."
+    insight: "Les joueurs se coordonnent via WhatsApp, Discord, etc."
+    painpoint: "Impossible de voir la position des autres joueurs."
     opportunite_1: "Discuter et créer des groupes dans l’application."
-    opportunite_2: "Localiser ses ami·es et les joueur·euses à proximité."
+    opportunite_2: "Localiser ses amis et les joueurs à proximité."
     emotion: "SmileyFill"
     emotion_hauteur: "56"
   - titre: "Chasser les Invaders en balade"
     contexte_1: "À l’affût, le groupe alterne entre la carte et les hauteurs pour repérer les Invaders."
     contexte_2: "La balade du jour se fait à pied : elle dépose son Vélib'."
     pensees: ""
-    motivations: "Ajouter les Invaders enregistrés en pin points."
+    motivations: "Ajouter les Invaders enregistrés en marqueurs."
     insight: ""
     painpoint: "Suivre le chemin augmente la charge cognitive."
     opportunite_1: "Guider sans la vue : vibrations, sons, etc."
@@ -310,18 +311,18 @@ user_journey_etapes:
     emotion: "SmileyLaughFill"
     emotion_hauteur: "40"
   - titre: "Flasher un Invader"
-    contexte_1: "Devant un Invader, chacun·e ouvre Flashinvaders pour le flasher."
+    contexte_1: "Devant un Invader, chacun ouvre Flash Invaders pour le flasher."
     contexte_2: "Une fois l’Invader flashé, l’application est refermée."
     pensees: "\"Ma collection et mes points grimpent ! Je vais peut-être battre mon frère.\""
     motivations: "Ajouter l’Invader à sa collection."
-    insight: "Flashinvaders n’est ouvert que le temps de flasher."
-    painpoint: "Allers-retours entre Maps et Flashinvaders."
+    insight: "Flash Invaders n’est ouvert que le temps de flasher."
+    painpoint: "Allers-retours entre Maps et Flash Invaders."
     opportunite_1: "Garder la carte visible sans quitter l’application."
     opportunite_2: ""
     emotion: "SmileyLaughFill"
     emotion_hauteur: "40"
   - titre: "Finir la balade"
-    contexte_1: "Au dernier point, chacun·e fait le check-in des nouveaux Invaders."
+    contexte_1: "Au dernier point, chacun fait le check-in des nouveaux Invaders."
     contexte_2: ""
     pensees: ""
     motivations: ""
@@ -332,13 +333,13 @@ user_journey_etapes:
     emotion: "SmileyNervousFill"
     emotion_hauteur: "104"
   - titre: "Retirer les Invaders flashés de Maps"
-    contexte_1: "Plusieurs Invaders ont été flashés, prévus ou non dans les pin points."
+    contexte_1: "Plusieurs Invaders ont été flashés, prévus ou non dans les marqueurs."
     contexte_2: "Il faut les retirer de toutes les cartes concernées."
     pensees: "\"C’est long de tout retirer de la carte...\""
     motivations: "Ne pas repasser au même endroit lors des prochaines sorties."
     insight: ""
-    painpoint: "Retirer chaque pin point est fastidieux, voire bloquant sur une carte partagée."
-    opportunite_1: "Repérer facilement les Invaders flashés grâce aux pin points."
+    painpoint: "Retirer chaque marqueur est fastidieux, voire bloquant sur une carte partagée."
+    opportunite_1: "Repérer facilement les Invaders flashés grâce aux marqueurs."
     opportunite_2: "Enrichir la collection avec la position de chaque Invader."
     emotion: "SmileySadFill"
     emotion_hauteur: "120"
@@ -350,7 +351,7 @@ phase_3_sous_titre: Imaginer des solutions
 phase_3_encart: "Ma façon de traiter la phase Développer est détaillée méthode par méthode dans la démarche UX, avec des exemples tirés de mes projets."
 
 arborescence_titre: Arborescence
-arborescence_audit_label: "Après l'audit :"
+arborescence_audit_label: "Après l'audit"
 arborescence_audit: L'audit a permis d'identifier les modifications à apporter page par page. L'objectif est de rendre plus lisibles certaines fonctionnalités existantes et d'y intégrer les nouvelles.
 # Légende : une ligne par page (« page » = nom utilisé par les post-it ci-dessous ; la couleur est fixée dans le code).
 arborescence_legende:
@@ -447,21 +448,25 @@ curseur_benchmark_zoom: Zoomer
 # Questionnaire intégré à la page
 questionnaire_embed: https://docs.google.com/forms/d/e/1FAIpQLSdjNQkbkef8hUgJW9SN87c-1lJnpcvUEkGTFLicixz8YmABRg/viewform?embedded=true
 # Développer et Livrer : textes provisoires (à remplacer)
-wireframe_deroule_label: "En quelques mots :"
+wireframe_deroule_label: "En quelques mots"
 wireframe_deroule: "Le wireframe basse fidélité est une esquisse d'interface en blocs gris. Il sert à valider la structure et les parcours avant de travailler l'apparence."
-wireframe_methode_label: "Méthode :"
+wireframe_methode_label: "Méthode"
 wireframe_methode: "Le parcours du premier lancement est d'abord posé en post-it, puis traduit en écrans : inscription, tutoriel de la barre de navigation et tutoriel de la carte."
-design_system_sous_titre: Sous-titre à écrire
-design_system_label: "Libellé :"
-design_system_texte: Expliquer en quelques mots
+design_system_sous_titre: "Une identité pixel art, au service de la lisibilité"
+design_system_label: "Charte graphique"
+design_system_texte: "Le logo et les titres utilisent Tektur, une typographie qui évoque les jeux rétro tout en restant lisible à l'écran. La palette se limite à deux couleurs principales, un bleu nuit et un bleu lavande, pour une identité reconnaissable et une hiérarchie claire."
+design_system_univers_label: "Un univers pixel art"
+design_system_univers: "Toutes les formes sont carrées et pointues, comme les angles des mosaïques. Les ombres ont très peu de flou pour garder ce rendu net, et l'avatar s'anime sur la carte pour être repéré d'un coup d'œil."
+design_system_composants_label: "Design system"
+design_system_composants: "Typographies, couleurs, icônes, boutons, formulaires de connexion et d'inscription, choix de l'avatar : chaque élément est décliné en composants réutilisables sur toute l'application."
 # Carrousel du design system : images design-system-1.webp à design-system-3.webp
 design_system_image_description: Design system et charte graphique de l'application Flash Invaders
 design_system_image_precedente: Image précédente
 design_system_image_suivante: Image suivante
 curseur_design_system_precedente: Précédente
 curseur_design_system_suivante: Suivante
-prototype_deroule_label: "Déroulé :"
+prototype_deroule_label: "Déroulé"
 prototype_deroule: "Le prototype a servi à démontrer le MVP au jury, c'est-à-dire la version minimale de l'application. Deux parcours y sont enregistrés : l'inscription, puis une balade, de l'itinéraire jusqu'au flash d'un Invader."
-presentation_label: "Libellé :"
+presentation_label: "Libellé"
 presentation_texte: "Support de la soutenance devant le jury. Il retrace la démarche, de la recherche au design system, avant la démonstration du MVP en vidéo."
 ---

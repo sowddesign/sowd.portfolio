@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
 /*
@@ -14,6 +14,8 @@ import { createPortal } from "react-dom";
  * survolée, pour ne pas masquer le texte, centré sur le curseur en horizontal (gardé dans l'écran).
  * Placement « center » (icône, demande de l'utilisateur) : le contenu est centré sur la pointe du curseur.
  * Le contenu peut être un texte ou un élément (ex. une Icon), qui prend la même couleur adaptative.
+ * Défilement sans bouger la souris (aucun événement de sortie) : le texte disparaît dès que la zone n'est plus sous
+ * le curseur (demande de l'utilisateur).
  * Sans effet au toucher (pas de curseur). En plein écran, le texte est rendu dans l'élément en plein écran.
  *
  * useCursorLabel : à poser sur un élément existant (gestionnaires, classe, texte à rendre) ;
@@ -28,7 +30,23 @@ export type CursorLabelPlacement = "cursor" | "above" | "center";
 export function useCursorLabel(label: ReactNode, placement: CursorLabelPlacement = "cursor") {
   const labelRef = useRef<HTMLSpanElement | null>(null);
   const position = useRef({ x: 0, y: 0 });
+  /* Zone survolée, et pointe du curseur à l'écran (position, elle, est décalée pour « above »). */
+  const target = useRef<Element | null>(null);
+  const pointer = useRef({ x: 0, y: 0 });
   const [visible, setVisible] = useState(false);
+
+  /* Pendant le défilement, le navigateur n'envoie pas de sortie tant que la souris ne bouge pas : la zone sous le
+     curseur est relue à chaque défilement, et le texte disparaît si ce n'est plus la zone survolée. */
+  useEffect(() => {
+    if (!visible) return;
+    const check = () => {
+      const { x, y } = pointer.current;
+      const under = document.elementFromPoint(x, y);
+      if (!under || !target.current?.contains(under)) setVisible(false);
+    };
+    window.addEventListener("scroll", check, { capture: true, passive: true });
+    return () => window.removeEventListener("scroll", check, { capture: true });
+  }, [visible]);
 
   /* Début du texte sur le curseur, centré verticalement sur sa pointe (above : posé sur le haut de la ligne).
      S'il sortirait de l'écran à droite, il part du curseur vers la gauche : sa fin est calée sur le curseur. */
@@ -60,6 +78,8 @@ export function useCursorLabel(label: ReactNode, placement: CursorLabelPlacement
       const line = lines.find((rect) => event.clientY >= rect.top && event.clientY <= rect.bottom) ?? lines[0];
       if (line) y = line.top;
     }
+    target.current = event.currentTarget as Element;
+    pointer.current = { x: event.clientX, y: event.clientY };
     position.current = { x: event.clientX, y };
     if (!visible) setVisible(true);
     place();

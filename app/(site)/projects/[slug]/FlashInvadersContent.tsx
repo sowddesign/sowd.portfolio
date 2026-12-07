@@ -73,7 +73,7 @@ function Entretiens() {
                   <li>{question}</li>
                 </ol>
                 <p className="type-body-italic min-w-0 flex-1 text-pretty">
-                  <span className="text-text-brand-bright">{t.objectif}</span> <Rich text={objectif} />
+                  <span className="text-text-brand-bright">{t.objectif}&nbsp;:</span> <Rich text={objectif} />
                 </p>
               </div>
             ))}
@@ -364,6 +364,12 @@ function DesignSystem() {
           <Field label={t.design_system_label}>
             <p className="type-body-regular text-pretty">{t.design_system_texte}</p>
           </Field>
+          <Field label={t.design_system_univers_label}>
+            <p className="type-body-regular text-pretty">{t.design_system_univers}</p>
+          </Field>
+          <Field label={t.design_system_composants_label}>
+            <p className="type-body-regular text-pretty">{t.design_system_composants}</p>
+          </Field>
         </>
       }
       mediaFirst
@@ -460,14 +466,12 @@ export function FlashInvadersContent() {
       {/* Figma : spacing/xxl avant l'en-tête de phase, bloqué en haut de l'écran avec son trait (demande de l'utilisateur) ;
           une phase à la fois, « suivante » / « précédente » de l'en-tête passent de l'une à l'autre (demande de l'utilisateur). */}
       <Phases
-        labels={{ methode: t.encart_methode, suite: t.encart_suite, debut: t.encart_debut }}
         phases={[
           {
             title: t.phase_1_titre,
             number: t.phase_1_numero,
             subtitle: t.phase_1_sous_titre,
             methode: "decouvrir",
-            outro: t.phase_1_encart,
             content: (
               <>
                 <div className="flex w-full flex-col px-md project-desktop:px-lg">
@@ -487,7 +491,6 @@ export function FlashInvadersContent() {
             number: t.phase_2_numero,
             subtitle: t.phase_2_sous_titre,
             methode: "definir",
-            outro: t.phase_2_encart,
             content: (
               <>
                 <div className="flex w-full flex-col px-md project-desktop:px-lg">
@@ -504,7 +507,6 @@ export function FlashInvadersContent() {
             number: t.phase_3_numero,
             subtitle: t.phase_3_sous_titre,
             methode: "developper",
-            outro: t.phase_3_encart,
             content: <PhaseBlocks blocks={[<Arborescence key="a" />, <Wireframe key="w" />, <DesignSystem key="d" />]} />,
           },
           {
@@ -513,7 +515,6 @@ export function FlashInvadersContent() {
             number: t.phase_4_numero,
             subtitle: t.phase_4_sous_titre,
             methode: "livrer",
-            outro: t.phase_4_encart,
             content: <PhaseBlocks blocks={[<Prototype key="p" />, <Presentation key="s" />]} />,
           },
         ]}
