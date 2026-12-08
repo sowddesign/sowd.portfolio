@@ -35,6 +35,9 @@ export type PageHeaderProps = {
   className?: string;
 };
 
+/** Identifiant de l'emplacement sous l'en-tête (barre propre à une page, ex. fil d'Ariane des pages projet). */
+export const PAGE_HEADER_SLOT_ID = "page-header-slot";
+
 /** Lignes de texte animées une à une, dans l'ordre du document. */
 const menuLines = "p, a, button";
 
@@ -51,13 +54,24 @@ export function PageHeader({ activePage, mobileAction, mobileStart, dark = false
     const header = headerRef.current;
     if (!header) return;
     const root = document.documentElement;
-    const publish = () => root.style.setProperty("--page-header-height", `${header.offsetHeight}px`);
+    // Hauteur exacte arrondie vers le bas : offsetHeight arrondit au plus proche et peut dépasser la hauteur réelle
+    // d'une fraction de pixel, ce qui laissait un jour entre l'en-tête et les éléments collés dessous.
+    // L'emplacement sous l'en-tête (hors du flux) s'ajoute à la hauteur : les éléments collés descendent avec sa barre.
+    const slot = document.getElementById(PAGE_HEADER_SLOT_ID);
+    // --page-header-base : l'en-tête seul ; --page-header-height : avec la barre de l'emplacement.
+    const publish = () => {
+      const base = header.getBoundingClientRect().height;
+      root.style.setProperty("--page-header-base", `${Math.floor(base)}px`);
+      root.style.setProperty("--page-header-height", `${Math.floor(base + (slot?.getBoundingClientRect().height ?? 0))}px`);
+    };
     publish();
     const observer = new ResizeObserver(publish);
     observer.observe(header);
+    if (slot) observer.observe(slot);
     return () => {
       observer.disconnect();
       root.style.removeProperty("--page-header-height");
+      root.style.removeProperty("--page-header-base");
     };
   }, []);
 
@@ -194,6 +208,11 @@ export function PageHeader({ activePage, mobileAction, mobileStart, dark = false
         aria-hidden
         className={`w-full shrink-0 border-t ${dark ? "border-shape-neutral-white" : "border-shape-neutral-black"}`}
       />
+
+      {/* Emplacement sous le trait, vide : une page y réserve la hauteur d'une barre collée sous l'en-tête (fil d'Ariane
+          des pages projet, ProjectBreadcrumb). Hors du flux (la page ne bouge pas), mais compté dans la hauteur publiée :
+          les éléments collés sous l'en-tête descendent d'autant. */}
+      <div id={PAGE_HEADER_SLOT_ID} aria-hidden className="pointer-events-none absolute inset-x-none top-full" />
 
       {/* Menu ouvert (mobile) : toute la hauteur restante de l'écran sous l'en-tête. */}
       <div

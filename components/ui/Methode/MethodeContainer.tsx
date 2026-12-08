@@ -8,6 +8,7 @@ import { IconButton } from "../IconButton";
 import { NavSideMenus } from "../NavSideMenus";
 import type { NavSideTileLayout } from "../NavSideTiles";
 import { TextualButton } from "../TextualButton";
+import { StepSwap } from "./StepSwap";
 import { tabletQuery, useMediaQuery } from "../use-media-query";
 import { MethodeFinish } from "./MethodeFinish";
 import { MethodeIntro } from "./MethodeIntro";
@@ -42,7 +43,8 @@ import { readingServerSnapshot, readingSnapshot, saveReading, subscribeReading }
  *   --methode-pull-lock pour que l'élan de la molette ne la fasse pas défiler tout de suite
  *   (demande de l'utilisateur ; --methode-pull-resistance et --methode-pull-delay à l'essai,
  *   --motion-duration-base, --motion-ease-out). Remonter pendant l'attente annule. Mouvement réduit : passage direct.
- * Mobile : étapes en accordéon (une seule ouverte, décision de l'utilisateur), iconButton tertiary black Plus / X
+ * Mobile : étapes en accordéon (plusieurs ouvertes, la page suivante s'ouvre au bas de chaque page, comme les phases
+ *   des pages projet : voir MethodeContainerMobile, demande de l'utilisateur), iconButton tertiary black Plus / X
  *   (Figma : brand, black demandé par l'utilisateur ; le Plus tourne en X, IconButton « turned »),
  *   sans texte au curseur (tactile). Étape ouverte : liste des pages ; la page choisie s'ouvre sous sa tuile
  *   et repousse les suivantes (variante Figma 01Demo). La tuile choisie reste collée sous l'en-tête du site
@@ -121,11 +123,13 @@ const divider = <span aria-hidden className="block w-full shrink-0 border-t bord
 const STICKY_STEP_ROW = false;
 
 /** Titre H3 de l'étape suivi de son numéro entre parenthèses (Figma : Hug, sur une ligne). */
-function StepTitle({ step }: { step: MethodeStep }) {
+function StepTitle({ step, swap = false }: { step: MethodeStep; swap?: boolean }) {
   return (
     <div className="flex items-start">
-      <h2 className="type-h3 whitespace-nowrap">{step.title}</h2>
-      <p className="type-swiss-small-regular whitespace-nowrap">({step.number})</p>
+      <h2 className="type-h3 whitespace-nowrap">{swap ? <StepSwap step={step.title} index={1}>{step.title}</StepSwap> : step.title}</h2>
+      <p className="type-swiss-small-regular whitespace-nowrap">
+        {swap ? <StepSwap step={step.title} index={2}>({step.number})</StepSwap> : `(${step.number})`}
+      </p>
     </div>
   );
 }
@@ -281,15 +285,19 @@ function MethodeContainerDesktop({ steps, className }: MethodeContainerProps) {
       <div className="flex w-full items-end">
         {tablet ? (
           <div className="flex shrink-0 flex-col gap-xxs px-lg py-sm">
-            <p className="type-swiss-regular whitespace-nowrap">{step.description}</p>
-            <StepTitle step={step} />
+            <p className="type-swiss-regular whitespace-nowrap">
+              <StepSwap step={step.title}>{step.description}</StepSwap>
+            </p>
+            <StepTitle step={step} swap />
           </div>
         ) : (
           <div className="flex min-w-0 flex-1 items-center justify-between self-stretch px-lg py-sm">
             <div className="flex flex-col justify-end self-stretch py-sm">
-              <p className="type-swiss-regular whitespace-nowrap">{step.description}</p>
+              <p className="type-swiss-regular whitespace-nowrap">
+                <StepSwap step={step.title}>{step.description}</StepSwap>
+              </p>
             </div>
-            <StepTitle step={step} />
+            <StepTitle step={step} swap />
           </div>
         )}
         <div className={`flex min-w-0 flex-1 items-end gap-sm self-stretch py-sm ${tablet ? "" : "px-lg"}`}>
@@ -393,192 +401,305 @@ function MethodeContainerDesktop({ steps, className }: MethodeContainerProps) {
   );
 }
 
+/** Page ouverte en mobile : étape et page (index). */
+type OpenPage = { step: number; page: number };
+
+/** Demande de défilement traitée après l'affichage (methodeContainer mobile). */
+type ScrollRequest =
+  | { kind: "tile"; step: number; page: number | "bonus"; mode: "quick" | "smooth" }
+  | { kind: "row"; step: number; mode: "instant" | "smooth" }
+  | { kind: "keep"; el: Element; top: number };
+
+/**
+ * Mobile : étapes en accordéon, plusieurs ouvertes à la fois, comme les phases des pages projet (demande de
+ * l'utilisateur) ; à l'arrivée « Découvrir » est ouverte, aucune page choisie. Arrivé au bas d'une page ouverte,
+ * la suivante s'ouvre sous sa tuile pour continuer le défilement (la dernière d'une étape ouvre l'étape suivante et
+ * sa première page), une seule fois par page ; les pages déjà ouvertes le restent. Pages sans contenu sautées.
+ * Toucher une tuile ou une ligne n'ouvre ou ne ferme que la sienne.
+ */
 function MethodeContainerMobile({ steps, className }: MethodeContainerProps) {
-  const [open, setOpen] = useState<number | null>(null);
-  const [selected, setSelectedPage] = useState<number | null>(null);
-  /* Page « Bonus » ouverte sous sa tuile (aucune page choisie alors). */
-  const [bonusOpen, setBonusOpen] = useState(false);
-  const setSelected = (index: number | null) => {
-    setBonusOpen(false);
-    setSelectedPage(index);
-  };
+  /* À l'arrivée : « Découvrir » ouverte, aucune page choisie (demande de l'utilisateur). */
+  const [openSteps, setOpenSteps] = useState<number[]>([0]);
+  /* Pages ouvertes et pages « Bonus » ouvertes, par étape. */
+  const [openPages, setOpenPages] = useState<Record<number, number[]>>({});
+  const [bonusOpen, setBonusOpen] = useState<number[]>([]);
+  /* Dernière page ouverte : l'adresse la suit. */
+  const [last, setLast] = useState<OpenPage | null>(null);
   const { update, stepsOf } = useProgress();
   const rootRef = useRef<HTMLDivElement>(null);
-  /* Hauteur de la ligne de l'étape ouverte : la tuile choisie se colle juste dessous. */
-  const rowRef = useRef<HTMLDivElement>(null);
-  const [rowHeight, setRowHeight] = useState(0);
+  const pagesOf = (step: number) => openPages[step] ?? [];
+  const isPageOpen = (step: number, page: number) => pagesOf(step).includes(page);
+
+  /* Hauteur des lignes des étapes : la tuile ouverte se colle juste dessous quand la ligne est collée. */
+  const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [rowHeights, setRowHeights] = useState<number[]>([]);
   useEffect(() => {
-    const row = rowRef.current;
-    if (!row) return;
-    const observer = new ResizeObserver(() => setRowHeight(row.offsetHeight));
-    observer.observe(row);
+    const measure = () => setRowHeights(rowRefs.current.map((row) => row?.offsetHeight ?? 0));
+    const observer = new ResizeObserver(measure);
+    rowRefs.current.forEach((row) => row && observer.observe(row));
     return () => observer.disconnect();
-  }, [open]);
-  /* Ligne de l'étape ouverte collée sous l'en-tête : STICKY_STEP_ROW, ou aucune page ouverte (demande de l'utilisateur). */
-  const stickyRow = STICKY_STEP_ROW || selected === null;
-  const stickyTop = `calc(var(--page-header-height, 0px) + ${stickyRow ? rowHeight : 0}px)`;
+  }, [steps.length]);
+  /* Ligne d'une étape ouverte collée sous l'en-tête : STICKY_STEP_ROW, ou aucune page de l'étape ouverte
+     (demande de l'utilisateur : « Découvrir » reste à l'écran). */
+  const stickyRowOf = (step: number) => STICKY_STEP_ROW || (pagesOf(step).length === 0 && !bonusOpen.includes(step));
+  const stickyTopOf = (step: number) =>
+    `calc(var(--page-header-height, 0px) + ${stickyRowOf(step) ? (rowHeights[step] ?? 0) : 0}px)`;
 
-  /* Ouverture par l'adresse : défilement doux jusqu'à la tuile (au lieu du passage direct d'un choix de tuile). */
-  const smoothNextRef = useLinkedPage(steps, (stepIndex, pageIndex) => {
-    setOpen(stepIndex);
-    setSelected(pageIndex);
-  });
-  useAddressSync(open !== null && selected !== null ? (steps[open].pages[selected]?.slug ?? null) : null);
+  const stepBlock = (step: number) => rootRef.current?.children[step] as HTMLElement | undefined;
+  const tileBlock = (step: number, page: number | "bonus") =>
+    stepBlock(step)?.querySelector<HTMLElement>(
+      page === "bonus" ? "[data-selected-tile]:not([data-nav-tile])" : `[data-nav-tile="${page}"]`,
+    ) ?? null;
 
-  /* Levé quand l'utilisateur referme la tuile ouverte ou passe d'une étape ouverte à une autre :
-     le contenu refermé raccourcit la page, qui se retrouverait plus bas (jusqu'au pied de page). */
-  const backToRowRef = useRef(false);
-  const selectTile = (index: number | null) => {
-    backToRowRef.current = index === null;
-    setSelected(index);
-  };
-  /* Tuile Bonus : même geste qu'une tuile de page (refermer ramène au choix de la page). */
-  const toggleBonus = () => {
-    backToRowRef.current = bonusOpen;
-    setSelectedPage(null);
-    setBonusOpen((current) => !current);
-  };
-  /* Levé par « Prochaine étape » : la page suivante s'affiche directement en place, sans défilement visible
-     ni clignement (demande de l'utilisateur). */
-  const instantNextRef = useRef(false);
-
-  /* Tuile choisie : ramenée en haut, sous l'en-tête et la ligne de l'étape (l'ancienne page refermée
-     a pu raccourcir la page au-dessus). */
+  /* Défilement demandé par la dernière action, fait avant l'affichage (aucun état intermédiaire visible). */
+  const scrollRef = useRef<ScrollRequest | null>(null);
+  /* Défilement fait par l'utilisateur (toucher, molette, clavier) depuis le dernier défilement automatique :
+     seul celui-là ouvre la page suivante (un défilement automatique vers une page courte ne doit pas enchaîner). */
+  const userScrolled = useRef(false);
+  useEffect(() => {
+    const mark = () => {
+      userScrolled.current = true;
+    };
+    const events = ["touchmove", "wheel", "keydown", "pointerdown"] as const;
+    events.forEach((name) => window.addEventListener(name, mark, { passive: true }));
+    return () => events.forEach((name) => window.removeEventListener(name, mark));
+  }, []);
   useLayoutEffect(() => {
-    if (selected === null && !bonusOpen) {
-      /* Tuile refermée ou autre étape ouverte : retour au choix de la page, la ligne de l'étape sous l'en-tête du site
-         (demande de l'utilisateur). */
-      /* Introduction visée par l'adresse (smoothNextRef) : même retour, en défilement doux. */
-      const linked = smoothNextRef.current;
-      smoothNextRef.current = false;
-      const block = backToRowRef.current || linked ? rowRef.current?.parentElement : null;
-      backToRowRef.current = false;
-      instantNextRef.current = false;
-      const root = rootRef.current;
-      if (root?.hasAttribute("data-instant")) requestAnimationFrame(() => root.removeAttribute("data-instant"));
-      if (block) {
-        window.scrollTo({
-          top: block.getBoundingClientRect().top + window.scrollY - cssNumber("--page-header-height"),
-          behavior: linked && !window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "instant",
-        });
-      }
+    const request = scrollRef.current;
+    scrollRef.current = null;
+    if (!request) return;
+    userScrolled.current = false;
+    const header = cssNumber("--page-header-height");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (request.kind === "keep") {
+      /* Tuile refermée : elle garde sa place à l'écran (le contenu retiré ne fait pas sauter la page). */
+      window.scrollTo({ top: window.scrollY + request.el.getBoundingClientRect().top - request.top, behavior: "instant" });
       return;
     }
-    const tile = rootRef.current?.querySelector<HTMLElement>("[data-selected-tile]");
+    if (request.kind === "row") {
+      /* Retour au choix de la page : la ligne de l'étape sous l'en-tête du site (demande de l'utilisateur). */
+      const block = stepBlock(request.step);
+      if (!block) return;
+      window.scrollTo({
+        top: block.getBoundingClientRect().top + window.scrollY - header,
+        behavior: request.mode === "smooth" && !reduce ? "smooth" : "instant",
+      });
+      return;
+    }
+    /* Tuile choisie : ramenée en haut, sous l'en-tête (et la ligne de l'étape quand elle reste collée). */
+    const tile = tileBlock(request.step, request.page);
     if (!tile) return;
-    const header = cssNumber("--page-header-height");
-    const row = stickyRow ? (rowRef.current?.offsetHeight ?? 0) : 0;
+    const row = stickyRowOf(request.step) ? (rowHeights[request.step] ?? 0) : 0;
     const tileTop = tile.getBoundingClientRect().top + window.scrollY - header - row;
     /* Page « Bonus » : son bas (trait sous les boutons) calé en bas de l'écran, les tuiles au-dessus restent visibles
        (demande de l'utilisateur) ; plus haute que l'écran : tuile Bonus en haut, comme les autres pages. */
-    const top = bonusOpen
-      ? Math.min(tileTop, tile.getBoundingClientRect().bottom + window.scrollY - window.innerHeight)
-      : tileTop;
-    const linked = smoothNextRef.current;
-    const instant = instantNextRef.current;
-    smoothNextRef.current = false;
-    instantNextRef.current = false;
-    // Avant l'affichage (effet de mise en page) : aucun état intermédiaire visible.
-    if (instant) {
-      window.scrollTo({ top, behavior: "instant" });
-      // Transitions de couleur coupées le temps du changement (sinon la tuile choisie passe du clair au noir).
-      const root = rootRef.current;
-      let frame = requestAnimationFrame(() => {
-        frame = requestAnimationFrame(() => root?.removeAttribute("data-instant"));
-      });
-      return () => cancelAnimationFrame(frame);
-    }
+    const top =
+      request.page === "bonus"
+        ? Math.min(tileTop, tile.getBoundingClientRect().bottom + window.scrollY - window.innerHeight)
+        : tileTop;
     /* Ouverture par l'adresse : défilement doux natif. Tuile choisie : défilement doux et court
        (--motion-duration-base, --motion-ease-out, demande de l'utilisateur). */
-    if (linked) {
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      window.scrollTo({ top, behavior: reduce ? "instant" : "smooth" });
-    } else {
-      return quickScrollTo(top);
-    }
-  }, [selected, bonusOpen, open, smoothNextRef, stickyRow]);
+    if (request.mode === "smooth") window.scrollTo({ top, behavior: reduce ? "instant" : "smooth" });
+    else return quickScrollTo(top);
+  });
 
-  /* Étape refermée : retour aux lignes des étapes, toutes visibles, la dernière (« Livrer ») calée en bas de l'écran
-     (sinon on arrive sur le haut de la section et ses boutons), en défilement doux et court (quickScrollTo, demandes de
-     l'utilisateur) ; lignes déjà toutes à l'écran : pas de défilement. */
-  const closedRef = useRef(false);
-  /* Ligne de l'étape refermée et sa position à l'écran juste avant la fermeture. */
+  /* Ouverture par l'adresse : étape et page ouvertes, puis défilement doux jusqu'à la tuile (ou la ligne). */
+  useLinkedPage(steps, (stepIndex, pageIndex) => {
+    setOpenSteps([stepIndex]);
+    setOpenPages(pageIndex === null ? {} : { [stepIndex]: [pageIndex] });
+    setBonusOpen([]);
+    setLast(pageIndex === null ? null : { step: stepIndex, page: pageIndex });
+    scrollRef.current =
+      pageIndex === null
+        ? { kind: "row", step: stepIndex, mode: "smooth" }
+        : { kind: "tile", step: stepIndex, page: pageIndex, mode: "smooth" };
+  });
+  useAddressSync(last && isPageOpen(last.step, last.page) ? (steps[last.step].pages[last.page]?.slug ?? null) : null);
+
+  const openPage = (step: number, page: number) => {
+    setOpenSteps((current) => (current.includes(step) ? current : [...current, step]));
+    setOpenPages((current) => {
+      const list = current[step] ?? [];
+      return list.includes(page) ? current : { ...current, [step]: [...list, page] };
+    });
+    setLast({ step, page });
+  };
+
+  /* Tuile refermée : retour au choix de la page (ligne de l'étape sous l'en-tête) quand plus rien n'est ouvert
+     dans l'étape ; sinon la tuile garde sa place à l'écran. */
+  const closeTarget = (step: number, page: number | "bonus"): ScrollRequest | null => {
+    const others = pagesOf(step).filter((p) => p !== page).length + (page !== "bonus" && bonusOpen.includes(step) ? 1 : 0);
+    if (others === 0) return { kind: "row", step, mode: "instant" };
+    const tile = tileBlock(step, page);
+    return tile ? { kind: "keep", el: tile, top: tile.getBoundingClientRect().top } : null;
+  };
+
+  const toggleTile = (step: number, page: number) => {
+    if (isPageOpen(step, page)) {
+      scrollRef.current = closeTarget(step, page);
+      setOpenPages((current) => ({ ...current, [step]: (current[step] ?? []).filter((p) => p !== page) }));
+      return;
+    }
+    scrollRef.current = { kind: "tile", step, page, mode: "quick" };
+    openPage(step, page);
+  };
+
+  /* Tuile Bonus : même geste qu'une tuile de page. */
+  const toggleBonus = (step: number) => {
+    if (bonusOpen.includes(step)) {
+      scrollRef.current = closeTarget(step, "bonus");
+      setBonusOpen((current) => current.filter((s) => s !== step));
+      return;
+    }
+    scrollRef.current = { kind: "tile", step, page: "bonus", mode: "quick" };
+    setBonusOpen((current) => [...current, step]);
+  };
+
+  /* « Prochaine étape » de la page Bonus : l'étape suivante s'ouvre, sa ligne sous l'en-tête, sans défilement visible
+     (demande de l'utilisateur). */
+  const nextStep = (step: number) => {
+    if (step >= steps.length - 1) return;
+    setOpenSteps((current) => (current.includes(step + 1) ? current : [...current, step + 1]));
+    scrollRef.current = { kind: "row", step: step + 1, mode: "instant" };
+  };
+
+  /* Bas d'une page ouverte atteint en défilant (haut de la page passé sous l'en-tête) : la suivante s'ouvre dessous,
+     une seule fois par page (une page refermée à la main ne se rouvre pas d'elle-même). Défilement seulement :
+     une page courte ouverte d'un toucher n'enchaîne pas toutes les suivantes. */
+  const triggered = useRef(new Set<string>());
+  const nextOf = (step: number, page: number): OpenPage | null => {
+    for (let s = step, p = page + 1; s < steps.length; s++, p = 0) {
+      for (; p < steps[s].pages.length; p++) if (steps[s].pages[p].content) return { step: s, page: p };
+    }
+    return null;
+  };
+  const chain = useRef({ openPages, openPage, nextOf });
+  useLayoutEffect(() => {
+    chain.current = { openPages, openPage, nextOf };
+  });
+  useEffect(() => {
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      if (!userScrolled.current) return;
+      const header = cssNumber("--page-header-height");
+      const { openPages: open, openPage: openNext, nextOf: next } = chain.current;
+      for (const [key, pages] of Object.entries(open)) {
+        const step = Number(key);
+        for (const page of pages) {
+          const id = `${step}-${page}`;
+          if (triggered.current.has(id)) continue;
+          const block = rootRef.current?.children[step]?.querySelector(`[data-nav-tile="${page}"]`);
+          if (!block || block.children.length < 2) continue;
+          const box = block.getBoundingClientRect();
+          if (box.top >= header || box.bottom > window.innerHeight) continue;
+          triggered.current.add(id);
+          const target = next(step, page);
+          if (target) openNext(target.step, target.page);
+        }
+      }
+    };
+    const onScroll = () => void (frame ||= requestAnimationFrame(check));
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  /* Étape refermée : la ligne garde sa place à l'écran ; plus aucune étape ouverte : retour aux lignes des étapes,
+     toutes visibles, la dernière (« Livrer ») calée en bas de l'écran (sinon on arrive sur le haut de la section et
+     ses boutons) ; une autre encore ouverte : retour à la ligne refermée si elle est passée sous l'en-tête. Défilement
+     doux et court (quickScrollTo, demandes de l'utilisateur) ; lignes déjà toutes à l'écran : pas de défilement. */
   const closedRow = useRef<{ index: number; top: number } | null>(null);
   /* Repli en cours : un second clic est ignoré. */
   const closingRef = useRef(false);
   useLayoutEffect(() => {
-    const closed = closedRef.current;
-    closedRef.current = false;
-    const block = closed ? rootRef.current : null;
-    if (!block) return;
-    /* Avant l'affichage : la ligne refermée garde sa place à l'écran (sinon le contenu retiré fait sauter la page,
-       qui semble descendre puis remonter) ; le défilement doux part ensuite de là (demande de l'utilisateur). */
     const before = closedRow.current;
     closedRow.current = null;
-    const row = before ? block.children[before.index] : null;
-    if (before && row) window.scrollTo({ top: window.scrollY + row.getBoundingClientRect().top - before.top, behavior: "instant" });
+    const block = rootRef.current;
+    if (!before || !block) return;
+    /* Avant l'affichage : la ligne refermée garde sa place à l'écran (sinon le contenu retiré fait sauter la page,
+       qui semble descendre puis remonter) ; le défilement doux part ensuite de là (demande de l'utilisateur). */
+    const row = block.children[before.index];
+    if (row) window.scrollTo({ top: window.scrollY + row.getBoundingClientRect().top - before.top, behavior: "instant" });
+    const header = cssNumber("--page-header-height");
+    if (openSteps.length > 0) {
+      const top = row ? row.getBoundingClientRect().top + window.scrollY - header : window.scrollY;
+      if (top < window.scrollY) return quickScrollTo(top);
+      return;
+    }
     /* Marge spacing/lg sous « Livrer » (demande de l'utilisateur). */
     const gap = cssPx("--spacing-lg");
     const box = block.getBoundingClientRect();
-    if (box.top >= cssNumber("--page-header-height") && box.bottom + gap <= window.innerHeight) return;
+    if (box.top >= header && box.bottom + gap <= window.innerHeight) return;
     return quickScrollTo(() => block.getBoundingClientRect().bottom + gap + window.scrollY - window.innerHeight);
-  }, [open]);
+  }, [openSteps]);
 
-  const toggle = (index: number) => {
-    backToRowRef.current = open !== null && open !== index;
-    if (open === index) {
-      if (closingRef.current) return;
-      const wrapper = rowRef.current?.parentElement;
-      const content = wrapper?.children[1];
-      const close = () => {
-        closingRef.current = false;
-        closedRef.current = true;
-        const top = wrapper?.getBoundingClientRect().top;
-        if (top !== undefined) closedRow.current = { index, top };
-        setOpen(null);
-        setSelected(null);
-      };
-      if (!(content instanceof HTMLElement)) return close();
-      closingRef.current = true;
-      const clipTop = Math.max(cssNumber("--page-header-height"), rowRef.current?.getBoundingClientRect().bottom ?? 0);
-      collapseContent(content, clipTop, close, (height) => {
-        const block = rootRef.current;
-        if (!block) return null;
-        const gap = cssPx("--spacing-lg");
-        const box = block.getBoundingClientRect();
-        const bottom = box.bottom - height;
-        if (box.top >= cssNumber("--page-header-height") && bottom + gap <= window.innerHeight) return null;
-        return window.scrollY + bottom + gap - window.innerHeight;
-      });
+  const toggleStep = (index: number) => {
+    if (!openSteps.includes(index)) {
+      setOpenSteps((current) => [...current, index]);
       return;
     }
-    setOpen(index);
-    setSelected(null);
+    if (closingRef.current) return;
+    const wrapper = stepBlock(index);
+    const row = rowRefs.current[index];
+    const content = wrapper?.children[1];
+    const close = () => {
+      closingRef.current = false;
+      const top = wrapper?.getBoundingClientRect().top;
+      if (top !== undefined) closedRow.current = { index, top };
+      setOpenSteps((current) => current.filter((s) => s !== index));
+      setOpenPages((current) => {
+        const rest = { ...current };
+        delete rest[index];
+        return rest;
+      });
+      setBonusOpen((current) => current.filter((s) => s !== index));
+    };
+    if (!(content instanceof HTMLElement)) return close();
+    closingRef.current = true;
+    const clipTop = Math.max(cssNumber("--page-header-height"), row?.getBoundingClientRect().bottom ?? 0);
+    collapseContent(content, clipTop, close, (height) => {
+      /* Dernière étape refermée : les lignes visibles, « Livrer » calée en bas (même règle qu'après la fermeture). */
+      const block = rootRef.current;
+      if (!block || openSteps.length > 1) return null;
+      const gap = cssPx("--spacing-lg");
+      const box = block.getBoundingClientRect();
+      const bottom = box.bottom - height;
+      if (box.top >= cssNumber("--page-header-height") && bottom + gap <= window.innerHeight) return null;
+      return window.scrollY + bottom + gap - window.innerHeight;
+    });
   };
 
   return (
-    <div
-      ref={rootRef}
-      className={`flex w-full flex-col bg-background-neutral-white text-text-neutral-black data-instant:**:transition-none ${className}`}
-    >
+    <div ref={rootRef} className={`flex w-full flex-col bg-background-neutral-white text-text-neutral-black ${className}`}>
       {steps.map((step, i) => {
-        const isOpen = open === i;
-        const page = isOpen && selected !== null ? step.pages[selected] : null;
-        const next = () => {
-          instantNextRef.current = true;
-          rootRef.current?.setAttribute("data-instant", "");
-          if (selected !== null && selected < step.pages.length - 1) setSelected(selected + 1);
-          else if (i < steps.length - 1) toggle(i + 1);
-        };
+        const isOpen = openSteps.includes(i);
+        const panels: Partial<Record<number, ReactNode>> = {};
+        for (const p of pagesOf(i)) {
+          const page = step.pages[p];
+          panels[p] = page?.content && (
+            <MethodePage
+              key={page.slug}
+              content={page.content}
+              device="mobile"
+              onProgressChange={(value) => update(page.slug, value)}
+            />
+          );
+        }
+        const selected = last?.step === i && isPageOpen(i, last.page) ? last.page : null;
         return (
           <div key={step.number} className="flex flex-col">
             <div
-              ref={isOpen ? rowRef : undefined}
+              ref={(el) => {
+                rowRefs.current[i] = el;
+              }}
               className={
-                isOpen && stickyRow ? "sticky top-(--page-header-height,0px) z-2 bg-background-neutral-white" : ""
+                isOpen && stickyRowOf(i) ? "sticky top-(--page-header-height,0px) z-2 bg-background-neutral-white" : ""
               }
             >
-              <div className="flex cursor-pointer items-center gap-md px-md" onClick={() => toggle(i)}>
+              <div className="flex cursor-pointer items-center gap-md px-md" onClick={() => toggleStep(i)}>
                 <div className="flex min-w-0 flex-1 flex-col gap-xs py-sm">
                   <StepTitle step={step} />
                   <p className="type-swiss-regular">{step.description}</p>
@@ -593,7 +714,7 @@ function MethodeContainerMobile({ steps, className }: MethodeContainerProps) {
                   aria-expanded={isOpen}
                   onClick={(event) => {
                     event.stopPropagation();
-                    toggle(i);
+                    toggleStep(i);
                   }}
                 />
               </div>
@@ -603,24 +724,17 @@ function MethodeContainerMobile({ steps, className }: MethodeContainerProps) {
               <NavSideMenus
                 steps={stepsOf(step.pages)}
                 selected={selected}
-                onSelectedChange={selectTile}
+                onSelectedChange={() => {}}
+                panels={panels}
+                onTileToggle={(page) => toggleTile(i, page)}
                 bonus={Boolean(step.finish)}
-                bonusSelected={bonusOpen}
-                onBonusToggle={toggleBonus}
-                bonusPanel={step.finish && <MethodeFinish content={step.finish} device="mobile" onNext={next} />}
-                mobile
-                stickyTop={stickyTop}
-                panel={
-                  page?.content && (
-                    <MethodePage
-                      key={page.slug}
-                      content={page.content}
-                      device="mobile"
-                      onProgressChange={(value) => update(page.slug, value)}
-                      onNext={next}
-                    />
-                  )
+                bonusSelected={bonusOpen.includes(i)}
+                onBonusToggle={() => toggleBonus(i)}
+                bonusPanel={
+                  step.finish && <MethodeFinish content={step.finish} device="mobile" onNext={() => nextStep(i)} />
                 }
+                mobile
+                stickyTop={stickyTopOf(i)}
               />
             )}
           </div>
@@ -668,13 +782,19 @@ function cssEasing(name: string) {
  * (le défilement doux natif est trop long). Interrompu si l'utilisateur fait défiler ; mouvement réduit : direct.
  * target : position, ou fonction relue à chaque image (cible qui bouge pendant le défilement, ex. une ligne qui
  * s'agrandit au-dessus). Renvoie l'annulation.
+ * options.interruptible (par défaut oui) : non, le geste de l'utilisateur ne coupe pas le défilement ;
+ * options.onEnd : appelé à la fin (ou à l'annulation).
  */
-export function quickScrollTo(target: number | (() => number)) {
+export function quickScrollTo(
+  target: number | (() => number),
+  { interruptible = true, onEnd }: { interruptible?: boolean; onEnd?: () => void } = {},
+) {
   const read = typeof target === "number" ? () => target : target;
   const from = window.scrollY;
   const duration = cssDuration("--motion-duration-base");
   if (Math.abs(read() - from) < 1 || duration <= 0 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     window.scrollTo({ top: read(), behavior: "instant" });
+    onEnd?.();
     return () => {};
   }
   const ease = cssEasing("--motion-ease-out");
@@ -685,24 +805,22 @@ export function quickScrollTo(target: number | (() => number)) {
     if (t < 1) frame = requestAnimationFrame(step);
     else stop();
   });
+  let stopped = false;
   const stop = () => {
+    if (stopped) return;
+    stopped = true;
     cancelAnimationFrame(frame);
     window.removeEventListener("wheel", stop);
     window.removeEventListener("touchstart", stop);
+    onEnd?.();
   };
-  window.addEventListener("wheel", stop, { passive: true });
-  window.addEventListener("touchstart", stop, { passive: true });
+  if (interruptible) {
+    window.addEventListener("wheel", stop, { passive: true });
+    window.addEventListener("touchstart", stop, { passive: true });
+  }
   return stop;
 }
 
-/**
- * Repli animé d'un contenu ouvert, avant sa fermeture (option choisie par l'utilisateur) : la partie hors écran est
- * retirée sans mouvement visible (marges négatives + découpe, défilement compensé), puis la partie visible sous la
- * ligne (clipTop) se replie en fondu, les lignes suivantes remontant avec elle (--motion-duration-base,
- * --motion-ease-out). done est appelé à la fin, styles encore posés (le contenu est alors retiré par React).
- * finalScroll (hauteur repliée → défilement d'arrivée, ou null) : la page glisse vers sa position finale en même temps
- * que le repli (même durée, même courbe), au lieu de remonter puis redescendre.
- */
 export function collapseContent(
   content: HTMLElement,
   clipTop: number,

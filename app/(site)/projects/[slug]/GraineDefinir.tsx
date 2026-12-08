@@ -3,11 +3,13 @@
 import Image from "next/image";
 import { useState, type ReactNode } from "react";
 import { Icon } from "@/components/ui/Icon";
+import { RichLines } from "@/components/ui/RichText";
 import { TextualButton } from "@/components/ui/TextualButton";
 import { projectQuery, useMediaQuery } from "@/components/ui/use-media-query";
 import { graine as t } from "@/content/texts";
+import { parseLine } from "@/lib/markdown";
 import { PersonaRow, UserJourney, type JourneyData } from "./FlashInvadersDefinir";
-import { Divider, Field } from "./ProjectBlocks";
+import { BlockNumber, Divider, Field } from "./ProjectBlocks";
 
 /*
  * Phase « Définir » de la page graine (Figma 6474:44084), sur le modèle de Flash Invaders (demande de l'utilisateur) :
@@ -22,6 +24,15 @@ import { Divider, Field } from "./ProjectBlocks";
 const IMG = "/projects/graine";
 
 type Cible = "principal" | "secondaire";
+
+function fail(message: string): never {
+  throw new Error(`content/projects/graine/page.md : ${message}`);
+}
+
+/** Texte avec mise en forme (mots mis en avant en couleur, liens…). */
+function Rich({ text }: { text: string }) {
+  return <RichLines lines={text.split("\n").map((line) => parseLine(line, fail))} size="body" background="dark" />;
+}
 
 function Bullets({ items, className = "" }: { items: string[]; className?: string }) {
   return (
@@ -76,11 +87,14 @@ export function GrainePersona() {
   ));
 
   const infosList = (
-    <dl className="flex min-w-0 flex-1 flex-col gap-(--project-flash-persona-info-gap)">
+    // Libellés sur une ligne : la colonne prend la largeur du plus long, puis l'écart avant la valeur (comme Flash
+    // Invaders) ; mobile : écart spacing/md (demande de l'utilisateur).
+    <dl
+      className={`grid min-w-0 flex-1 grid-cols-[auto_1fr] content-start items-center gap-y-(--project-flash-persona-info-gap) ${desktop ? "gap-x-(--project-flash-persona-label-gap)" : "gap-x-md"}`}
+    >
       {infos.map(([label, valeur]) => (
-        // Mobile : écart spacing/md entre libellé et valeur (demande de l'utilisateur).
-        <div key={label} className={`flex items-center ${desktop ? "" : "gap-md"}`}>
-          <dt className="type-body-italic w-(--project-graine-persona-label-width) shrink-0">{label}</dt>
+        <div key={label} className="contents">
+          <dt className="type-body-italic whitespace-nowrap">{label}</dt>
           <dd className="type-body-regular">{valeur}</dd>
         </div>
       ))}
@@ -158,7 +172,7 @@ export function GrainePersona() {
   if (!desktop) {
     /* Mobile : comme Flash Invaders (titre, boutons, identité, puis lignes à ouvrir). */
     const rows: [string, ReactNode][] = [
-      [t.persona_biographie_label, <p key="b" className="type-body-regular text-pretty">{fiche.biographie}</p>],
+      [t.persona_biographie_label, <p key="b" className="type-body-regular text-pretty"><Rich text={fiche.biographie} /></p>],
       [t.persona_attentes_label, <Bullets key="a" items={liste("attentes")} />],
       [t.persona_frustrations_label, <Bullets key="f" items={liste("frustrations")} />],
       [t.persona_motivations_label, <Bullets key="m" items={[...liste("motivations_1"), ...liste("motivations_2")]} />],
@@ -178,7 +192,10 @@ export function GrainePersona() {
     return (
       <div className="flex w-full flex-col gap-lg pt-lg">
         <div className="flex flex-col gap-sm">
-          <h3 className="type-h4">{t.persona_titre}</h3>
+          <div className="flex items-center gap-sm">
+            <BlockNumber />
+            <h3 className="type-h4 min-w-0 flex-1">{t.persona_titre}</h3>
+          </div>
           <div className="flex w-full gap-sm">{buttons}</div>
         </div>
         <Divider />
@@ -195,9 +212,12 @@ export function GrainePersona() {
   }
 
   return (
-    <div className="flex w-full flex-col gap-lg py-lg">
+    <div className="flex w-full flex-col gap-lg py-xl project-desktop:py-xxl">
       <div className="flex w-full items-end gap-xs">
-        <h3 className="type-h4 min-w-0 flex-1">{t.persona_titre}</h3>
+        <div className="flex min-w-0 flex-1 items-center gap-sm">
+          <BlockNumber />
+          <h3 className="type-h4 min-w-0 flex-1">{t.persona_titre}</h3>
+        </div>
         <div className="flex min-w-0 flex-1 items-end gap-sm px-lg">{buttons}</div>
       </div>
       <Divider />
@@ -205,7 +225,7 @@ export function GrainePersona() {
         <div className="flex min-w-0 flex-1 flex-col gap-lg">
           {identite}
           <Divider />
-          <p className="type-body-regular text-pretty">{fiche.biographie}</p>
+          <p className="type-body-regular text-pretty"><Rich text={fiche.biographie} /></p>
         </div>
         <Divider vertical />
         <div className="flex min-w-0 flex-1 flex-col gap-lg">

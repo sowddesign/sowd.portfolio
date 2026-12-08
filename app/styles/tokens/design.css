@@ -497,6 +497,20 @@
   --schema-equipe-annotation-space: 0.625rem; /* 10 : marge intérieure et écart des liens entre personnes */
   --schema-equipe-annotation-row-mobile: calc(var(--icon-lg) + var(--schema-equipe-annotation-space) * 2); /* 52 */
   --schema-equipe-logo-size: var(--p-number-22); /* 22 : logo devant « Moi » */
+  /* Feuille pendant son animation au repos : saturation réduite de 40 % au lieu du noir et blanc
+     (essai, demande de l'utilisateur : 30 ou 40 %). */
+  --schema-equipe-wiggle-saturation: 0.6;
+  /* Animation au repos (appel au survol) relevée sur le GIF feuilles-animees.gif de la méthode (choix de l'utilisateur) :
+     une feuille à la fois, Moi → Tuteur → PO/PM → Développeurs, oscillation de 5 images à ~70 ms (340 ms) :
+     grossit (≈ ×1,05) en penchant de 2°, bascule de -6°, puis revient. Pauses entre deux feuilles comme dans le GIF. */
+  --schema-equipe-wiggle-duration: 700ms; /* GIF : 340 ms ; ralenti à 0,7 s (demande de l'utilisateur) */
+  --schema-equipe-wiggle-scale: 1.05;
+  --schema-equipe-wiggle-tilt: 2deg;
+  --schema-equipe-wiggle-swing: -6deg;
+  --schema-equipe-wiggle-pause-moi: 4530ms; /* après Moi, avant Tuteur */
+  --schema-equipe-wiggle-pause-lead: 2200ms; /* après Tuteur, avant PO/PM */
+  --schema-equipe-wiggle-pause-po: 2060ms; /* après PO/PM, avant Développeurs */
+  --schema-equipe-wiggle-pause-devs: 1730ms; /* après Développeurs, avant Moi */
 
   /* Pages projet — texte courant : 71 caractères par ligne au plus, comme la méthode (demande de l'utilisateur),
      calculé sur la taille body du texte des pages projet (0,464 × taille par caractère → 71 × 0,464 ≈ 33). */
@@ -520,6 +534,16 @@
   --project-flash-visible-height: calc(100svh - var(--page-header-height, 0px) - var(--project-flash-step-height, 0px) - 2 * var(--spacing-lg));
   /* Benchmark : proportions de l'image des quatre écrans (1920 × 969 px). */
   --project-flash-benchmark-image-ratio: 1920 / 969;
+  /* Benchmark : un écran à la fois respire (léger zoom + halo noir) pour montrer qu'il se touche ; un écran
+     toutes les 5 s, toutes les 10 s une fois qu'un écran a été survolé ou touché (choix de l'utilisateur). */
+  --project-flash-benchmark-pulse-duration: 5s;
+  --project-flash-benchmark-pulse-interval: 5s;
+  --project-flash-benchmark-pulse-interval-touched: 10s;
+  --project-flash-benchmark-pulse-scale: 1.03;
+  --project-flash-benchmark-pulse-halo: 0 0 10px 2px #00000073;
+  --project-flash-benchmark-pulse-ease: ease-in-out;
+  /* Entretiens : proportions du cadre Figma de l'image (671,5 × 563), pour la borner à la place visible en desktop. */
+  --project-flash-entretiens-ratio: 671.5 / 563;
   /* Observation (mobile) : proportions du cadre Figma de l'image (671,5 × 593). */
   --project-flash-observation-ratio: 671.5 / 593;
   /* Développer et Livrer (page d'essai FlashinvadersBis) : proportions des cadres médias Figma (6458:8809). */
@@ -531,10 +555,11 @@
   /* Mobile : hauteur des embeds Figma (Wireframe, Présentation), 3/5 de l'écran (choix de l'utilisateur). */
   --project-flash-embed-height-mobile: calc(100svh * 3 / 5);
   --project-flash-board-height: 36.6875rem; /* 587, hauteur fixe du tableau de l'arborescence (sans variable Figma) */
-  /* Persona (Figma 6424:6819) : largeur des boutons Principal / Secondaire (120), des libellés Âge, Études… (80) et écart
+  /* Persona (Figma 6424:6819) : largeur des boutons Principal / Secondaire (120) et écart
      entre ces lignes (10), valeurs Figma sans variable. */
   --project-flash-persona-button-width: var(--p-number-120);
-  --project-flash-persona-label-width: var(--p-number-80);
+  /* Libellés sur une ligne : la colonne prend la largeur du plus long, puis 12 avant la réponse (choix de l'utilisateur). */
+  --project-flash-persona-label-gap: var(--p-number-12);
   --project-flash-persona-info-gap: 0.625rem; /* 10 */
   /* Mobile : proportions de la photo pleine largeur, au-dessus du nom (aperçu validé par l'utilisateur). */
   --project-flash-persona-photo-ratio-mobile: 4 / 3;
@@ -550,8 +575,10 @@
   --project-flash-journey-dot-mobile: var(--spacing-sm);
   /* Bloqué sous l'en-tête du site et l'en-tête de phase pendant le défilement horizontal. */
   --project-flash-journey-top: calc(var(--page-header-height, 0px) + var(--project-flash-step-height, 0px));
-  /* Défilement vertical sans glissement, au début et à la fin du bloc bloqué : 1/4 d'écran (choix de l'utilisateur). */
-  --project-flash-journey-pause: 25svh;
+  /* Défilement vertical sans glissement, au début et à la fin du bloc bloqué : 5 % d'écran (choix de l'utilisateur). */
+  --project-flash-journey-pause: 5svh;
+  /* Au début (en haut) : 1 cran de molette, ~100 px (choix de l'utilisateur). */
+  --project-flash-journey-pause-start: calc(var(--p-number-200) / 2); /* 100, pas de primitive */
   /* Apparition des étapes (valeurs d'essai) : fondu et remontée, cases décalées l'une après l'autre. */
   --project-flash-journey-reveal-duration: var(--motion-duration-base);
   --project-flash-journey-reveal-stagger: var(--motion-duration-fast);
@@ -565,7 +592,6 @@
   --project-intervention-image-height: 21.5rem; /* 344 */
   --project-cmedia-logos-height: 8.125rem; /* 130 */
   --project-cmedia-logo-groupe-height: 3.8223rem; /* 61,157 */
-  --project-cmedia-entreprise-image-height: 17.375rem; /* 278 */
 
   /* Page graine (Figma 6474:45846, valeurs sans variable) — proportions des cadres d'images (mobile) et durée
      d'affichage d'un écran du benchmark avant le suivant (demande de l'utilisateur, valeur d'essai). */
@@ -573,8 +599,6 @@
   --project-graine-recherche-ratio: 671.5 / 439;
   --project-graine-logo-ratio: 332.437 / 96.499; /* Livrer : cadre du logo en sticker (Figma « image 41 », image en « Fit ») */
   --project-graine-benchmark-interval: 7s;
-  /* Persona : largeur des libellés (Âge, Métier…), valeur Figma sans variable (laissée en dur, demande de l'utilisateur). */
-  --project-graine-persona-label-width: 6rem; /* 96 */
   /* Valeurs Figma sans variable, laissées en dur (demande de l'utilisateur) : écart de 10 (motivations du persona,
      schéma de l'arborescence), hauteur des images des carrousels de Développer, hauteur du schéma de l'arborescence. */
   --project-graine-gap: 0.625rem; /* 10 */
@@ -676,7 +700,7 @@
     --typography-size-h2: var(--p-number-80);
     --typography-size-h3: var(--p-number-64);
     --typography-size-h4: var(--p-number-40);
-    --typography-size-sub-heading: var(--p-number-32);
+    --typography-size-sub-heading: var(--p-number-28);
     --typography-size-button: var(--p-number-20);
     --typography-size-body: var(--p-number-20);
 
@@ -685,7 +709,7 @@
     --typography-line-height-h2: var(--p-number-88);
     --typography-line-height-h3: var(--p-number-72);
     --typography-line-height-h4: var(--p-number-48);
-    --typography-line-height-sub-heading: var(--p-number-40);
+    --typography-line-height-sub-heading: var(--p-number-32);
     --typography-line-height-button: var(--p-number-32);
     --typography-line-height-body: var(--p-number-32);
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { StepSwap } from "@/components/ui/Methode/StepSwap";
 import Image from "next/image";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useCursorLabel } from "@/components/ui/CursorLabel";
@@ -140,12 +141,15 @@ export function StepNav({
   );
 }
 
-/** methode : nom de l'introduction de l'étape dans la méthode (content/methode/intros/<methode>.md). */
+/** methode : nom de l'introduction de l'étape dans la méthode (content/methode/intros/<methode>.md).
+    blocks : nombre de titres de bloc numérotés (BlockNumber) de la phase ; en mobile, les phases repliées ne sont pas
+    affichées, ce nombre garde la suite des numéros « 01 | » juste (à mettre à jour si on ajoute ou retire un bloc). */
 export type Phase = {
   title: string;
   number: string;
   subtitle: string;
   methode: string;
+  blocks: number;
   content: ReactNode;
 };
 
@@ -157,13 +161,16 @@ function StepHeader({ phase, nav }: { phase: Phase; nav: ReactNode }) {
       <div className="flex min-w-0 flex-1 items-center justify-between self-stretch px-lg py-sm">
         <div className="flex flex-col justify-end self-stretch py-sm">
           <p className="type-swiss-regular whitespace-nowrap">
-            {phase.subtitle}
+            <StepSwap step={phase.title}>{phase.subtitle}</StepSwap>
           </p>
         </div>
+        {/* Changement de phase au défilement : textes qui réapparaissent (StepSwap, demande de l'utilisateur). */}
         <div className="flex items-start">
-          <h2 className="type-h3 whitespace-nowrap">{phase.title}</h2>
+          <h2 className="type-h3 whitespace-nowrap">
+            <StepSwap step={phase.title} index={1}>{phase.title}</StepSwap>
+          </h2>
           <p className="type-swiss-small-regular whitespace-nowrap">
-            {phase.number}
+            <StepSwap step={phase.title} index={2}>{phase.number}</StepSwap>
           </p>
         </div>
       </div>
@@ -424,7 +431,10 @@ function PhasesMobile({ phases }: { phases: Phase[] }) {
               <span aria-hidden className="block w-full shrink-0 border-t border-shape-neutral-white" />
             </div>
             {isOpen && (
-              <div className="flex w-full flex-col">
+              <div
+                className="flex w-full flex-col"
+                style={{ counterSet: `project-block ${phases.slice(0, i).reduce((sum, p) => sum + p.blocks, 0)}` }}
+              >
                 {phase.content}
                 {/* Pas d'encart en mobile (demande de l'utilisateur) : un trait ferme la phase. */}
                 <span aria-hidden className="w-full shrink-0 border-t border-shape-neutral-white" />
@@ -541,7 +551,7 @@ function PhasesDesktop({ phases, upcoming }: { phases: Phase[]; upcoming?: strin
 }
 
 /** Image qui reste en place pendant le défilement de son bloc et s'en rapproche (zoom vers le centre). */
-export function ScrollZoom({ children }: { children: ReactNode }) {
+export function ScrollZoom({ children, className = "" }: { children: ReactNode; className?: string }) {
   const column = useRef<HTMLDivElement>(null);
   const sticky = useRef<HTMLDivElement>(null);
   const zoomed = useRef<HTMLDivElement>(null);
@@ -552,12 +562,23 @@ export function ScrollZoom({ children }: { children: ReactNode }) {
     const inner = zoomed.current;
     if (!col || !box || !inner) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const wide = window.matchMedia(projectQuery);
     let frame = 0;
 
     const update = () => {
       frame = 0;
       if (reduce.matches) {
         inner.style.removeProperty("--zoom-progress");
+        return;
+      }
+      // Mobile (demande de l'utilisateur) : le zoom commence dès que l'image entre à l'écran (son haut au bas de
+      // l'écran) et atteint son maximum quand son centre arrive au milieu de l'écran.
+      if (!wide.matches) {
+        const r = box.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const distance = (vh + r.height) / 2;
+        const progress = Math.min(1, Math.max(0, (vh - r.top) / distance));
+        inner.style.setProperty("--zoom-progress", String(progress));
         return;
       }
       const style = getComputedStyle(col);
@@ -581,22 +602,24 @@ export function ScrollZoom({ children }: { children: ReactNode }) {
     window.addEventListener("scroll", request, { passive: true });
     window.addEventListener("resize", request);
     reduce.addEventListener("change", request);
+    wide.addEventListener("change", request);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", request);
       window.removeEventListener("resize", request);
       reduce.removeEventListener("change", request);
+      wide.removeEventListener("change", request);
     };
   }, []);
 
   return (
     <div
       ref={column}
-      className="flex min-w-0 flex-1 flex-col self-stretch py-lg"
+      className="flex min-w-0 flex-1 flex-col self-stretch py-xl project-desktop:py-xxl"
     >
       <div
         ref={sticky}
-        className="sticky top-(--project-flash-sticky-top) w-full overflow-hidden rounded-xs"
+        className={`sticky top-(--project-flash-sticky-top) w-full overflow-hidden rounded-xs ${className}`}
       >
         <div
           ref={zoomed}
@@ -610,7 +633,7 @@ export function ScrollZoom({ children }: { children: ReactNode }) {
 }
 
 /** Arborescence en mobile : une ligne par page (pastille de sa couleur, nom en body/accentuation, iconButton tertiary
-    white Plus / X comme les phases), fermées au départ, chacune s'ouvre seule ; post-it de la page sur 2 colonnes
+    white Plus / X comme les phases), la première ouverte au départ, chacune s'ouvre seule ; post-it de la page sur 2 colonnes
     (écart spacing/sm), texte seul (captionText/small/regular), trait sous chaque ligne. */
 export function ArborescenceMobile({
   groups,
@@ -619,17 +642,24 @@ export function ArborescenceMobile({
   groups: { page: string; nom: string; color: string; items: { key: string; text: ReactNode }[] }[];
   className?: string;
 }) {
-  const [open, setOpen] = useState<string[]>([]);
+  // Première page (Flash) ouverte au départ (demande de l'utilisateur).
+  const [open, setOpen] = useState<string[]>(groups.slice(0, 1).map((g) => g.page));
   const toggle = (page: string) =>
     setOpen((current) => (current.includes(page) ? current.filter((p) => p !== page) : [...current, page]));
   return (
     <div className={`flex flex-col ${className}`}>
-      {groups.map(({ page, nom, color, items }) => {
+      {groups.map(({ page, nom, color, items }, i) => {
         const isOpen = open.includes(page);
+        // Ni marge au-dessus de la première ligne ni sous la dernière : l'écart du bloc suffit (demande de l'utilisateur).
+        const last = i === groups.length - 1;
         return (
           <div key={page} className="flex flex-col">
-            <span aria-hidden className="w-full shrink-0 border-t border-shape-neutral-white" />
-            <div className="flex cursor-pointer items-center gap-md py-sm" onClick={() => toggle(page)}>
+            {/* Pas de trait au-dessus de la première ligne : la barre du titre de bloc en tient lieu (demande de l'utilisateur). */}
+            {i > 0 && <span aria-hidden className="w-full shrink-0 border-t border-shape-neutral-white" />}
+            <div
+              className={`flex cursor-pointer items-center gap-md py-sm ${i === 0 ? "pt-none" : ""} ${last && !isOpen ? "pb-none" : ""}`}
+              onClick={() => toggle(page)}
+            >
               <div className="flex min-w-0 flex-1 items-center gap-xs">
                 <span aria-hidden className={`block h-(--icon-md) w-(--icon-md) shrink-0 rounded-xs ${color}`} />
                 <p className="type-body-accentuation">{nom}</p>
@@ -649,7 +679,7 @@ export function ArborescenceMobile({
               />
             </div>
             {isOpen && (
-              <div className="grid grid-cols-2 gap-sm pb-lg">
+              <div className={`grid grid-cols-2 gap-sm ${last ? "" : "pb-lg"}`}>
                 {items.map(({ key, text }) => (
                   <p key={key} className={`type-caption-small-regular rounded-xs p-xs text-pretty ${color}`}>
                     {text}
@@ -749,6 +779,21 @@ function screenRect(left: number) {
   };
 }
 
+/** Écran qui respire : forme exacte de l'écran du téléphone dans l'image (mesurée sur benchmark.webp, en px) :
+ *  bord intérieur du cadre gris, 4 px à gauche de lefts, coins arrondis de 28 px. */
+const PULSE = { dx: -4, top: 182, width: 353, height: 745, radius: 28 };
+
+function pulseStyle(left: number) {
+  const b = BENCHMARK;
+  return {
+    left: `${((left + PULSE.dx) / b.width) * 100}%`,
+    top: `${(PULSE.top / b.height) * 100}%`,
+    width: `${(PULSE.width / b.width) * 100}%`,
+    height: `${(PULSE.height / b.height) * 100}%`,
+    borderRadius: `${(PULSE.radius / PULSE.width) * 100}% / ${(PULSE.radius / PULSE.height) * 100}%`,
+  };
+}
+
 /** Écran agrandi : toute la hauteur du cadre, centré. */
 const centerWidth =
   (BENCHMARK.screenWidth / BENCHMARK.screenHeight) *
@@ -768,10 +813,13 @@ export function BenchmarkZoom({ src }: { src: string }) {
   const [open, setOpen] = useState(false);
   const [shown, setShown] = useState(0);
   const frame = useRef(0);
+  /** Un écran a déjà été survolé ou touché : l'écran qui respire revient moins souvent. */
+  const touched = useRef(false);
   const cursor = useCursorLabel(open ? undefined : t.curseur_benchmark_zoom);
 
   const show = (i: number) => {
     cancelAnimationFrame(frame.current);
+    touched.current = true;
     setShown(i);
     // Déjà ouvert : l'écran agrandi change sur place.
     if (open) return;
@@ -786,13 +834,32 @@ export function BenchmarkZoom({ src }: { src: string }) {
   };
   useEffect(() => () => cancelAnimationFrame(frame.current), []);
 
+  /* Un écran à la fois respire, à tour de rôle (intervalle allongé une fois qu'un écran a été survolé ou touché). */
+  const root = useRef<HTMLDivElement>(null);
+  const [pulse, setPulse] = useState({ index: -1, count: 0 });
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const seconds = (name: string) => parseFloat(getComputedStyle(el).getPropertyValue(name)) * 1000;
+    let timer = 0;
+    const next = () => {
+      setPulse((p) => ({ index: (p.index + 1) % b.lefts.length, count: p.count + 1 }));
+      timer = window.setTimeout(
+        next,
+        seconds(touched.current ? "--project-flash-benchmark-pulse-interval-touched" : "--project-flash-benchmark-pulse-interval"),
+      );
+    };
+    timer = window.setTimeout(next, seconds("--project-flash-benchmark-pulse-interval"));
+    return () => window.clearTimeout(timer);
+  }, [b.lefts.length]);
+
   const motion =
     "duration-(--motion-duration-base) ease-(--motion-ease-out) motion-reduce:transition-none";
   const rect = open ? centerRect : screenRect(b.lefts[shown]);
 
   return (
     /* Cadre à la taille de l'image, le plus grand possible dans la place disponible (requêtes de conteneur). */
-    <div className="@container-[size] flex size-full items-center justify-center">
+    <div ref={root} className="@container-[size] flex size-full items-center justify-center">
       <div className="relative aspect-(--project-flash-benchmark-image-ratio) w-[min(100cqw,calc(100cqh*var(--project-flash-benchmark-image-ratio)))] overflow-hidden rounded-xs">
         <Image
           src={src}
@@ -802,6 +869,27 @@ export function BenchmarkZoom({ src }: { src: string }) {
           sizes="(width > 1300px) 50vw, 100vw"
           className="object-cover"
         />
+        {/* Écran qui respire, posé sur sa place dans l'image (relancé à chaque tour par sa clé). */}
+        {!open && pulse.index >= 0 && (
+          <div
+            key={pulse.count}
+            aria-hidden
+            style={pulseStyle(b.lefts[pulse.index])}
+            className="pointer-events-none absolute animate-benchmark-pulse overflow-hidden motion-reduce:hidden"
+          >
+            <div
+              className="absolute"
+              style={{
+                width: `${(b.width / PULSE.width) * 100}%`,
+                height: `${(b.height / PULSE.height) * 100}%`,
+                left: `${(-(b.lefts[pulse.index] + PULSE.dx) / PULSE.width) * 100}%`,
+                top: `${(-PULSE.top / PULSE.height) * 100}%`,
+              }}
+            >
+              <Image src={src} alt="" fill quality={90} sizes="400vw" className="object-cover" />
+            </div>
+          </div>
+        )}
         {/* Fond flouté pendant le zoom (même flou que l'agrandissement des images, --methode-zoom-blur). */}
         <div
           aria-hidden

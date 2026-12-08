@@ -5,7 +5,6 @@ import sharp from "sharp";
 import { graine as t } from "@/content/texts";
 import { HyperLink } from "@/components/ui/HyperLink";
 import { ProjectImage } from "@/components/ui/ProjectImage";
-import { TextualButton } from "@/components/ui/TextualButton";
 import { RichLines } from "@/components/ui/RichText";
 import { parseLine } from "@/lib/markdown";
 import { Phases } from "./FlashInvadersMedia";
@@ -105,12 +104,16 @@ function Idees() {
       text={
         <>
           <BlockTitle title={t.idees_titre} />
-          <Field label={t.mindmapping_label}>
-            <p className="type-body-regular text-pretty">{t.mindmapping_texte}</p>
+          <Field label={t.mindmapping_label} subtitle={t.mindmapping_sous_titre}>
+            <p className="type-body-regular text-pretty">
+              <Rich text={t.mindmapping_texte} />
+            </p>
           </Field>
           <Divider />
-          <Field label={t.brainstorming_label}>
-            <p className="type-body-regular text-pretty">{t.brainstorming_texte}</p>
+          <Field label={t.brainstorming_label} subtitle={t.brainstorming_sous_titre}>
+            <p className="type-body-regular text-pretty">
+              <Rich text={t.brainstorming_texte} />
+            </p>
             {/* Annotation Figma : numéros comme les listes numérotées de la méthode (body/accentuation), en blanc. */}
             <Numbered items={t.brainstorming_idees} />
             <p className="type-body-italic text-pretty">
@@ -140,16 +143,19 @@ function Recherche() {
       text={
         <>
           <BlockTitle title={t.recherche_titre} />
-          {/* Grille de 2 colonnes (écarts spacing/lg) : chiffre headings/H4, légende captionText/regular, source en lien
-              captionText/small (demande de l'utilisateur), écarts spacing/sm. Mobile : une colonne (choix validé par l'utilisateur). */}
+          <p className="type-body-regular text-pretty">
+            <Rich text={t.recherche_intro} />
+          </p>
+          {/* Grille de 2 colonnes (écarts spacing/lg) : chiffre headings/H4, légende body/regular, source en lien
+              body (demandes de l'utilisateur), écarts spacing/sm. Mobile : une colonne (choix validé par l'utilisateur). */}
           <div className="grid grid-cols-1 gap-lg project-desktop:grid-cols-2">
-            <p className="type-body-accentuation project-desktop:col-span-2">{t.chiffres_label}</p>
+            <p className="type-subheading project-desktop:col-span-2">{t.chiffres_label}</p>
             {t.chiffres.map(({ chiffre, legende, source, lien }) => (
               <div key={chiffre} className="flex flex-col gap-sm">
                 <p className="type-h4 whitespace-nowrap">{chiffre}</p>
-                <p className="type-caption-regular text-pretty">{legende}</p>
+                <p className="type-body-regular text-pretty">{legende}</p>
                 <p className="text-pretty">
-                  <HyperLink href={lien} size="small" background="dark">
+                  <HyperLink href={lien} size="body" background="dark">
                     {source}
                   </HyperLink>
                 </p>
@@ -189,13 +195,13 @@ function Questionnaire() {
           </Field>
           <Divider />
           {/* Résultats : grille de 2 colonnes (gouttière spacing/lg, rangées spacing/sm) ; chiffre extra/datavizHugeNumber,
-              légende captionText/regular, écart spacing/sm. */}
+              légende body/regular (demande de l'utilisateur), écart spacing/sm. */}
           <div className="grid grid-cols-2 gap-x-lg gap-y-sm">
-            <p className="type-body-accentuation col-span-2">{t.questionnaire_resultats_label}</p>
+            <p className="type-subheading col-span-2">{t.questionnaire_resultats_label}</p>
             {t.questionnaire_resultats.map(({ chiffre, legende }) => (
               <div key={legende} className="flex flex-col gap-sm">
                 <p className="type-extra-dataviz">{chiffre}</p>
-                <p className="type-caption-regular text-pretty">{legende}</p>
+                <p className="type-body-regular text-pretty">{legende}</p>
               </div>
             ))}
           </div>
@@ -221,7 +227,7 @@ function Questionnaire() {
 
 /* ---------- Bloc de la phase Définir ---------- */
 
-/** Problématique (texte provisoire, demande de l'utilisateur) : texte à gauche, image à droite (cadre 671,5 × 377,72). */
+/** Problématique (texte provisoire, demande de l'utilisateur) : texte à gauche, image à droite (16:9, pleine largeur). */
 async function Problematique() {
   const text = (
     <>
@@ -234,21 +240,22 @@ async function Problematique() {
     </>
   );
   const [image] = existing(t.problematique_image);
-  if (!image) return <div className="flex flex-col gap-lg py-lg">{text}</div>;
+  if (!image) return <div className="flex flex-col gap-lg py-xl project-desktop:py-xxl">{text}</div>;
   return (
     <Block
       text={text}
       media={
         <FixedMedia>
-          {/* Mobile : cadre aux proportions de l'image (pas de bandes vides) ; tablette et desktop : hauteur Figma. */}
-          <div className="relative overflow-hidden rounded-xs project-desktop:h-(--project-graine-media-height)">
+          {/* Mobile : cadre aux proportions de l'image (pas de bandes vides) ; tablette et desktop : 16:9 sur toute la
+              largeur de la colonne, la hauteur suit (demande de l'utilisateur, comme les images des projets de C-Média). */}
+          <div className="relative overflow-hidden rounded-xs">
             <ProjectImage
               src={`${IMG}/${image}`}
               alt={t.problematique_image_description}
               mobile={{ mode: "fit", ratio: await tallestRatio([image]) }}
-              desktop={{ mode: "fit", ratio: "671.5 / 377.72" }}
+              desktop={{ mode: "fit", ratio: "16 / 9" }}
               sizes="(width > 1300px) 50vw, 100vw"
-              className="max-w-full! project-desktop:absolute! project-desktop:inset-0 project-desktop:aspect-auto! project-desktop:h-full"
+              className="max-w-full!"
             />
           </div>
         </FixedMedia>
@@ -268,7 +275,9 @@ function Atelier() {
         <>
           <BlockTitle title={t.atelier_titre} />
           <Field label={t.atelier_organisation_label}>
-            <p className="type-body-regular text-pretty">{t.atelier_organisation}</p>
+            <p className="type-body-regular text-pretty">
+              <Rich text={t.atelier_organisation} />
+            </p>
           </Field>
           <Field label={t.atelier_deroule_label}>
             <Numbered items={t.atelier_deroule} />
@@ -302,7 +311,7 @@ function Arborescence() {
             <div className="flex flex-col">
               {t.arborescence_methode.map((line) => (
                 <p key={line} className="type-body-regular text-pretty">
-                  {line}
+                  <Rich text={line} />
                 </p>
               ))}
             </div>
@@ -343,7 +352,7 @@ async function Scenario() {
         <ul className="type-body-regular list-disc ps-lg text-pretty">
           {scenarioSteps().map(({ text, sub }) => (
             <li key={text}>
-              {text}
+              <Rich text={text} />
               {sub.length > 0 && (
                 <ul className="list-[circle] ps-lg">
                   {sub.map((item) => (
@@ -357,13 +366,13 @@ async function Scenario() {
       </Field>
     </>
   );
-  if (visuels.length === 0) return <div className="flex flex-col gap-lg py-lg">{text}</div>;
+  if (visuels.length === 0) return <div className="flex flex-col gap-lg py-xl project-desktop:py-xxl">{text}</div>;
   return (
     <Block
       mediaFirst
       text={text}
       media={
-        <div className="flex min-w-0 flex-1 flex-col self-stretch py-lg">
+        <div className="flex min-w-0 flex-1 flex-col self-stretch py-xl project-desktop:py-xxl">
           {/* Image seule, toute la largeur de la colonne, aux proportions de l'image (demande de l'utilisateur). */}
           <div className="sticky top-(--project-flash-sticky-top) w-full overflow-hidden rounded-xs">
             <ProjectImage
@@ -391,11 +400,13 @@ async function ConceptArt() {
         <Rich text={t.concept_texte} />
       </p>
       <Field label={t.concept_apport_label}>
-        <p className="type-body-regular text-pretty">{t.concept_apport}</p>
+        <p className="type-body-regular text-pretty">
+          <Rich text={t.concept_apport} />
+        </p>
       </Field>
     </>
   );
-  if (visuels.length === 0) return <div className="flex flex-col gap-lg py-lg">{text}</div>;
+  if (visuels.length === 0) return <div className="flex flex-col gap-lg py-xl project-desktop:py-xxl">{text}</div>;
   return (
     <Block
       mediaFirst
@@ -460,30 +471,43 @@ function DirectionArtistique() {
         <>
           <BlockTitle title={t.da_titre} subtitle={t.da_sous_titre} />
           <Field label={t.da_ton_label}>
-            <p className="type-body-regular text-pretty">{t.da_ton}</p>
+            <p className="type-body-regular text-pretty">
+              <Rich text={t.da_ton} />
+            </p>
           </Field>
           <Field label={t.da_stickers_label}>
             <div className="flex flex-col">
-              <p className="type-body-regular text-pretty">{t.da_stickers}</p>
+              <p className="type-body-regular text-pretty">
+                <Rich text={t.da_stickers} />
+              </p>
               <Bullets items={t.da_stickers_liste} />
             </div>
           </Field>
           <Divider />
           <Field label={t.da_couleurs_label}>
-            <p className="type-body-regular text-pretty">{t.da_couleurs}</p>
-            <p className="type-caption-italic text-pretty">{t.da_couleurs_note}</p>
+            <p className="type-body-regular text-pretty">
+              <Rich text={t.da_couleurs} />
+            </p>
+            <p className="type-caption-italic text-pretty">
+              <Rich text={t.da_couleurs_note} />
+            </p>
           </Field>
           <Field label={t.da_signaux_label}>
-            <p className="type-body-regular text-pretty">{t.da_signaux}</p>
+            <p className="type-body-regular text-pretty">
+              <Rich text={t.da_signaux} />
+            </p>
             <div className="flex flex-col">
-              <p className="type-body-regular text-pretty">{t.da_signaux_iteration}</p>
+              <p className="type-body-regular text-pretty">
+                <Rich text={t.da_signaux_iteration} />
+              </p>
               <Bullets items={t.da_signaux_liste} />
             </div>
-            <p className="type-caption-italic text-pretty">{t.da_signaux_note}</p>
           </Field>
           <Divider />
           <Field label={t.da_typographies_label}>
-            <p className="type-body-regular text-pretty">{t.da_typographies}</p>
+            <p className="type-body-regular text-pretty">
+              <Rich text={t.da_typographies} />
+            </p>
           </Field>
         </>
       }
@@ -513,14 +537,20 @@ function Logo() {
         <>
           <BlockTitle title={t.logo_titre} />
           <Field label={t.logo_nom_label}>
-            <p className="type-body-regular text-pretty">{t.logo_nom}</p>
+            <p className="type-body-regular text-pretty">
+              <Rich text={t.logo_nom} />
+            </p>
           </Field>
           <Field label={t.logo_logotype_label}>
-            <p className="type-body-regular text-pretty">{t.logo_logotype}</p>
+            <p className="type-body-regular text-pretty">
+              <Rich text={t.logo_logotype} />
+            </p>
           </Field>
           <Divider />
           <Field label={t.logo_adaptation_label}>
-            <p className="type-body-regular text-pretty">{t.logo_adaptation}</p>
+            <p className="type-body-regular text-pretty">
+              <Rich text={t.logo_adaptation} />
+            </p>
           </Field>
         </>
       }
@@ -551,13 +581,19 @@ function DesignSystem() {
         <>
           <BlockTitle title={t.ds_titre} />
           <Field label={t.ds_variables_label}>
-            <p className="type-body-regular text-pretty">{t.ds_variables}</p>
+            <p className="type-body-regular text-pretty">
+              <Rich text={t.ds_variables} />
+            </p>
           </Field>
           <Field label={t.ds_composants_label}>
-            <p className="type-body-regular text-pretty">{t.ds_composants}</p>
+            <p className="type-body-regular text-pretty">
+              <Rich text={t.ds_composants} />
+            </p>
           </Field>
           <Field label={t.ds_resultat_label}>
-            <p className="type-body-regular text-pretty">{t.ds_resultat}</p>
+            <p className="type-body-regular text-pretty">
+              <Rich text={t.ds_resultat} />
+            </p>
           </Field>
         </>
       }
@@ -583,13 +619,9 @@ function Documentation() {
         <>
           <BlockTitle title={t.documentation_titre} />
           <Field label={t.documentation_label}>
-            <p className="type-body-regular text-pretty">{t.documentation_texte}</p>
-            {/* Figma : textualButton secondaire blanc, icône à droite ; sortie du site : ArrowUpRight, nouvel onglet. */}
-            <div>
-              <TextualButton variant="secondary" color="white" icon="ArrowUpRight" iconPosition="right" href={t.documentation_lien} newTab>
-                {t.documentation_bouton}
-              </TextualButton>
-            </div>
+            <p className="type-body-regular text-pretty">
+              <Rich text={t.documentation_texte} />
+            </p>
           </Field>
         </>
       }
@@ -611,19 +643,23 @@ function Documentation() {
 
 export function GraineContent() {
   return (
-    <div className="flex w-full flex-col pt-xxl text-text-neutral-white">
-      {/* Contexte : grille de 4 colonnes (gouttière spacing/lg) ; titre et rôles sur la première ligne, texte dessous
-          (comme Flash Invaders ; mobile : rôles tout en haut). */}
-      <div className="grid grid-cols-4 gap-lg px-md pb-lg project-desktop:px-lg">
-        <h2 className="type-h4 col-span-4 project-desktop:col-span-2">{t.contexte_titre}</h2>
-        <ul className="type-swiss-accentuation -order-1 col-span-4 flex flex-wrap items-center gap-lg project-desktop:order-none project-desktop:col-span-2 project-desktop:justify-end">
+    <div className="flex w-full flex-col pt-xxl text-text-neutral-white [counter-reset:project-block]">
+      {/* Contexte : titre et rôles sur la première ligne, texte dessous. Desktop : même découpe que les blocs (deux moitiés
+          séparées par la place du trait vertical de 1 px et deux écarts spacing/lg), alignée sur le bouton « précédente » et
+          le texte de droite des blocs (demande de l'utilisateur). Mobile : rôles tout en haut. */}
+      <div className="grid grid-cols-1 gap-lg px-md pb-lg project-desktop:grid-cols-[1fr_1px_1fr] project-desktop:px-lg">
+        <h2 className="type-h4 project-desktop:col-start-1">{t.contexte_titre}</h2>
+        <ul className="type-swiss-accentuation -order-1 flex flex-wrap items-center gap-lg project-desktop:order-none project-desktop:col-start-3 project-desktop:justify-end">
           {t.roles.map((role) => (
             <li key={role}>{role}</li>
           ))}
         </ul>
-        {/* Figma : deux paragraphes body/regular côte à côte, deux colonnes chacun. */}
-        {t.contexte_paragraphes.map((paragraph) => (
-          <p key={paragraph} className="type-body-regular col-span-4 text-pretty project-desktop:col-span-2">
+        {/* Figma : deux paragraphes body/regular côte à côte, une moitié chacun. */}
+        {t.contexte_paragraphes.map((paragraph, i) => (
+          <p
+            key={paragraph}
+            className={`type-body-regular text-pretty ${i === 0 ? "project-desktop:col-start-1" : "project-desktop:col-start-3"}`}
+          >
             <Rich text={paragraph} />
           </p>
         ))}
@@ -636,6 +672,7 @@ export function GraineContent() {
             number: t.phase_1_numero,
             subtitle: t.phase_1_sous_titre,
             methode: "decouvrir",
+            blocks: 4,
             content: (
               <PhaseBlocks blocks={[<Idees key="i" />, <Recherche key="r" />, <Questionnaire key="q" />, <GraineBenchmark key="b" />]} />
             ),
@@ -646,9 +683,8 @@ export function GraineContent() {
             number: t.phase_2_numero,
             subtitle: t.phase_2_sous_titre,
             methode: "definir",
-            content: (
-              <PhaseBlocks blocks={[<GrainePersona key="p" />, <GraineUserJourney key="u" />, <Problematique key="q" />]} />
-            ),
+            blocks: 3,
+            content: <PhaseBlocks blocks={[<GrainePersona key="p" />, <GraineUserJourney key="u" />, <Problematique key="q" />]} />,
           },
           {
             // Développer (Figma 6474:44450) : benchmark des jeux, atelier, arborescence, scénario, wireframes, concept art.
@@ -656,6 +692,7 @@ export function GraineContent() {
             number: t.phase_3_numero,
             subtitle: t.phase_3_sous_titre,
             methode: "developper",
+            blocks: 6,
             content: (
               <PhaseBlocks
                 blocks={[
@@ -675,6 +712,7 @@ export function GraineContent() {
             number: t.phase_4_numero,
             subtitle: t.phase_4_sous_titre,
             methode: "livrer",
+            blocks: 4,
             content: (
               <PhaseBlocks
                 blocks={[<DirectionArtistique key="d" />, <Logo key="l" />, <DesignSystem key="s" />, <Documentation key="o" />]}

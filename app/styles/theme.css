@@ -408,6 +408,40 @@
  * Sans état final (backwards) : la tige et la poignée rejoignent leur état réel, réglable ensuite.
  */
 @theme {
+  /* Écran du benchmark Flash Invaders qui respire (mobile) : léger zoom et halo noir, aller-retour. */
+  --animate-benchmark-pulse: benchmark-pulse var(--project-flash-benchmark-pulse-duration)
+    var(--project-flash-benchmark-pulse-ease) both;
+
+  @keyframes benchmark-pulse {
+    50% {
+      scale: var(--project-flash-benchmark-pulse-scale);
+      box-shadow: var(--project-flash-benchmark-pulse-halo);
+    }
+  }
+
+  /* Feuille du schéma de l'équipe au repos (SchemaUXEquipe) : 5 images égales, comme le GIF de la méthode. */
+  --animate-schema-equipe-wiggle: schema-equipe-wiggle var(--schema-equipe-wiggle-duration) linear;
+
+  @keyframes schema-equipe-wiggle {
+    20% {
+      scale: calc((1 + var(--schema-equipe-wiggle-scale)) / 2);
+      rotate: calc(var(--schema-equipe-wiggle-tilt) / 2);
+    }
+    40% {
+      scale: var(--schema-equipe-wiggle-scale);
+      rotate: var(--schema-equipe-wiggle-tilt);
+    }
+    60% {
+      scale: calc((1 + var(--schema-equipe-wiggle-scale)) / 2);
+      rotate: var(--schema-equipe-wiggle-swing);
+    }
+    80% {
+      rotate: calc(var(--schema-equipe-wiggle-swing) / 12);
+    }
+  }
+}
+
+@theme {
   --animate-time-manager-seed: time-manager-seed var(--time-manager-seed-duration) var(--time-manager-grow-ease)
     backwards;
   --animate-time-manager-grow: time-manager-grow var(--time-manager-grow-duration) var(--time-manager-grow-ease)

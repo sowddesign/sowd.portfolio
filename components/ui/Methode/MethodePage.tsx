@@ -28,7 +28,7 @@ import { FloatingScrollBar } from "../FloatingScrollBar";
  *   au lieu de captionText, 71 caractères par ligne au plus (--methode-text-max-width) : groupes à spacing/lg,
  *   paragraphes à spacing/sm) ; trait ; « Utilisation dans un projet » (headings/H4, introduction au projet,
  *   parties séparées par un trait) ; trait ; boutons secondary black (projet) et primary brand (étape suivante).
- *   Écarts spacing/xxl entre blocs, marges spacing/lg ; sous les boutons spacing/xxl (sans l'écart de textContainer, demande de l'utilisateur).
+ *   Écarts spacing/xxl entre blocs, titre → contenu spacing/lg (essai, demande de l'utilisateur), marges spacing/lg ; sous les boutons spacing/xxl (sans l'écart de textContainer, demande de l'utilisateur).
  * Mobile : la page défile normalement ; « En quelques mots » et « Utilisation dans un projet » en accordéon
  *   (ouvertes à l'arrivée et refermables chacune ; une partie déjà lue arrive fermée, comme l'introduction au projet,
  *   demande de l'utilisateur), titres headings/H4, iconButton tertiary black
@@ -443,9 +443,10 @@ export function MethodePage({
               {projet}
             </AccordionPart>
             {divider}
-            {/* Boutons l'un sous l'autre, primary au-dessus (demande de l'utilisateur). */}
+            {/* Boutons l'un sous l'autre, primary au-dessus (demande de l'utilisateur). Sans onNext (methodeContainer
+                mobile : la page suivante s'ouvre au bas de celle-ci), pas de bouton d'étape suivante (demande de l'utilisateur). */}
             <div ref={navRef} className="flex flex-col gap-md px-md">
-              {nextButton}
+              {onNext && nextButton}
               {projectButton}
             </div>
           </div>
@@ -465,12 +466,12 @@ export function MethodePage({
       >
         <div className="flex flex-col gap-xxl pb-xxl">
           {header}
-          <div className="flex flex-col gap-xxl px-lg">
+          <div className="flex flex-col gap-lg px-lg">
             <h3 className="type-h4 text-pretty">{commun.methode_definition_titre}</h3>
             <Definition groups={content.definition} mobile={false} />
           </div>
           {divider}
-          <div className="flex flex-col gap-xxl px-lg">
+          <div className="flex flex-col gap-lg px-lg">
             <h3 className="type-h4 text-pretty">{commun.methode_projet_titre}</h3>
             {projet}
           </div>

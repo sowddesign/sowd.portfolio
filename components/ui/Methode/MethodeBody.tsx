@@ -47,6 +47,8 @@ import { RichLines } from "../RichText";
 
 type Spacing = {
   part: string;
+  /** Titre de partie (et de l'introduction au projet) → son contenu (desktop spacing/lg : essai, demande de l'utilisateur). */
+  title: string;
   sub: string;
   line: string;
   image: string;
@@ -66,6 +68,7 @@ type Spacing = {
 
 const desktopSpacing: Spacing = {
   part: "gap-xxl",
+  title: "gap-lg",
   sub: "gap-lg",
   line: "gap-sm",
   image: "gap-lg",
@@ -81,6 +84,7 @@ const desktopSpacing: Spacing = {
 };
 const mobileSpacing: Spacing = {
   part: "gap-xl",
+  title: "gap-xl",
   sub: "gap-md",
   line: "gap-xs",
   image: "gap-md",
@@ -558,22 +562,24 @@ export function MethodePartView({
 }) {
   const spacing = methodeSpacing(mobile);
   return (
-    <div className={`flex flex-col ${spacing.part}`}>
+    <div className={`flex flex-col ${spacing.title}`}>
       {part.title && (
         <h4 className="type-subheading text-pretty">
           <RichLines lines={[part.title]} size="body" newTab />
         </h4>
       )}
-      {part.subparts.map((sub, i) => (
-        <div key={i} className={`flex flex-col ${spacing.sub}`}>
-          {sub.title && (
-            <h5 className="type-body-accentuation text-pretty">
-              <RichLines lines={[sub.title]} size="body" newTab />
-            </h5>
-          )}
-          <MethodeBlocks blocks={sub.blocks} mobile={mobile} zoomable={zoomable} />
-        </div>
-      ))}
+      <div className={`flex flex-col ${spacing.part}`}>
+        {part.subparts.map((sub, i) => (
+          <div key={i} className={`flex flex-col ${spacing.sub}`}>
+            {sub.title && (
+              <h5 className="type-body-accentuation text-pretty">
+                <RichLines lines={[sub.title]} size="body" newTab />
+              </h5>
+            )}
+            <MethodeBlocks blocks={sub.blocks} mobile={mobile} zoomable={zoomable} />
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

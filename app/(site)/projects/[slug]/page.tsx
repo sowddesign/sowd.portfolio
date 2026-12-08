@@ -5,6 +5,7 @@ import { HeadPageContainer } from "@/components/ui/HeadPageContainer";
 import { ImageLightboxGroup } from "@/components/ui/ImageLightbox";
 import { OthersProjects } from "@/components/ui/OthersProjects";
 import { pageHrefs } from "@/components/ui/pages";
+import { ProjectBreadcrumb } from "@/components/ui/ProjectBreadcrumb";
 import { commun } from "@/content/texts";
 import { getProjects } from "@/lib/projects";
 import { CMediaContent } from "./CMediaContent";
@@ -45,10 +46,13 @@ async function ProjectBody({ params }: { params: PageProps<"/projects/[slug]">["
   const Content = CONTENTS[slug];
   return (
     <>
-      <HeadPageContainer
-        details={commun.projet_fil_ariane}
-        detailsHref={pageHrefs.projects}
-        title={project.title} image={project.image} imageFocus={project.imageFocus} tags={[]} />
+      {/* En-tête du projet, qui se tasse en fil d'Ariane au défilement (demande de l'utilisateur). */}
+      <ProjectBreadcrumb title={project.title}>
+        <HeadPageContainer
+          details={commun.projet_fil_ariane_lien}
+          detailsHref={pageHrefs.projects}
+          title={project.title} image={project.image} imageFocus={project.imageFocus} tags={[]} />
+      </ProjectBreadcrumb>
       {Content && (
         <>
           <BackToTop />

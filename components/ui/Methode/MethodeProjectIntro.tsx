@@ -82,7 +82,7 @@ export function MethodeProjectIntro({
   const toggle = () => setOverride(!open);
 
   return (
-    <div className={`flex flex-col ${spacing.part}`}>
+    <div className={`flex flex-col ${spacing.title}`}>
       <div className="flex cursor-pointer items-center justify-between" onClick={toggle}>
         <h4 className="type-subheading min-w-0 flex-1 text-pretty">{intro.title}</h4>
         {/* Fermée et lue : Check à la place du CaretDown, comme les accordéons et les tuiles (demande de l'utilisateur). */}
