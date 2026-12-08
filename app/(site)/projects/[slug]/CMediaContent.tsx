@@ -13,8 +13,8 @@ import { Block, BlockTitle, Divider, Field, FixedMedia, Media, PhaseBlocks } fro
  * 6468:10032, Apprentissages 6468:10485). Desktop : phases à la suite, en-tête bloqué (sans encart en bas,
  * demande de l'utilisateur). Mobile : phases en accordéon, comme Flash Invaders.
  * Chaque bloc : texte | trait vertical | média (deux moitiés) ; Apprentissages : média à gauche un bloc sur deux.
- * Textes : ceux de content/projects/c-media/page.md, déjà relus (libellés repris de la maquette) ; rôles : ceux de
- * l'introduction au projet de la méthode. Images provisoires (images actuelles de la page) en attendant les bonnes.
+ * Textes : ceux de content/projects/c-media/page.md ; contexte, entreprise et équipe repris du document
+ * « C-Media – variation des blocs Entreprise et Équipe » (gras en text/brand/bright, petits titres en subheading). Images provisoires (images actuelles de la page) en attendant les bonnes.
  */
 
 const IMG = "/projects/c-media";
@@ -29,19 +29,26 @@ function Rich({ text, size = "body" }: { text: string; size?: "body" | "caption"
   return <RichLines lines={text.split("\n").map((line) => parseLine(line, fail))} size={size} background="dark" />;
 }
 
-/** Texte suivi d'un « L'enjeu : » ou « A l'avenir : » dont le libellé est en text/brand/bright (body/italic). */
+/** Texte suivi d'un « L'enjeu : » ou « A l'avenir : » dont le libellé est en text/brand/bright et en gras (graisse
+    paragraph/accentuation, essai demandé par l'utilisateur) ; mots mis en avant du texte : couleur seule, sans gras. */
 function Highlight({ label, text }: { label: string; text: ReactNode }) {
   return (
     <p className="type-body-italic text-pretty">
-      <span className="text-text-brand-bright">{label}</span> : {text}
+      <span className="text-text-brand-bright [font-weight:var(--typography-weight-paragraph-accentuation)]">{label}</span> : {text}
     </p>
   );
+}
+
+/** Mention « Visuel réalisé avec l'IA » en bas à droite d'une photo (caption regular, faded-black-40, marge
+    spacing/xs ; demande de l'utilisateur). Le parent doit être en position relative. */
+function AiMention() {
+  return <span className="type-caption-regular pointer-events-none absolute right-xs bottom-xs text-faded-black-40">{t.mention_ia}</span>;
 }
 
 /** Image qui remplit la colonne média (Figma « Fill ») ; mobile : proportions du cadre Figma. */
 /* fixed : ratio gardé aussi en desktop, l'image donne la hauteur du bloc si elle dépasse le texte
    (images 1. 2. 3. des projets, 16:9, demande de l'utilisateur). */
-function FillImage({ src, ratio, fixed = false }: { src: string; ratio: string; fixed?: boolean }) {
+function FillImage({ src, ratio, fixed = false, ai = false }: { src: string; ratio: string; fixed?: boolean; ai?: boolean }) {
   return (
     <div className={`relative overflow-hidden ${fixed ? "" : "project-desktop:flex-1"}`} style={{ aspectRatio: ratio }}>
       <ProjectImage
@@ -51,6 +58,17 @@ function FillImage({ src, ratio, fixed = false }: { src: string; ratio: string; 
         sizes="(width > 740px) 50vw, 100vw"
         className="absolute! inset-0 aspect-auto! h-full max-w-full!"
       />
+      {ai && <AiMention />}
+    </div>
+  );
+}
+
+/** Petit titre (headings/subheading) puis son contenu, écart spacing/sm (Figma 6503:9458, 6468:9074). */
+function Sub({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-sm">
+      <h4 className="type-subheading">{title}</h4>
+      {children}
     </div>
   );
 }
@@ -74,21 +92,27 @@ function Logo({ file, ratio, label, className = "" }: { file: string; ratio: str
 function Entreprise() {
   return (
     <Block
-      textSpacing="xxl"
       text={
         <>
           <BlockTitle title={t.entreprise_groupe_titre} />
-          <div className="type-body-regular flex flex-col gap-sm text-pretty">
-            <p>{t.entreprise_groupe_texte}</p>
-            <p>{t.entreprise_filiale_texte}</p>
-            <p>{t.entreprise_solutions_texte}</p>
-          </div>
+          <Sub title={t.entreprise_groupe_label}>
+            <p className="type-body-regular text-pretty">
+              <Rich text={t.entreprise_groupe_texte} />
+            </p>
+          </Sub>
+          <Divider />
+          <Sub title={t.entreprise_filiale_label}>
+            <p className="type-body-regular text-pretty">
+              <Rich text={t.entreprise_filiale_texte} />
+            </p>
+            <p className="type-body-italic text-pretty">{t.entreprise_filiale_phrase}</p>
+          </Sub>
         </>
       }
       media={
-        <FixedMedia spacing="xxl">
+        <FixedMedia>
           {/* Logos séparés par un trait vertical, trait, puis image et canaux (écart spacing/lg ; Figma : 10 entre
-              l'image et les canaux, sans variable → spacing/sm). */}
+              l'image ; canaux retirés). */}
           <div className="flex flex-col gap-lg">
             <div className="flex h-(--project-cmedia-logos-height) items-center gap-lg">
               <div className="flex min-w-0 flex-1 justify-center">
@@ -100,22 +124,8 @@ function Entreprise() {
               </div>
             </div>
             <Divider />
-            <div className="flex items-start gap-sm">
-              <div className="relative h-(--project-cmedia-entreprise-image-height) min-w-0 flex-1 overflow-hidden">
-                <ProjectImage
-                  src={`${IMG}/entreprise.webp`}
-                  mobile={{ mode: "fill", ratio: "auto" }}
-                  desktop={{ mode: "fill", ratio: "auto" }}
-                  sizes="(width > 740px) 40vw, 70vw"
-                  className="absolute! inset-0 aspect-auto! h-full max-w-full!"
-                />
-              </div>
-              <ul className="type-swiss-accentuation flex flex-col gap-lg">
-                {t.entreprise_canaux.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
+            {/* Même ratio 16:9 que les images des projets (demande de l'utilisateur). */}
+            <FillImage src="entreprise.webp" ratio="16 / 9" ai fixed />
           </div>
         </FixedMedia>
       }
@@ -126,23 +136,23 @@ function Entreprise() {
 function Equipe() {
   return (
     <Block
-      textSpacing="xxl"
       mediaFirst
       text={
         <>
           <BlockTitle title={t.equipe_titre} />
-          <Field label={t.equipe_label}>
-            <div className="type-body-regular flex flex-col gap-sm text-pretty">
-              <p>{t.equipe_texte_1}</p>
-              <p>{t.equipe_texte_2}</p>
-              <p>{t.equipe_texte_3}</p>
-              <p>{t.equipe_texte_4}</p>
-            </div>
-          </Field>
+          <Sub title={t.equipe_label}>
+            <p className="type-body-regular text-pretty">
+              <Rich text={t.equipe_texte_1} />
+            </p>
+            <p className="type-body-regular text-pretty">
+              <Rich text={t.equipe_texte_2} />
+            </p>
+            <Highlight label={t.equipe_temps_fort_label} text={<Rich text={t.equipe_temps_fort_texte} />} />
+          </Sub>
         </>
       }
       media={
-        <FixedMedia spacing="xxl">
+        <FixedMedia>
           <SchemaUXEquipe
             className="h-full"
             avatars={{
@@ -179,19 +189,22 @@ function Equipe() {
 
 /* ---------- Phase 2 : Les projets (Figma 6468:10032) ---------- */
 
-type Action = { title: string; text: string; note?: string; image: ReactNode };
+type Action = { title: string; text: string; image: ReactNode };
 
 /** Image d'une action de « Mon intervention » : en desktop, même hauteur pour toutes (344) et largeur de la colonne,
     image en « Fill » ; la hauteur fixée prime sur le ratio du cadre. */
-function ActionImg({ src, mobile }: { src: string; mobile: ImageFraming }) {
+function ActionImg({ src, mobile, ai = false }: { src: string; mobile: ImageFraming; ai?: boolean }) {
   return (
-    <ProjectImage
-      src={`${IMG}/${src}`}
-      mobile={mobile}
-      desktop={{ mode: "fill", ratio: "auto" }}
-      breakpoint="project"
-      className="max-w-full! project-desktop:h-(--project-intervention-image-height)"
-    />
+    <div className="relative">
+      <ProjectImage
+        src={`${IMG}/${src}`}
+        mobile={mobile}
+        desktop={{ mode: "fill", ratio: "auto" }}
+        breakpoint="project"
+        className="max-w-full! project-desktop:h-(--project-intervention-image-height)"
+      />
+      {ai && <AiMention />}
+    </div>
   );
 }
 
@@ -199,58 +212,52 @@ function ActionImg({ src, mobile }: { src: string; mobile: ImageFraming }) {
 const actionColumns = ["project-desktop:col-start-1", "project-desktop:col-start-2", "project-desktop:col-start-3"];
 
 /** Projet : texte (titre numéroté, texte, enjeu) | image, trait, puis « Mon intervention : » sur 3 colonnes
-    (textes captionText, puis images). Mobile : chaque action, son texte puis son image. */
+    (libellé body/accentuation, texte body/regular, puis images). Mobile : chaque action, son texte puis son image. */
 function Projet({
-  number,
   title,
   text,
   enjeu,
   image,
   actions,
 }: {
-  number: number;
   title: string;
   text: string;
   enjeu: string;
-  image: { src: string; ratio: string };
+  image: { src: string; ratio: string; ai?: boolean };
   actions: [Action, Action, Action];
 }) {
   const colon = enjeu.indexOf(":");
   return (
     <div className="flex w-full flex-col">
       <Block
-        textSpacing="xxl"
         text={
           <>
-            <BlockTitle title={`${number}. ${title}`} />
+            <BlockTitle title={title} />
             <div className="flex flex-col gap-sm">
-              <p className="type-body-regular text-pretty">{text}</p>
-              <Highlight label={enjeu.slice(0, colon).trim()} text={enjeu.slice(colon + 1).trim()} />
+              <p className="type-body-regular text-pretty">
+                <Rich text={text} />
+              </p>
+              <Highlight label={enjeu.slice(0, colon).trim()} text={<Rich text={enjeu.slice(colon + 1).trim()} />} />
             </div>
           </>
         }
         media={
-          <FixedMedia spacing="xxl">
-            <FillImage src={image.src} ratio={image.ratio} fixed />
+          <FixedMedia>
+            <FillImage src={image.src} ratio={image.ratio} ai={image.ai} fixed />
           </FixedMedia>
         }
       />
       <Divider />
       <div className="grid grid-cols-1 gap-lg py-lg project-desktop:grid-cols-3">
-        <p className="type-body-accentuation project-desktop:col-span-3">{t.projets_intervention}</p>
+        <h4 className="type-subheading project-desktop:col-span-3">{t.projets_intervention}</h4>
         {actions.map((action, i) => (
           <div key={action.title} className="flex flex-col gap-xs project-desktop:contents">
-            <div className={`flex flex-col gap-sm project-desktop:row-start-2 ${actionColumns[i]}`}>
-              <p className="type-caption-accentuation">{action.title}</p>
-              <p className="type-caption-regular text-pretty">
-                <Rich text={action.text} size="caption" />
+            {/* Règles de texte des pages projet : libellé body/accentuation, texte body/regular. */}
+            <Field label={action.title} labelStyle="accentuation" className={`project-desktop:row-start-2 ${actionColumns[i]}`}>
+              <p className="type-body-regular text-pretty">
+                <Rich text={action.text} />
               </p>
-              {action.note && (
-                <p className="type-caption-italic text-pretty">
-                  <Rich text={action.note} size="caption" />
-                </p>
-              )}
-            </div>
+            </Field>
             <div className={`project-desktop:row-start-3 ${actionColumns[i]}`}>{action.image}</div>
           </div>
         ))}
@@ -259,19 +266,29 @@ function Projet({
   );
 }
 
+/** Trait entre deux projets. Mobile : grand espacement de part et d'autre, comme entre les blocs des phases (fin du
+    projet en spacing/lg + spacing/xl, début du suivant en spacing/xl + spacing/lg ; demande de l'utilisateur). */
+function ProjetDivider() {
+  return (
+    <div className="flex flex-col pt-xl pb-lg project-desktop:py-none">
+      <Divider />
+    </div>
+  );
+}
+
 const projets = (
-  <div className="flex w-full flex-col px-md project-desktop:px-lg">
+  /* Mobile : pb-xl, grand espacement en fin de phase comme en fin de bloc (spacing/lg du bas + spacing/xl). */
+  <div className="flex w-full flex-col px-md pb-xl project-desktop:px-lg project-desktop:pb-none">
     <Projet
-      number={1}
       title={t.projet_1_titre}
       text={t.projet_1_texte}
       enjeu={t.projet_1_enjeu}
-      image={{ src: "app-mobile-couverture.webp", ratio: "16 / 9" }}
+      image={{ src: "app-mobile-couverture.webp", ratio: "16 / 9", ai: true }}
       actions={[
         {
           title: t.projet_1_action_1_titre,
           text: t.projet_1_action_1_texte,
-          image: <ActionImg src="app-mobile-1.webp" mobile={{ mode: "crop", ratio: "354 / 272", crop: [1, 1.001, 0, 0] }} />,
+          image: <ActionImg src="app-mobile-1.webp" mobile={{ mode: "crop", ratio: "354 / 272", crop: [1, 1.001, 0, 0] }} ai />,
         },
         {
           title: t.projet_1_action_2_titre,
@@ -285,9 +302,8 @@ const projets = (
         },
       ]}
     />
-    <Divider />
+    <ProjetDivider />
     <Projet
-      number={2}
       title={t.projet_2_titre}
       text={t.projet_2_texte}
       enjeu={t.projet_2_enjeu}
@@ -301,7 +317,6 @@ const projets = (
         {
           title: t.projet_2_action_2_titre,
           text: t.projet_2_action_2_texte,
-          note: t.projet_2_action_2_note,
           image: <ActionImg src="progiciel-2.webp" mobile={{ mode: "crop", ratio: "354 / 276", crop: [1, 1, 0, 0] }} />,
         },
         {
@@ -311,13 +326,12 @@ const projets = (
         },
       ]}
     />
-    <Divider />
+    <ProjetDivider />
     <Projet
-      number={3}
       title={t.projet_3_titre}
       text={t.projet_3_texte}
       enjeu={t.projet_3_enjeu}
-      image={{ src: "interface-couverture.webp", ratio: "16 / 9" }}
+      image={{ src: "interface-couverture.webp", ratio: "16 / 9", ai: true }}
       actions={[
         {
           title: t.projet_3_action_1_titre,
@@ -345,21 +359,25 @@ const projets = (
 function Learning({ title, text, next, image, mediaFirst }: { title: string; text: string; next: string; image: { src: string; ratio: string }; mediaFirst: boolean }) {
   return (
     <Block
-      textSpacing="xxl"
       mediaFirst={mediaFirst}
       text={
         <>
-          <BlockTitle title={title} />
-          <div className="flex flex-col gap-sm">
-            <p className="type-body-regular text-pretty">
-              <Rich text={text} />
+          {/* Titre seul (sans numéro ni trait), texte, puis « À l'avenir » en petit titre et son texte en italique
+              (capture de l'utilisateur). */}
+          <h3 className="type-h4">{title}</h3>
+          {/* Directement dans la colonne (écart spacing/lg), comme les petits titres des autres projets. */}
+          <p className="type-body-regular text-pretty">
+            <Rich text={text} />
+          </p>
+          <Sub title={t.appris_suite_label}>
+            <p className="type-body-italic text-pretty">
+              <Rich text={next} />
             </p>
-            <Highlight label={t.appris_suite_label} text={<Rich text={next} />} />
-          </div>
+          </Sub>
         </>
       }
       media={
-        <Media spacing="xxl">
+        <Media>
           <FillImage src={image.src} ratio={image.ratio} />
         </Media>
       }
@@ -369,25 +387,25 @@ function Learning({ title, text, next, image, mediaFirst }: { title: string; tex
 
 export function CMediaContent() {
   return (
-    <div className="flex w-full flex-col pt-xxl text-text-neutral-white">
-      {/* Contexte : grille de 4 colonnes (gouttière spacing/lg) ; titre et rôles sur la première ligne, texte dessous.
+    <div className="flex w-full flex-col pt-xxl text-text-neutral-white [counter-reset:project-block]">
+      {/* Contexte : titre et rôles sur la première ligne, texte dessous. Desktop : même découpe que les blocs (deux moitiés
+          séparées par la place du trait vertical de 1 px et deux écarts spacing/lg), pour que la colonne de droite s'aligne
+          sur le bouton « précédente » de l'en-tête de phase et sur le texte de droite des blocs (demande de l'utilisateur).
           Mobile (comme Flash Invaders) : rôles tout en haut, puis titre et texte sur toute la largeur. */}
-      <div className="grid grid-cols-4 gap-lg px-md pb-lg project-desktop:px-lg">
-        <h2 className="type-h4 col-span-4 project-desktop:col-span-2">{t.contexte_titre}</h2>
-        <ul className="type-swiss-accentuation -order-1 col-span-4 flex flex-wrap items-center gap-lg project-desktop:order-none project-desktop:col-span-2 project-desktop:justify-end">
+      <div className="grid grid-cols-1 gap-lg px-md pb-lg project-desktop:grid-cols-[1fr_1px_1fr] project-desktop:px-lg">
+        <h2 className="type-h4 project-desktop:col-start-1">{t.contexte_titre}</h2>
+        <ul className="type-swiss-accentuation -order-1 flex flex-wrap items-center gap-lg project-desktop:order-none project-desktop:col-start-3 project-desktop:justify-end">
           {t.roles.map((role) => (
             <li key={role}>{role}</li>
           ))}
         </ul>
-        <div className="type-caption-regular col-span-4 flex flex-col gap-xs text-pretty project-desktop:col-span-2">
-          <p>{t.contexte_texte}</p>
-          <p>{t.contexte_intro}</p>
-          <ul className="list-inside list-disc">
-            {t.contexte_liste.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
+        {/* Comme graine (demande de l'utilisateur) : deux paragraphes body/regular côte à côte, une moitié chacun. */}
+        <p className="type-body-regular text-pretty project-desktop:col-start-1">
+          <Rich text={t.contexte_texte} />
+        </p>
+        <p className="type-body-regular text-pretty project-desktop:col-start-3">
+          <Rich text={t.contexte_intro} />
+        </p>
       </div>
       <Divider />
       <Phases
@@ -397,6 +415,7 @@ export function CMediaContent() {
             number: t.phase_1_numero,
             subtitle: t.phase_1_sous_titre,
             methode: t.phase_1_methode,
+            blocks: 2,
             content: <PhaseBlocks blocks={[<Entreprise key="e" />, <Equipe key="q" />]} />,
           },
           {
@@ -404,6 +423,7 @@ export function CMediaContent() {
             number: t.phase_2_numero,
             subtitle: t.phase_2_sous_titre,
             methode: t.phase_2_methode,
+            blocks: 3,
             content: projets,
           },
           {
@@ -411,6 +431,7 @@ export function CMediaContent() {
             number: t.phase_3_numero,
             subtitle: t.phase_3_sous_titre,
             methode: t.phase_3_methode,
+            blocks: 4,
             content: (
               <PhaseBlocks
                 blocks={[

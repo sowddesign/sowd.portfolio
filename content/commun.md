@@ -26,8 +26,9 @@ naviguer_demarche_ux: Démarche UX
 naviguer_projets: Projets
 naviguer_a_propos: À propos
 
-# Pages projet : fil d'Ariane au-dessus du titre, lien vers la liste des projets
-projet_fil_ariane: "Projet  /"
+# Pages projet : fil d'Ariane (lien vers la liste des projets, suivi de « / »), au-dessus du titre et dans la barre
+# qui reste en haut au défilement (avec le nom du projet)
+projet_fil_ariane_lien: Projets
 
 # Bloc « Me contacter » (menu et pied de page)
 # Le lien du mail et du téléphone suit le texte : modifier l'un modifie l'autre.

@@ -9,7 +9,19 @@ import { TextualButton } from "@/components/ui/TextualButton";
 import { useArrowKeys } from "@/components/ui/use-arrow-keys";
 import { projectQuery, useMediaQuery } from "@/components/ui/use-media-query";
 import type { IconName } from "@/components/ui/Icon";
+import { RichLines } from "@/components/ui/RichText";
 import { commun, flashInvaders as t } from "@/content/texts";
+import { parseLine } from "@/lib/markdown";
+import { BlockNumber, BlockTitle } from "./ProjectBlocks";
+
+function fail(message: string): never {
+  throw new Error(`content/projects/flashinvaders/page.md : ${message}`);
+}
+
+/* Texte avec mise en forme ([mot]{bright}…), comme dans FlashInvadersContent. */
+function Rich({ text }: { text: string }) {
+  return <RichLines lines={text.split("\n").map((line) => parseLine(line, fail))} size="body" background="dark" />;
+}
 
 /*
  * Phase « Définir » de la page d'essai FlashinvadersBis (Figma « body/projetDescription », fichier content, node 6422:4883),
@@ -49,11 +61,11 @@ function Bullets({ items }: { items: string[] }) {
   );
 }
 
-/** Libellé (body/accentuation) puis son contenu, écart spacing/sm. */
+/** Petit titre (headings/subheading, comme C-Média) puis son contenu, écart spacing/sm. */
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex min-w-0 flex-1 flex-col gap-sm">
-      <p className="type-body-accentuation">{label}</p>
+      <p className="type-subheading">{label}</p>
       {children}
     </div>
   );
@@ -142,10 +154,10 @@ export function Persona() {
   ));
 
   const infosList = (
-    <dl className="flex min-w-0 flex-1 flex-col gap-(--project-flash-persona-info-gap)">
+    <dl className="grid min-w-0 flex-1 grid-cols-[auto_1fr] content-start items-center gap-x-(--project-flash-persona-label-gap) gap-y-(--project-flash-persona-info-gap)">
       {infos.map(([label, valeur]) => (
-        <div key={label} className="flex items-center">
-          <dt className="type-body-italic w-(--project-flash-persona-label-width) shrink-0">{label}</dt>
+        <div key={label} className="contents">
+          <dt className="type-body-italic whitespace-nowrap">{label}</dt>
           <dd className="type-body-regular">{valeur}</dd>
         </div>
       ))}
@@ -211,7 +223,7 @@ export function Persona() {
        citation, puis lignes à ouvrir (Plus / X comme les phases) : biographie, attentes, frustrations, déplacement et GPS
        (l'un sous l'autre, demande de l'utilisateur). */
     const rows: [string, ReactNode][] = [
-      [t.persona_biographie_label, <p key="b" className="type-body-regular text-pretty">{fiche.biographie}</p>],
+      [t.persona_biographie_label, <p key="b" className="type-body-regular text-pretty"><Rich text={fiche.biographie} /></p>],
       [t.persona_attentes_label, <Bullets key="a" items={liste("attentes")} />],
       [t.persona_frustrations_label, <Bullets key="f" items={liste("frustrations")} />],
       [
@@ -230,7 +242,10 @@ export function Persona() {
     return (
       <div className="flex w-full flex-col gap-lg pt-lg">
         <div className="flex flex-col gap-sm">
-          <h3 className="type-h4">{t.persona_titre}</h3>
+          <div className="flex items-center gap-sm">
+            <BlockNumber />
+            <h3 className="type-h4 min-w-0 flex-1">{t.persona_titre}</h3>
+          </div>
           <div className="flex w-full gap-sm">{buttons}</div>
         </div>
         <Divider />
@@ -247,10 +262,13 @@ export function Persona() {
   }
 
   return (
-    <div className="flex w-full flex-col gap-lg py-lg">
+    <div className="flex w-full flex-col gap-lg py-xl project-desktop:py-xxl">
       {/* Titre (headings/H4) à gauche, boutons à droite (moitié chacun, écart spacing/xs). */}
       <div className="flex w-full items-end gap-xs">
-        <h3 className="type-h4 min-w-0 flex-1">{t.persona_titre}</h3>
+        <div className="flex min-w-0 flex-1 items-center gap-sm">
+          <BlockNumber />
+          <h3 className="type-h4 min-w-0 flex-1">{t.persona_titre}</h3>
+        </div>
         <div className="flex min-w-0 flex-1 items-end gap-sm px-lg">{buttons}</div>
       </div>
       <Divider />
@@ -259,7 +277,7 @@ export function Persona() {
         <div className="flex min-w-0 flex-1 flex-col gap-lg">
           {identite}
           <Divider />
-          <p className="type-body-regular text-pretty">{fiche.biographie}</p>
+          <p className="type-body-regular text-pretty"><Rich text={fiche.biographie} /></p>
         </div>
         <Divider vertical />
         {/* Colonne droite : attentes, frustrations, déplacement et GPS. */}
@@ -436,11 +454,9 @@ function UserJourneyMobile({ data }: { data: JourneyData }) {
   const number = (i: number) => String(i + 1).padStart(2, "0");
 
   return (
-    <div className="flex w-full flex-col gap-lg py-lg">
-      <div className="flex flex-col gap-xs">
-        <h3 className="type-subheading">{data.titre}</h3>
-        <p className="type-caption-small-italic">{data.sousTitre}</p>
-      </div>
+    <div className="flex w-full flex-col gap-lg py-xl project-desktop:py-xxl">
+      {/* Titre de bloc numéroté, comme les autres blocs (le user journey est un bloc, demande de l'utilisateur). */}
+      <BlockTitle title={data.titre} subtitle={data.sousTitre} />
       <div className="relative h-(--project-flash-journey-curve-height-mobile)">
         <svg aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible">
           <polyline
@@ -524,6 +540,11 @@ function UserJourneyDesktop({ data }: { data: JourneyData }) {
   const [revealed, setRevealed] = useState(1);
   /** Distance du défilement horizontal (largeur de la grille moins la place visible). */
   const [distance, setDistance] = useState(0);
+  /** Largeur de la place visible. */
+  const [width, setWidth] = useState(0);
+  /** Traversée de la moitié gauche (grille immobile) : seulement la première fois. */
+  const introRef = useRef(true);
+  const [introDone, setIntroDone] = useState(false);
   /** Centres des émotions (px, dans la rangée des émotions). */
   const [points, setPoints] = useState<{ x: number; y: number }[]>([]);
 
@@ -535,6 +556,7 @@ function UserJourneyDesktop({ data }: { data: JourneyData }) {
     if (!f || !g || !e) return;
     const measure = () => {
       setDistance(Math.max(0, g.scrollWidth - f.clientWidth));
+      setWidth(f.clientWidth);
       const titles = g.querySelectorAll<HTMLElement>("[data-step-title]");
       setPoints(
         etapes.map((etape, i) => {
@@ -566,18 +588,34 @@ function UserJourneyDesktop({ data }: { data: JourneyData }) {
       raf = 0;
       const top = parseFloat(getComputedStyle(f).top) || 0;
       const rect = tr.getBoundingClientRect();
-      // Pause (--project-flash-journey-pause) : le bloc reste immobile avant de glisser.
+      // Pause (--project-flash-journey-pause-start) : le bloc reste immobile avant de glisser.
       const pause = (pauseRef.current?.offsetHeight ?? 0);
-      const progress = distance > 0 ? Math.min(1, Math.max(0, (top - rect.top - pause) / distance)) : 0;
-      g.style.translate = `${-progress * distance}px 0`;
+      const scrolled = Math.max(0, top - rect.top - pause);
+      // Première fois seulement : le repère traverse la moitié gauche de la place visible, grille immobile (1 px de
+      // défilement = 1 px). Ensuite, la grille glisse et le repère va du milieu au bord droit : la dernière étape
+      // apparaît quand la grille s'arrête, puis la pause et la page reprend (demande de l'utilisateur).
+      const intro = introRef.current ? width / 2 : 0;
+      const slide = Math.min(distance, Math.max(0, scrolled - intro));
+      g.style.translate = `${-slide}px 0`;
+      const cursor =
+        scrolled < intro
+          ? scrolled
+          : width / 2 + (distance > 0 ? (slide / distance) * (g.scrollWidth - width / 2) : g.scrollWidth);
+      // Intro passée : elle est retirée du parcours et la page remonte d'autant (rien ne bouge à l'écran). Au retour,
+      // l'étape 1 revenue à gauche, il ne reste que la pause avant que la page reprenne.
+      if (introRef.current && width > 0 && rect.top <= top && scrolled >= intro) {
+        introRef.current = false;
+        setIntroDone(true);
+        // Instantané : le défilement fluide de <html> ferait glisser la grille d'un coup puis revenir.
+        window.scrollBy({ top: -intro, behavior: "instant" });
+      }
       if (reduce.matches) {
         setRevealed(etapes.length);
         return;
       }
       // Rien n'apparaît avant que le bloc arrive sous les en-têtes.
       if (rect.top > top) return;
-      // Repère qui traverse la place visible de gauche à droite : une étape apparaît quand il atteint son bord gauche.
-      const cursor = progress * g.scrollWidth;
+      // Une étape apparaît quand le repère atteint son bord gauche.
       const titles = g.querySelectorAll<HTMLElement>("[data-step-title]");
       let count = 0;
       titles.forEach((el) => {
@@ -598,7 +636,7 @@ function UserJourneyDesktop({ data }: { data: JourneyData }) {
       window.removeEventListener("resize", request);
       reduce.removeEventListener("change", request);
     };
-  }, [distance, etapes]);
+  }, [distance, width, etapes]);
 
   const lastShown = points[revealed - 1];
   const path = points.map((p, i) => `${i ? "L" : "M"}${p.x} ${p.y}`).join(" ");
@@ -606,17 +644,14 @@ function UserJourneyDesktop({ data }: { data: JourneyData }) {
   return (
     <div className="flex w-full flex-col">
       {/* Le bloc (titre compris, demande de l'utilisateur) reste fixé sous les en-têtes (la page ne monte plus) le temps de
-          parcourir la distance horizontale : parcours vertical = hauteur du bloc + pause + distance (1 px de défilement =
-          1 px d'avance après la pause), réservé par des espaces sous le bloc. Marges et écart spacing/lg (Figma). */}
+          parcourir la grille : parcours vertical = hauteur du bloc + pauses + distance (+ moitié de la largeur visible la
+          première fois), réservé par des espaces sous le bloc. Marges et écart spacing/lg (Figma). */}
       <div ref={track} className="relative">
         <div
           ref={frame}
           className="sticky top-(--project-flash-journey-top) flex h-(--project-flash-journey-height) flex-col gap-lg overflow-hidden py-lg"
         >
-          <div className="flex flex-col gap-xs">
-            <h3 className="type-subheading">{data.titre}</h3>
-            <p className="type-caption-small-italic">{data.sousTitre}</p>
-          </div>
+          <BlockTitle title={data.titre} subtitle={data.sousTitre} />
           <div
             ref={grid}
             style={{
@@ -673,8 +708,8 @@ function UserJourneyDesktop({ data }: { data: JourneyData }) {
             </div>
           </div>
         </div>
-        <div aria-hidden ref={pauseRef} className="h-(--project-flash-journey-pause)" />
-        <div aria-hidden style={{ height: distance }} />
+        <div aria-hidden ref={pauseRef} className="h-(--project-flash-journey-pause-start)" />
+        <div aria-hidden style={{ height: distance + (introDone ? 0 : width / 2) }} />
         {/* Même pause à la fin, avant que la page reprenne (choix de l'utilisateur). */}
         <div aria-hidden className="h-(--project-flash-journey-pause)" />
       </div>

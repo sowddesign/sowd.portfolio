@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useMemo, useState, type ReactNode } from "react";
+import { Icon } from "@/components/ui/Icon";
 import { PhotosViewer } from "@/components/ui/PhotosViewer";
 import { RichLines } from "@/components/ui/RichText";
 import { TextualButton } from "@/components/ui/TextualButton";
@@ -18,8 +19,9 @@ import { Block, BlockTitle, Media } from "./ProjectBlocks";
  *     des photos de l'À propos), en boucle sur les écrans de tous les onglets à la suite : après le dernier écran d'un
  *     onglet vient le suivant, et le bouton actif change ; passage automatique à l'écran suivant après
  *     --project-graine-benchmark-interval (valeur d'essai) ;
- *   - le nom de l'onglet actif passe en text/brand/bright dans le texte, les autres en blanc ; en mobile, tous en blanc
- *     (le texte n'est pas à côté du carrousel, demande de l'utilisateur).
+ *   - dans le texte, le nom de chaque onglet est un petit titre cliquable (headings/subheading, blanc) qui fait la même
+ *     chose que son bouton ; l'onglet actif a une flèche ArrowRight avant son nom, qui se décale, en desktop seulement (en mobile,
+ *     le texte n'est pas à côté du carrousel, demande de l'utilisateur).
  */
 
 const IMG = "/projects/graine";
@@ -108,13 +110,25 @@ function TabbedScreens({
           {tabs.map((tab, i) => (
             <div key={tab.nom} className="flex flex-col gap-sm">
               <div className="flex flex-col gap-xxs text-pretty">
-                <p
-                  className={`type-body-accentuation transition-colors duration-(--motion-duration-fast) ease-(--motion-ease-out) motion-reduce:transition-none ${
-                    active === i ? "text-text-neutral-white project-desktop:text-text-brand-bright" : "text-text-neutral-white"
-                  }`}
+                {/* Petit titre cliquable (headings/subheading, blanc) : montre ses écrans dans le carrousel. Onglet actif, en
+                    desktop (en mobile le carrousel n'est pas à côté) : flèche ArrowRight (--icon-md) avant le titre, qui se
+                    décale d'autant (écart spacing/sm), en --motion-duration-fast / --motion-ease-out (demandes de l'utilisateur). */}
+                <button
+                  type="button"
+                  aria-pressed={active === i}
+                  onClick={() => select(i)}
+                  className="type-subheading flex w-full cursor-pointer items-center text-start text-text-neutral-white"
                 >
-                  {tab.nom} :
-                </p>
+                  <span
+                    aria-hidden
+                    className={`hidden shrink-0 overflow-hidden transition-[width,margin] duration-(--motion-duration-fast) ease-(--motion-ease-out) motion-reduce:transition-none project-desktop:block ${
+                      active === i ? "w-(--icon-md) me-sm" : "w-0 me-0"
+                    }`}
+                  >
+                    <Icon name="ArrowRight" size="var(--icon-md)" className="block" />
+                  </span>
+                  <span className="min-w-0">{tab.nom}</span>
+                </button>
                 {tab.legende && <p className="type-caption-italic">{tab.legende}</p>}
               </div>
               {tab.body}
@@ -124,9 +138,9 @@ function TabbedScreens({
       }
       media={
         <Media>
-          {/* Figma : boutons (écart spacing/sm) puis carrousel, écart spacing/sm ; sans marges sur les côtés (demande de
-              l'utilisateur). Mobile (choix validé par l'utilisateur) : les boutons se partagent la largeur. */}
-          <div className="flex size-full flex-col gap-sm">
+          {/* Figma : boutons (écart spacing/sm) puis carrousel, écart spacing/lg (24, demande de l'utilisateur) ; sans marges
+              sur les côtés (demande de l'utilisateur). Mobile (choix validé par l'utilisateur) : les boutons se partagent la largeur. */}
+          <div className="flex size-full flex-col gap-lg">
             <div className="flex items-end gap-sm">
               {tabs.map((tab, i) => (
                 <div key={tab.nom} className="min-w-0 flex-1 project-desktop:w-(--p-number-120) project-desktop:flex-none project-desktop:shrink-0">
@@ -192,6 +206,7 @@ export function GraineBenchmark() {
     <TabbedScreens
       mediaFirst
       title={t.benchmark_titre}
+      intro={t.benchmark_intro}
       description={t.benchmark_ecran_description}
       labels={{
         previous: t.benchmark_ecran_precedent,

@@ -45,6 +45,11 @@ export type NavSideTilesProps = {
   mobile?: boolean;
   /** Contenu ouvert sous la tuile sélectionnée. */
   panel?: ReactNode;
+  /** Mobile, plusieurs pages ouvertes à la fois (methodeContainer) : contenu ouvert sous chaque tuile listée,
+      tuiles listées affichées sélectionnées ; remplace selected / panel pour l'affichage. Toucher une tuile appelle
+      onTileToggle (au lieu de onSelectedChange). */
+  panels?: Partial<Record<number, ReactNode>>;
+  onTileToggle?: (index: number) => void;
   /** Hauteur CSS où la tuile sélectionnée reste collée pendant que son contenu ouvert défile. */
   stickyTop?: string;
   /** Largeur (px) de la copie de mesure, quand elle diffère de la largeur affichée. */
@@ -63,6 +68,8 @@ export function NavSideTiles({
   frame,
   mobile = false,
   panel,
+  panels,
+  onTileToggle,
   measureWidth,
   measureSteps,
   onLayoutChange,
@@ -120,10 +127,12 @@ export function NavSideTiles({
 
   /* Chaque tuile dans son bloc (structure stable : la tuile reste montée quand elle est sélectionnée). */
   const tiles = steps.map((step, i) => {
-    const open = selected === i && Boolean(panel);
+    const isSelected = panels ? i in panels : selected === i;
+    const content = panels ? panels[i] : selected === i ? panel : null;
+    const open = isSelected && Boolean(content);
     const sticky = open && stickyTop !== undefined;
     return (
-      <div key={i} data-selected-tile={selected === i || undefined} className="flex flex-col">
+      <div key={i} data-selected-tile={selected === i || undefined} data-nav-tile={i} className="flex flex-col">
         <div style={sticky ? { top: stickyTop } : undefined} className={sticky ? "sticky z-1" : ""}>
           <NavSideTile
             {...step}
@@ -132,12 +141,12 @@ export function NavSideTiles({
             short={short}
             wrap={base === "mobile" && overflow}
             numberWidth={numberWidth}
-            selected={selected === i}
-            onToggle={() => onSelectedChange(selected === i ? null : i)}
+            selected={isSelected}
+            onToggle={() => (onTileToggle ? onTileToggle(i) : onSelectedChange(selected === i ? null : i))}
             onCompleted={() => setCompletions((count) => count + 1)}
           />
         </div>
-        {open && panel}
+        {open && content}
       </div>
     );
   });

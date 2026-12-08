@@ -1,10 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { CoverImage } from "../CoverImage";
 import { useRef } from "react";
-import { buttonTones, colorTransition } from "../button-tones";
-import { Icon } from "../Icon";
+import { HyperLink } from "../HyperLink";
 import { commun } from "@/content/texts";
 import { PageHead } from "../PageHead";
 import { ProgressBar } from "../ProgressBar";
@@ -23,10 +21,8 @@ import { useVisualsLoading } from "../SiteIntro";
  * Tags : retour à la ligne en mobile (Figma) ; en tablette et desktop, une ligne en Figma,
  * avec retour à la ligne s'ils dépassent (choix de l'utilisateur).
  * Écart entre tags et entre lignes : spacing/md en mobile, spacing/lg ensuite (choix de l'utilisateur).
- * detailsHref : le petit texte devient un lien (fil d'Ariane « Projet / » des pages projet, choix de l'utilisateur),
- * couleurs du textualButton tertiary white (survol, appui), sans texte au curseur (choix de l'utilisateur).
- * Au survol (et au focus clavier), flèche ArrowLeft --icon-sm (taille du texte) à gauche, qui décale le texte
- * (écart spacing/xxs, sans animation) : choix de l'utilisateur.
+ * detailsHref : le petit texte devient un lien suivi de « / » (fil d'Ariane « Projets/ » des pages projet), au style
+ * de la barre de fil d'Ariane (HyperLink, captionSwiss/regular) : demande de l'utilisateur.
  *
  * Chargement (demandes de l'utilisateur, comme photosContainer de la page Contact) : la photo ne retient pas la page
  * (data-intro-defer). Elle reste masquée sur le fond de la page jusqu'à son chargement ; au-delà de
@@ -56,15 +52,13 @@ export function HeadPageContainer({ title, details, detailsHref, image, imageFoc
   const { state, progress } = useVisualsLoading(visual);
   const detailsNode =
     details && detailsHref ? (
-      <Link
-        href={detailsHref}
-        className={`group inline-flex items-center ${colorTransition} ${buttonTones.tertiary.white.root}`}
-      >
-        <span aria-hidden className="mr-xxs hidden group-hover:flex group-focus-visible:flex">
-          <Icon name="ArrowLeft" size="var(--icon-sm)" className={`${colorTransition} ${buttonTones.tertiary.white.icon}`} />
-        </span>
-        {details}
-      </Link>
+      // Repère de l'en-tête qui se tasse en fil d'Ariane (pages projet, ProjectBreadcrumb) : ce texte s'y déplace.
+      <span data-breadcrumb-details className="inline-block">
+        <HyperLink href={detailsHref} background="dark" className="type-swiss-regular!">
+          {details}
+        </HyperLink>
+        /
+      </span>
     ) : (
       details
     );
@@ -83,7 +77,7 @@ export function HeadPageContainer({ title, details, detailsHref, image, imageFoc
         />
 
         {/* dividerBar : horizontal sous la photo en mobile, vertical entre les deux moitiés ensuite. */}
-        <span aria-hidden className="order-2 w-full shrink-0 border-t border-shape-neutral-white tablet:h-auto tablet:w-auto tablet:border-t-0 tablet:border-l" />
+        <span aria-hidden data-head-divider className="order-2 w-full shrink-0 border-t border-shape-neutral-white tablet:h-auto tablet:w-auto tablet:border-t-0 tablet:border-l" />
 
         {/* Navigation Image — hauteur fixe de 144px en mobile (valeur Figma validée), hauteur du pageHead ensuite. */}
         <div

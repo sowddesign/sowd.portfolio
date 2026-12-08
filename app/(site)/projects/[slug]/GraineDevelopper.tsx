@@ -76,10 +76,10 @@ export function ImagesCarousel({
 type Page = (typeof t.arborescence_pages)[number];
 type Groupe = "entete" | "navigation";
 
-/** Couleurs par groupe (Figma) : en-tête sur shape/brand/bright (textes et traits noirs), barre de navigation sur
-    shape/brand/somber (textes et traits blancs). */
+/** Couleurs par groupe : en-tête sur shape/brand/whitish (essai demandé par l'utilisateur, à la place de
+    shape/brand/bright ; textes et traits noirs), barre de navigation sur shape/brand/somber (Figma ; textes et traits blancs). */
 const GROUPE: Record<Groupe, { box: string; line: string; button: "black" | "white" }> = {
-  entete: { box: "bg-shape-brand-bright text-text-neutral-black", line: "border-shape-neutral-black", button: "black" },
+  entete: { box: "bg-shape-brand-whitish text-text-neutral-black", line: "border-shape-neutral-black", button: "black" },
   navigation: { box: "bg-shape-brand-somber text-text-neutral-white", line: "border-shape-neutral-white", button: "white" },
 };
 

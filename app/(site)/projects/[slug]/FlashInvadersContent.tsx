@@ -52,7 +52,7 @@ function Entretiens() {
         <>
           <BlockTitle title={t.entretiens_titre} subtitle={t.entretiens_sous_titre} />
           <Field label={t.entretiens_duree_label}>
-            <p className="type-body-regular">{t.entretiens_duree}</p>
+            <p className="type-body-regular"><Rich text={t.entretiens_duree} /></p>
           </Field>
           <Field label={t.objectif}>
             <p className="type-body-regular text-pretty">
@@ -63,25 +63,31 @@ function Entretiens() {
             <Bullets items={t.entretiens_criteres} />
           </Field>
           <Divider />
-          {/* Questions : une rangée par question (question | objectif, moitié chacun, écart spacing/sm).
-              Mobile : objectif sous la question, écart spacing/xs (choix de l'utilisateur). */}
+          {/* Questions, à la verticale sur tous les formats (demande de l'utilisateur) : question entre guillemets
+              (à la place du numéro), objectif dessous (écart spacing/xs), trait pleine largeur entre deux questions
+              (écart spacing/lg, comme les autres traits de la colonne). */}
           <div className="flex flex-col gap-sm">
-            <p className="type-body-accentuation">{t.entretiens_questions_label}</p>
-            {t.entretiens_questions.map(({ question, objectif }, i) => (
-              <div key={question} className="flex w-full flex-col gap-xs project-desktop:flex-row project-desktop:gap-sm">
-                <ol start={i + 1} className="type-body-regular min-w-0 flex-1 list-decimal ps-lg text-pretty">
-                  <li>{question}</li>
-                </ol>
-                <p className="type-body-italic min-w-0 flex-1 text-pretty">
-                  <span className="text-text-brand-bright">{t.objectif}&nbsp;:</span> <Rich text={objectif} />
-                </p>
-              </div>
-            ))}
+            <p className="type-subheading">{t.entretiens_questions_label}</p>
+            <ul className="flex flex-col gap-lg">
+              {t.entretiens_questions.map(({ question, objectif }, i) => (
+                <li key={question} className="flex flex-col gap-lg">
+                  {i > 0 && <Divider />}
+                  <div className="flex flex-col gap-xs">
+                    <p className="type-body-regular text-pretty">«&nbsp;{question}&nbsp;»</p>
+                    <p className="type-body-italic text-pretty">
+                      <span className="text-text-brand-bright [font-weight:var(--typography-weight-paragraph-accentuation)]">{t.objectif}</span>&nbsp;: <Rich text={objectif} />
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </>
       }
       media={
-        <ScrollZoom>
+        // Desktop : l'image tient dans la place visible sous les en-têtes, spacing/lg en haut et en bas (demande de
+        // l'utilisateur) : largeur bornée à cette hauteur × proportions du cadre.
+        <ScrollZoom className="project-desktop:max-w-[calc(var(--project-flash-visible-height)*var(--project-flash-entretiens-ratio))]">
           {/* Figma : image « Crop » dans un cadre 671,5 × 563. */}
           <ProjectImage
             src={`${IMG}/entretiens.webp`}
@@ -159,11 +165,16 @@ function Observation() {
         <>
           <BlockTitle title={t.observation_titre} />
           <Field label={t.observation_deroule_label}>
-            <Bullets items={t.observation_deroule} />
-          </Field>
-          <Divider />
-          <Field label={t.observation_bonus_label} labelClassName="text-text-brand-bright">
-            <p className="type-body-italic text-pretty">{t.observation_bonus}</p>
+            {/* Bonus au style d'« Objectif : » (Entretiens), même écart spacing/xs sous le texte qu'il complète. */}
+            <div className="flex flex-col gap-xs">
+              <Bullets items={t.observation_deroule} />
+              <p className="type-body-italic text-pretty">
+                <span className="text-text-brand-bright [font-weight:var(--typography-weight-paragraph-accentuation)]">
+                  {t.observation_bonus_label}
+                </span>
+                &nbsp;: <Rich text={t.observation_bonus} />
+              </p>
+            </div>
           </Field>
         </>
       }
@@ -193,17 +204,17 @@ function Questionnaire() {
         <>
           <BlockTitle title={t.questionnaire_titre} />
           <Field label={t.questionnaire_deroule_label}>
-            <p className="type-body-regular text-pretty">{t.questionnaire_deroule}</p>
+            <Bullets items={t.questionnaire_deroule} />
           </Field>
           <Divider />
           {/* Résultats : grille de 2 colonnes (gouttière spacing/lg, rangées spacing/sm) ; chiffre extra/datavizHugeNumber,
-              légende captionText/regular, écart spacing/sm. */}
+              légende body/regular (demande de l'utilisateur), écart spacing/sm. */}
           <div className="grid grid-cols-2 gap-x-lg gap-y-sm">
-            <p className="type-body-accentuation col-span-2">{t.questionnaire_resultats_label}</p>
+            <p className="type-subheading col-span-2">{t.questionnaire_resultats_label}</p>
             {t.questionnaire_resultats.map(({ chiffre, legende }) => (
               <div key={legende} className="flex flex-col gap-sm">
                 <p className="type-extra-dataviz">{chiffre}</p>
-                <p className="type-caption-regular text-pretty">{legende}</p>
+                <p className="type-body-regular text-pretty">{legende}</p>
               </div>
             ))}
           </div>
@@ -265,15 +276,17 @@ function colorOf(page: string) {
     sur toute la largeur (Figma : grille de 2 colonnes, écart spacing/lg). */
 function Arborescence() {
   return (
-    <div className="flex w-full flex-col gap-lg py-lg">
-      <BlockTitle title={t.arborescence_titre} />
-      <Divider />
+    <div className="flex w-full flex-col gap-lg py-xl project-desktop:py-xxl">
+      {/* Titre et sous-titre comme le user journey (demande de l'utilisateur). */}
+      <BlockTitle title={t.arborescence_titre} subtitle={t.arborescence_sous_titre} />
       <div className="grid w-full grid-cols-1 gap-lg project-desktop:grid-cols-2">
-        <Field label={t.arborescence_audit_label}>
-          <p className="type-body-regular text-pretty">{t.arborescence_audit}</p>
-        </Field>
         {/* Mobile (proposition B choisie par l'utilisateur) : post-it regroupés par page, dans l'ordre du tableau
             (rangée puis colonne), chaque page dans une ligne à ouvrir. */}
+        {/* Mobile : note de la légende avant la liste des pages, en body/regular et terminée par « : » (demande de
+            l'utilisateur). */}
+        <p className="type-body-regular text-pretty project-desktop:hidden">
+          {t.arborescence_legende_note.replace(/\s*\.?$/, " :")}
+        </p>
         <ArborescenceMobile
           className="project-desktop:hidden"
           groups={t.arborescence_legende.map(({ page, nom }) => ({
@@ -362,13 +375,19 @@ function DesignSystem() {
         <>
           <BlockTitle title={t.design_system_titre} subtitle={t.design_system_sous_titre} />
           <Field label={t.design_system_label}>
-            <p className="type-body-regular text-pretty">{t.design_system_texte}</p>
+            <p className="type-body-regular text-pretty">
+              <Rich text={t.design_system_texte} />
+            </p>
           </Field>
           <Field label={t.design_system_univers_label}>
-            <p className="type-body-regular text-pretty">{t.design_system_univers}</p>
+            <p className="type-body-regular text-pretty">
+              <Rich text={t.design_system_univers} />
+            </p>
           </Field>
           <Field label={t.design_system_composants_label}>
-            <p className="type-body-regular text-pretty">{t.design_system_composants}</p>
+            <p className="type-body-regular text-pretty">
+              <Rich text={t.design_system_composants} />
+            </p>
           </Field>
         </>
       }
@@ -389,7 +408,9 @@ function Prototype() {
         <>
           <BlockTitle title={t.prototype_titre} subtitle={t.prototype_sous_titre} />
           <Field label={t.prototype_deroule_label}>
-            <p className="type-body-regular text-pretty">{t.prototype_deroule}</p>
+            <p className="type-body-regular text-pretty">
+              <Rich text={t.prototype_deroule} />
+            </p>
           </Field>
         </>
       }
@@ -420,7 +441,9 @@ function Presentation() {
         <>
           <BlockTitle title={t.presentation_titre} />
           <Field label={t.presentation_label}>
-            <p className="type-body-regular text-pretty">{t.presentation_texte}</p>
+            <p className="type-body-regular text-pretty">
+              <Rich text={t.presentation_texte} />
+            </p>
           </Field>
         </>
       }
@@ -444,23 +467,27 @@ function Presentation() {
 export function FlashInvadersContent() {
   const blocks = [<Entretiens key="e" />, <Audit key="a" />, <Benchmark key="b" />, <Observation key="o" />, <Questionnaire key="q" />];
   return (
-    <div className="flex w-full flex-col pt-xxl text-text-neutral-white">
-      {/* Contexte : grille de 4 colonnes (gouttière spacing/lg) ; titre et rôles sur la première ligne, texte dessous. */}
-      {/* Mobile (demande de l'utilisateur) : rôles tout en haut, puis titre et texte sur toute la largeur. */}
-      <div className="grid grid-cols-4 gap-lg px-md pb-lg project-desktop:px-lg">
-        <h2 className="type-h4 col-span-4 project-desktop:col-span-2">{t.contexte_titre}</h2>
-        <ul className="type-swiss-accentuation -order-1 col-span-4 flex items-center gap-lg project-desktop:order-none project-desktop:col-span-2 project-desktop:justify-end">
+    <div className="flex w-full flex-col pt-xxl text-text-neutral-white [counter-reset:project-block]">
+      {/* Contexte : titre et rôles sur la première ligne, texte dessous. Desktop : même découpe que les blocs (deux moitiés
+          séparées par la place du trait vertical de 1 px et deux écarts spacing/lg), alignée sur le bouton « précédente » et
+          le texte de droite des blocs (demande de l'utilisateur). Mobile : rôles tout en haut. */}
+      <div className="grid grid-cols-1 gap-lg px-md pb-lg project-desktop:grid-cols-[1fr_1px_1fr] project-desktop:px-lg">
+        <h2 className="type-h4 project-desktop:col-start-1">{t.contexte_titre}</h2>
+        <ul className="type-swiss-accentuation -order-1 flex flex-wrap items-center gap-lg project-desktop:order-none project-desktop:col-start-3 project-desktop:justify-end">
           {t.roles.map((role) => (
             <li key={role}>{role}</li>
           ))}
         </ul>
-        <div className="type-caption-regular col-span-4 flex flex-col text-pretty project-desktop:col-span-2">
-          {t.contexte_paragraphes.map((paragraph) => (
-            <p key={paragraph}>
-              <Rich text={paragraph} />
-            </p>
-          ))}
-        </div>
+        {/* Comme graine (demande de l'utilisateur) : deux paragraphes body/regular côte à côte, une moitié chacun. */}
+        {t.contexte_paragraphes.map((paragraph, i) => (
+          <p key={paragraph} className={`type-body-regular text-pretty ${i === 0 ? "project-desktop:col-start-1" : "project-desktop:col-start-3"}`}>
+            <Rich text={paragraph} />
+          </p>
+        ))}
+        {/* Note sur les « joueurs », en italique sous « C'est un projet scolaire… » (demande de l'utilisateur). */}
+        <p className="type-body-italic text-pretty project-desktop:col-start-3">
+          <Rich text={t.contexte_note} />
+        </p>
       </div>
       <Divider />
       {/* Figma : spacing/xxl avant l'en-tête de phase, bloqué en haut de l'écran avec son trait (demande de l'utilisateur) ;
@@ -472,6 +499,7 @@ export function FlashInvadersContent() {
             number: t.phase_1_numero,
             subtitle: t.phase_1_sous_titre,
             methode: "decouvrir",
+            blocks: 5,
             content: (
               <>
                 <div className="flex w-full flex-col px-md project-desktop:px-lg">
@@ -491,6 +519,7 @@ export function FlashInvadersContent() {
             number: t.phase_2_numero,
             subtitle: t.phase_2_sous_titre,
             methode: "definir",
+            blocks: 2,
             content: (
               <>
                 <div className="flex w-full flex-col px-md project-desktop:px-lg">
@@ -507,6 +536,7 @@ export function FlashInvadersContent() {
             number: t.phase_3_numero,
             subtitle: t.phase_3_sous_titre,
             methode: "developper",
+            blocks: 3,
             content: <PhaseBlocks blocks={[<Arborescence key="a" />, <Wireframe key="w" />, <DesignSystem key="d" />]} />,
           },
           {
@@ -515,6 +545,7 @@ export function FlashInvadersContent() {
             number: t.phase_4_numero,
             subtitle: t.phase_4_sous_titre,
             methode: "livrer",
+            blocks: 2,
             content: <PhaseBlocks blocks={[<Prototype key="p" />, <Presentation key="s" />]} />,
           },
         ]}
