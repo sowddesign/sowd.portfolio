@@ -213,12 +213,13 @@ export function GrainePersona() {
 
   return (
     <div className="flex w-full flex-col gap-lg py-xl project-desktop:py-xxl">
-      <div className="flex w-full items-end gap-xs">
+      {/* Boutons alignés sur « précédente » de l'en-tête de phase, comme Flash Invaders (demande de l'utilisateur). */}
+      <div className="grid w-full grid-cols-2 items-end">
         <div className="flex min-w-0 flex-1 items-center gap-sm">
           <BlockNumber />
           <h3 className="type-h4 min-w-0 flex-1">{t.persona_titre}</h3>
         </div>
-        <div className="flex min-w-0 flex-1 items-end gap-sm px-lg">{buttons}</div>
+        <div className="flex min-w-0 items-end gap-sm px-lg">{buttons}</div>
       </div>
       <Divider />
       <div className="flex w-full items-start gap-lg">
@@ -269,6 +270,7 @@ const graineJourney: JourneyData = {
   voirEtape: t.user_journey_voir_etape,
   precedente: t.user_journey_precedente,
   suivante: t.user_journey_suivante,
+  vues: [t.user_journey_vue_normale, t.user_journey_vue_3, t.user_journey_vue_2],
   etapes: t.user_journey_etapes,
   etape: { tone: "bg-shape-brand-whitish text-text-neutral-black", label: t.user_journey_etape_label, order: 0 },
   rows: [

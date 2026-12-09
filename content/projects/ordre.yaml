@@ -6,8 +6,8 @@
 # avec le bouton « Bientôt disponible » (désactivé), elle n'est pas cliquable et sa page est introuvable.
 # Les lignes commençant par « # » sont des commentaires.
 
-- c-media
 - graine
+- c-media
 - flashinvaders
 - portfolio: off
 - souffle: off

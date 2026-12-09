@@ -7,7 +7,7 @@
 titre: Contact
 
 # Texte au-dessus de l'écran du visuel de photos (doubles espaces conservés)
-photos_texte: "Quelques  photos  pour  que  tu  voies  qui  lira  ton  message. :)"
+photos_texte: "Quelques  photos  pour  que  tu  voies  qui  lira  ton  message :)"
 
 # Formulaire « me contacter » : petit texte au-dessus du titre (doubles espaces conservés), puis titre
 formulaire_details: "Si  tu  souhaites"
@@ -46,7 +46,7 @@ champs:
     type: texte
     autocompletion: family-name
   - titre: Adresse e-mail
-    details: Si tu souhaites que je te recontacte par mail.
+    details: Si tu souhaites que je te recontacte par e-mail.
     obligatoire: au moins un
     icone: At
     type: email

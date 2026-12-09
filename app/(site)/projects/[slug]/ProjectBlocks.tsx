@@ -31,16 +31,30 @@ export function BlockNumber() {
 /** Titre de bloc numéroté « 01 | titre » (headings/H4), puis sous-titre facultatif (captionText/small/italic) sous la
     rangée, écart spacing/xs ; suivi d'un trait sur toute la largeur (demande de l'utilisateur, Figma 6468:9021), placé
     dans la colonne du bloc (écart spacing/lg de part et d'autre). */
-export function BlockTitle({ title, subtitle }: { title: string; subtitle?: string }) {
+/** actions : boutons à droite du titre, placés comme ceux du persona : deux moitiés exactes, boutons alignés sur
+    « précédente » de l'en-tête de phase (moitié de l'écran + spacing/lg, demande de l'utilisateur). */
+export function BlockTitle({ title, subtitle, actions }: { title: string; subtitle?: string; actions?: ReactNode }) {
+  const heading = (
+    /* Pas de flex-1 : dans une colonne de texte plus basse que le média voisin, le titre s'étirerait sur toute la
+       hauteur et pousserait la suite en bas. */
+    <div className="flex min-w-0 flex-col gap-xs">
+      <div className="flex items-center gap-sm">
+        <BlockNumber />
+        <h3 className="type-h4 min-w-0 flex-1">{title}</h3>
+      </div>
+      {subtitle && <p className="type-caption-small-italic">{subtitle}</p>}
+    </div>
+  );
   return (
     <>
-      <div className="flex flex-col gap-xs">
-        <div className="flex items-center gap-sm">
-          <BlockNumber />
-          <h3 className="type-h4 min-w-0 flex-1">{title}</h3>
+      {actions ? (
+        <div className="grid w-full grid-cols-2 items-end">
+          {heading}
+          <div className="flex min-w-0 items-end gap-sm px-lg">{actions}</div>
         </div>
-        {subtitle && <p className="type-caption-small-italic">{subtitle}</p>}
-      </div>
+      ) : (
+        heading
+      )}
       <Divider />
     </>
   );
@@ -48,7 +62,7 @@ export function BlockTitle({ title, subtitle }: { title: string; subtitle?: stri
 
 /** Petit titre (headings/subheading, comme C-Média, demande de l'utilisateur) puis son contenu, écart spacing/sm ;
     labelStyle « accentuation » : libellé body/accentuation (titres des actions de C-Média) ; subtitle : précision en
-    captionText/italic sous le titre, écart spacing/xxs (comme le nom et la description des onglets du benchmark). */
+    captionText/italic sous le titre, écart spacing/xs (demande de l'utilisateur). */
 export function Field({
   label,
   labelStyle = "subheading",
@@ -67,7 +81,7 @@ export function Field({
   return (
     <div className={`flex flex-col gap-sm ${className}`}>
       {subtitle ? (
-        <div className="flex flex-col gap-xxs">
+        <div className="flex flex-col gap-xs">
           <p className={`${labelStyle === "subheading" ? "type-subheading" : "type-body-accentuation"} ${labelClassName}`}>{label}</p>
           <p className="type-caption-italic">{subtitle}</p>
         </div>

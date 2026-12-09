@@ -169,6 +169,14 @@ export function ProjectBreadcrumb({ title, children }: { title: string; children
   }, [wide]);
 
   return (
+    <>
+    {/* Fond noir fixe jusqu'à --page-header-height, sous l'en-tête et la barre : aucun contenu ne peut apparaître
+        entre la barre et les éléments collés dessous, même si la barre mesurée diffère d'une fraction ou de quelques
+        pixels (zoom, arrondis ; demande de l'utilisateur). Les éléments collés (z-1) passent dessous. */}
+    <div
+      aria-hidden
+      className="pointer-events-none fixed inset-x-none top-none z-2 h-(--page-header-height) bg-background-neutral-black"
+    />
     <div
       ref={root}
       className={[
@@ -212,5 +220,6 @@ export function ProjectBreadcrumb({ title, children }: { title: string; children
       {/* Trait du bas, au bord de la partie visible. */}
       <span aria-hidden className="absolute inset-x-none bottom-none border-t border-shape-neutral-white" />
     </div>
+    </>
   );
 }

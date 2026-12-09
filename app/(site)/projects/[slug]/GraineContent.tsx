@@ -79,6 +79,49 @@ async function tallestRatio(files: string[]) {
   return `${tallest.width} / ${tallest.height}`;
 }
 
+/** Mention « Visuel réalisé avec l'IA » des images d'une liste (fichiers présents), avec leurs proportions : la mention se
+    place sur l'image dans le carrousel (comme les images IA de C-Média, demande de l'utilisateur) ; lightList : images à
+    mention blanche (fond sombre). */
+async function aiMentions(list: string, lightList = "") {
+  const files = existing(list);
+  const light = existing(lightList);
+  const sizes = await Promise.all(files.map((file) => sharp(path.join(process.cwd(), "public", IMG, file)).metadata()));
+  return Object.fromEntries(
+    files.map((file, i) => [file, { text: t.mention_ia, ratio: (sizes[i].width ?? 1) / (sizes[i].height ?? 1), light: light.includes(file) }]),
+  );
+}
+
+/** Un paragraphe par ligne « Libellé : texte », écart spacing/sm comme les autres textes ; body/italic, libellé en
+    text/brand/bright et en gras, comme « L'enjeu » de C-Média (problématique, déroulé de l'atelier ; demande de
+    l'utilisateur). */
+function Labelled({ items }: { items: string[] }) {
+  return items.map((item) => {
+    const colon = item.indexOf(":");
+    return (
+      <p key={item} className="type-body-italic text-pretty">
+        <span className="text-text-brand-bright [font-weight:var(--typography-weight-paragraph-accentuation)]">
+          {item.slice(0, colon).trim()}
+        </span>{" "}
+        : <Rich text={item.slice(colon + 1).trim()} />
+      </p>
+    );
+  });
+}
+
+/** « Libellé : texte » : libellé en text/brand/bright, gras et italique, texte inchangé (couleurs de signaux, stickers ;
+    demande de l'utilisateur). */
+function LabelledText({ text }: { text: string }) {
+  const colon = text.indexOf(":");
+  return (
+    <>
+      <span className="text-text-brand-bright italic [font-weight:var(--typography-weight-paragraph-accentuation)]">
+        {text.slice(0, colon).trim()}
+      </span>{" "}
+      : <Rich text={text.slice(colon + 1).trim()} />
+    </>
+  );
+}
+
 /** Liste numérotée comme celles de la méthode (numéro body/accentuation, écart spacing/sm). */
 function Numbered({ items }: { items: string[] }) {
   return (
@@ -107,6 +150,11 @@ function Idees() {
           <Field label={t.mindmapping_label} subtitle={t.mindmapping_sous_titre}>
             <p className="type-body-regular text-pretty">
               <Rich text={t.mindmapping_texte} />
+            </p>
+            {/* Mots clés en liste numérotée, comme les idées du brainstorming (demande de l'utilisateur). */}
+            <Numbered items={t.mindmapping_mots_cles} />
+            <p className="type-body-regular text-pretty">
+              <Rich text={t.mindmapping_finale} />
             </p>
           </Field>
           <Divider />
@@ -146,6 +194,7 @@ function Recherche() {
           <p className="type-body-regular text-pretty">
             <Rich text={t.recherche_intro} />
           </p>
+          <Numbered items={t.recherche_points} />
           {/* Grille de 2 colonnes (écarts spacing/lg) : chiffre headings/H4, légende body/regular, source en lien
               body (demandes de l'utilisateur), écarts spacing/sm. Mobile : une colonne (choix validé par l'utilisateur). */}
           <div className="grid grid-cols-1 gap-lg project-desktop:grid-cols-2">
@@ -153,7 +202,9 @@ function Recherche() {
             {t.chiffres.map(({ chiffre, legende, source, lien }) => (
               <div key={chiffre} className="flex flex-col gap-sm">
                 <p className="type-h4 whitespace-nowrap">{chiffre}</p>
-                <p className="type-body-regular text-pretty">{legende}</p>
+                <p className="type-body-regular text-pretty">
+                  <Rich text={legende} />
+                </p>
                 <p className="text-pretty">
                   <HyperLink href={lien} size="body" background="dark">
                     {source}
@@ -201,7 +252,9 @@ function Questionnaire() {
             {t.questionnaire_resultats.map(({ chiffre, legende }) => (
               <div key={legende} className="flex flex-col gap-sm">
                 <p className="type-extra-dataviz">{chiffre}</p>
-                <p className="type-body-regular text-pretty">{legende}</p>
+                <p className="type-body-regular text-pretty">
+                  <Rich text={legende} />
+                </p>
               </div>
             ))}
           </div>
@@ -233,9 +286,7 @@ async function Problematique() {
     <>
       <BlockTitle title={t.problematique_titre} />
       <Field label={t.problematique_label}>
-        <p className="type-body-regular text-pretty">
-          <Rich text={t.problematique_texte} />
-        </p>
+        <Labelled items={t.problematique_paragraphes} />
       </Field>
     </>
   );
@@ -267,7 +318,7 @@ async function Problematique() {
 /* ---------- Blocs de la phase Développer ---------- */
 
 /** Atelier d'idéation : carrousel des écrans dessinés à gauche (défilement automatique, en boucle), texte à droite. */
-function Atelier() {
+async function Atelier() {
   return (
     <Block
       mediaFirst
@@ -280,7 +331,7 @@ function Atelier() {
             </p>
           </Field>
           <Field label={t.atelier_deroule_label}>
-            <Numbered items={t.atelier_deroule} />
+            <Labelled items={t.atelier_deroule} />
           </Field>
         </>
       }
@@ -289,6 +340,7 @@ function Atelier() {
           {/* Toute la largeur de la colonne, marges spacing/lg en haut et en bas (demande de l'utilisateur). */}
           <ImagesCarousel
             files={existing(t.atelier_ecrans)}
+            mentions={await aiMentions(t.atelier_ecrans_ia, t.atelier_ecrans_ia_blanc)}
             description={t.atelier_image_description}
             labels={{ previous: t.atelier_precedente, next: t.atelier_suivante }}
             autoplay
@@ -315,7 +367,10 @@ function Arborescence() {
                 </p>
               ))}
             </div>
-            <Bullets items={t.arborescence_groupes} />
+            {/* En-tête et barre de navigation : même style que la problématique (demande de l'utilisateur). */}
+            <Labelled items={t.arborescence_groupes} />
+            {/* Précision en captionText/italic sous la barre de navigation, même écart spacing/sm (demande de l'utilisateur). */}
+            <p className="type-caption-italic text-pretty">{t.arborescence_note}</p>
           </Field>
         </>
       }
@@ -396,13 +451,22 @@ async function ConceptArt() {
   const text = (
     <>
       <BlockTitle title={t.concept_titre} subtitle={t.concept_sous_titre} />
-      <p className="type-body-regular text-pretty">
-        <Rich text={t.concept_texte} />
-      </p>
+      {/* Petit titre comme « Tapisserie de stickers » (demande de l'utilisateur). */}
+      <Field label={t.concept_texte_label}>
+        <p className="type-body-regular text-pretty">
+          <Rich text={t.concept_texte} />
+        </p>
+        {/* Travail avec l'artiste : body/italic sous le texte, écart spacing/sm (demande de l'utilisateur). */}
+        <p className="type-body-italic text-pretty">
+          <Rich text={t.concept_artiste} />
+        </p>
+      </Field>
       <Field label={t.concept_apport_label}>
         <p className="type-body-regular text-pretty">
           <Rich text={t.concept_apport} />
         </p>
+        {/* « Premier test » : même style que la problématique (demande de l'utilisateur). */}
+        <Labelled items={[t.concept_test]} />
       </Field>
     </>
   );
@@ -476,11 +540,18 @@ function DirectionArtistique() {
             </p>
           </Field>
           <Field label={t.da_stickers_label}>
+            {/* Liste à puces comme les couleurs de signaux, libellés en jaune, gras et italique (demande de l'utilisateur). */}
             <div className="flex flex-col">
               <p className="type-body-regular text-pretty">
                 <Rich text={t.da_stickers} />
               </p>
-              <Bullets items={t.da_stickers_liste} />
+              <ul className="type-body-regular list-disc ps-lg text-pretty">
+                {t.da_stickers_liste.map((item) => (
+                  <li key={item}>
+                    <LabelledText text={item} />
+                  </li>
+                ))}
+              </ul>
             </div>
           </Field>
           <Divider />
@@ -500,14 +571,26 @@ function DirectionArtistique() {
               <p className="type-body-regular text-pretty">
                 <Rich text={t.da_signaux_iteration} />
               </p>
-              <Bullets items={t.da_signaux_liste} />
+              {/* Libellés « Succès » et « Échec » en jaune, gras et italique, puces gardées (demande de l'utilisateur). */}
+              <ul className="type-body-regular list-disc ps-lg text-pretty">
+                {t.da_signaux_liste.map((item) => (
+                  <li key={item}>
+                    <LabelledText text={item} />
+                  </li>
+                ))}
+              </ul>
             </div>
+            {/* Version retenue : captionText/italic sous la liste, écart spacing/sm (demande de l'utilisateur). */}
+            <p className="type-caption-italic text-pretty">{t.da_signaux_choix}</p>
           </Field>
           <Divider />
+          {/* Un paragraphe par ligne, écart spacing/sm (demande de l'utilisateur). */}
           <Field label={t.da_typographies_label}>
-            <p className="type-body-regular text-pretty">
-              <Rich text={t.da_typographies} />
-            </p>
+            {t.da_typographies.map((paragraphe) => (
+              <p key={paragraphe} className="type-body-regular text-pretty">
+                <Rich text={paragraphe} />
+              </p>
+            ))}
           </Field>
         </>
       }
@@ -589,6 +672,10 @@ function DesignSystem() {
             <p className="type-body-regular text-pretty">
               <Rich text={t.ds_composants} />
             </p>
+            {/* Effet de la base : body/italic sous le texte, écart spacing/sm (demande de l'utilisateur). */}
+            <p className="type-body-italic text-pretty">
+              <Rich text={t.ds_composants_note} />
+            </p>
           </Field>
           <Field label={t.ds_resultat_label}>
             <p className="type-body-regular text-pretty">
@@ -621,6 +708,11 @@ function Documentation() {
           <Field label={t.documentation_label}>
             <p className="type-body-regular text-pretty">
               <Rich text={t.documentation_texte} />
+            </p>
+            {/* Outils et lien : body/italic sous le texte, écart spacing/sm (comme les autres notes ; demande de
+                l'utilisateur). */}
+            <p className="type-body-italic text-pretty">
+              <Rich text={t.documentation_note} />
             </p>
           </Field>
         </>

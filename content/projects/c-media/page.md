@@ -12,7 +12,7 @@ contexte_intro: "J'ai travaillé sur [trois logiciels métiers]{bright}, chacun 
 # Mes rôles
 roles:
   - UX/UI Designer
-  - Design system manager
+  - Design System Manager
   - Documentation
 
 # Phases : chaque section (L'entreprise, Les projets, Apprentissages) est une phase, comme sur Flash Invaders.
@@ -30,7 +30,7 @@ phase_2_encart: "Les méthodes utilisées sur ces projets sont détaillées une 
 phase_2_methode: "???"
 phase_3_numero: (03)
 phase_3_sous_titre: "Retenir l'essentiel"
-phase_3_encart: "Ce que j'ai appris chez C-Média se retrouve dans la démarche UX, détaillée méthode par méthode."
+phase_3_encart: "Ce que j'ai appris chez C-Media se retrouve dans la démarche UX, détaillée méthode par méthode."
 phase_3_methode: "???"
 # Boutons de l'encart : vers la méthode, vers la phase suivante, et sur la dernière phase retour à la première
 encart_methode: Voir ma démarche UX
@@ -105,10 +105,10 @@ projet_1_action_3_titre: "Conception de parcours"
 projet_1_action_3_texte: "À partir des observations terrain, j'ai [repensé plusieurs parcours]{bright} existants et [conçu un nouveau parcours]{bright}, pour simplifier l'utilisation et réduire les saisies redondantes."
 
 projet_2_titre: Progiciel web
-projet_2_texte: "Ce progiciel permet de [suivre les campagnes publicitaires]{bright}, de la création du devis jusqu'à la pose en pharmacie ou leur diffusion sur écran. Il est utilisé par les chefs de projet, les commerciaux, la direction et des clients externes."
+projet_2_texte: "Ce progiciel permet de [suivre les campagnes publicitaires]{bright}, de la création du devis jusqu'à leur pose en pharmacie ou leur diffusion sur écran. Il est utilisé par les chefs de projet, les commerciaux, la direction et des clients externes."
 projet_2_enjeu: "L'enjeu : concilier les besoins de ces différents métiers, clarifier des parcours longs et harmoniser des interfaces denses."
 projet_2_action_1_titre: "Cadrage des besoins"
-projet_2_action_1_texte: "J'ai [coorganisé et animé des ateliers]{bright}, pour réunir les différents métiers, croiser leurs besoins et faire émerger une problématique commune."
+projet_2_action_1_texte: "J'ai [coorganisé et animé des ateliers]{bright} pour réunir les différents métiers, croiser leurs besoins et faire émerger une problématique commune."
 projet_2_action_2_titre: "Réorganisation du design system"
 projet_2_action_2_texte: "J'ai [restructuré le design system]{bright} dans Figma autour de composants « [base]{bright} » et « [use]{bright} », pour faciliter son utilisation et son évolution."
 projet_2_action_3_titre: "Modèles d'écrans et parcours"
@@ -117,7 +117,7 @@ projet_2_action_3_texte: "J'ai conçu de nouveaux parcours et des [modèles d'é
 projet_3_titre: "Interface client (pharmacien)"
 projet_3_texte: "Cette interface permet aux pharmaciens de [gérer l'affichage sur leurs écrans]{bright}. Elle manquait de cohérence entre les pages et devait accueillir de nouveaux parcours."
 projet_3_enjeu: "L'enjeu : harmoniser l'expérience et rendre les pharmaciens autonomes, pour limiter leur recours au support interne."
-projet_3_action_1_titre: "Récolte des besoins"
+projet_3_action_1_titre: "Recueil des besoins"
 projet_3_action_1_texte: "J'ai [organisé des ateliers]{bright} avec les administrateurs internes pour recueillir leurs besoins et les retours des pharmaciens qu'ils relayaient."
 projet_3_action_2_titre: "Harmonisation des interfaces"
 projet_3_action_2_texte: "J'ai conçu des maquettes à partir du design system que j'avais créé en amont et retravaillé les écrans pour [renforcer leur cohérence]{bright}."
@@ -130,14 +130,14 @@ apprentissages_titre: Apprentissages
 appris_suite_label: "À l'avenir"
 appris_1_titre: Ateliers
 appris_1_texte: "J'ai appris à préparer et à structurer un atelier sans commencer directement par les maquettes : poser le contexte, formuler une [problématique claire]{bright}, puis utiliser des schémas pour lancer la discussion et cadrer les échanges."
-appris_1_suite: "J'aimerais maintenant tester de nouveaux formats d'atelier, comme l'[entretien guerrilla]{bright} (de courtes sessions avec des personnes rencontrées dans un lieu public pour avoir des retours immédiats). Je souhaite aussi apprendre à maintenir l'attention lors des sessions longues et à recentrer les échanges quand la discussion dérive."
+appris_1_suite: "J'aimerais maintenant tester de nouveaux formats d'atelier, comme l'[entretien guérilla]{bright} (de courtes sessions avec des personnes rencontrées dans un lieu public pour avoir des retours immédiats). Je souhaite aussi apprendre à maintenir l'attention lors des sessions longues et à recentrer les échanges quand la discussion dérive."
 appris_2_titre: Présenter mon travail
-appris_2_texte: "J'ai [gagné en aisance à l'oral]{bright} et appris à appuyer mes choix avec des éléments concrets. Présenter devant des décisionnaires m'a montré l'importance de [préparer des preuves]{bright}, à montrer ou à garder sous la main, pour étayer mes propositions."
+appris_2_texte: "J'ai [gagné en aisance à l'oral]{bright} et appris à appuyer mes choix sur des éléments concrets. Présenter devant des décisionnaires m'a montré l'importance de [préparer des preuves]{bright}, à montrer ou à garder sous la main, pour étayer mes propositions."
 appris_2_suite: "Je souhaite gagner en souplesse pour [moins dépendre de mon texte préparé]{bright}. J'aimerais être plus à l'aise lorsqu'une question bouscule l'ordre prévu de ma présentation, sans perdre l'attention ni le fil des échanges."
 appris_3_titre: "Maquettage & UI"
 appris_3_texte: "J'ai [approfondi ma connaissance des normes du design UI]{bright} et affiné mon regard sur les espacements, les tailles typographiques et la hiérarchie visuelle. J'ai également développé une [pratique de veille]{bright} (créative et technique), notamment avec [Mobbin](https://mobbin.com/?referrer_workspace_id=9c2c0115-57d0-47ee-9fe3-9eb881ff408c), pour nourrir mes propositions et les appuyer sur des interfaces existantes."
 appris_3_suite: "J'aimerais explorer l'usage de l'[IA]{bright} pour prototyper rapidement des animations et donner forme à mes idées d'interfaces. Mon objectif : accélérer les premières itérations, puis affiner ces propositions avec mon regard de designer. [C'est ce que j'ai commencé à faire avec ce projet de portfolio.]{bright}"
 appris_4_titre: "Design system"
 appris_4_texte: "J'ai [renforcé ma manière d'organiser un design system]{bright} et de construire des composants adaptables, rapides à modifier. Cette expérience m'a permis de mesurer le gain de temps qu'apporte une structure bien pensée dans la conception et l'évolution des maquettes."
-appris_4_suite: "J'aimerais [documenter]{bright} un design system avec un outil comme Zeroheight, puis participer à sa déclinaison côté développement, notamment avec Storybook. \nJe souhaite aussi travailler sur un design system avec plusieurs thèmes et des adaptations pour les troubles visuels."
+appris_4_suite: "J'aimerais [documenter]{bright} un design system avec un outil comme zeroheight, puis participer à sa déclinaison côté développement, notamment avec Storybook. \nJe souhaite aussi travailler sur un design system avec plusieurs thèmes et des adaptations pour les troubles visuels."
 ---

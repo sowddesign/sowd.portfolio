@@ -68,7 +68,7 @@ Lors du projet [Flash Invaders](/projects/flashinvaders), pour comprendre commen
 
 ||
 
-2. Pour aller d'un point A à un point B, les joueurs préfèrent passer par un maximum d'invaders plutôt que prendre le chemin le plus court.
+2. Pour aller d'un point A à un point B, les joueurs préfèrent passer par un maximum d'Invaders plutôt que prendre le chemin le plus court.
 
 >>
 
@@ -88,7 +88,7 @@ J'ai recruté les participants parmi les répondants au questionnaire et les per
 
 **Des profils différents :**
 
-1. L'expérimenté : il a déjà flashé des invaders et utilise souvent l'application.
+1. L'expérimenté : il a déjà flashé des Invaders et utilise souvent l'application.
 
 2. L'occasionnel : il ouvre l'application quand il croise un invader.
 
@@ -166,7 +166,7 @@ L'expérimenté passait sans cesse de l'application à une carte Google Maps per
 
 2. **Des détours pour flasher plus**
 Les joueurs ont choisi un itinéraire qui passait par un maximum d'invaders. L'hypothèse 2 est confirmée.
-{petit} *→ Refonte : des balades guidées par des **[indices]{dark}**, qui font passer par les invaders sans les révéler, pour garder le plaisir de tomber dessus.*
+{petit} *→ Refonte : des balades guidées par des **[indices]{dark}**, qui font passer par les Invaders sans les révéler, pour garder le plaisir de tomber dessus.*
 
 ---
 

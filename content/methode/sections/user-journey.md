@@ -54,7 +54,7 @@ projet: flashinvaders
 
 ## Parcours du persona
 
-Lors du projet [Flash Invaders](/projects/flashinvaders), j'ai construit le user journey d'Élodie sur l'application actuelle. Élodie, 33 ans, est le persona principal : une joueuse très impliquée, qui part chasser les invaders partout en France avec ses amis.
+Lors du projet [Flash Invaders](/projects/flashinvaders), j'ai construit le user journey d'Élodie sur l'application actuelle. Élodie, 33 ans, est le persona principal : une joueuse très impliquée, qui part chasser les Invaders partout en France avec ses amis.
 
 ---
 

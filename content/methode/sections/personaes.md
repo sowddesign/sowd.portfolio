@@ -81,7 +81,7 @@ Les femmes sont plus nombreuses que les hommes à trouver l'entretien des plante
 
 ---
 
-Les répondants s'informent sur les plantes surtout sur internet et auprès de leurs proches.
+Les répondants s'informent sur les plantes surtout sur Internet et auprès de leurs proches.
 {petit} *→ Recherche quantitative (questionnaire)*
 
 ||

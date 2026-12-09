@@ -29,7 +29,7 @@ function Rich({ text }: { text: string }) {
  *   - Persona (composant Figma « persona », variantes principal / secondaire) : boutons textualButton secondary,
  *     « Principal » montre Élodie, « Secondaire » Romain (demande de l'utilisateur) ; le bouton choisi est color=active,
  *     l'autre color=white (Figma).
- *   - User journey (Figma 6424:5697) : grille de 20 colonnes (deux par étape). Le bloc se bloque sous les en-têtes et le
+ *   - User journey (Figma 6424:5697) : grille de deux colonnes par étape, écart plus grand entre deux étapes. Le bloc se bloque sous les en-têtes et le
  *     défilement vertical fait avancer la grille horizontalement, selon la largeur de l'écran (demande de l'utilisateur).
  *     Les étapes apparaissent l'une après l'autre au fil du défilement, cases en cascade (étape, contexte, pensées,
  *     émotion, insight / painpoint, opportunité) ; la courbe des émotions se trace jusqu'à l'étape montrée. Au défilement
@@ -263,13 +263,14 @@ export function Persona() {
 
   return (
     <div className="flex w-full flex-col gap-lg py-xl project-desktop:py-xxl">
-      {/* Titre (headings/H4) à gauche, boutons à droite (moitié chacun, écart spacing/xs). */}
-      <div className="flex w-full items-end gap-xs">
+      {/* Titre (headings/H4) à gauche, boutons à droite : deux moitiés exactes, boutons alignés sur « précédente » de
+          l'en-tête de phase (moitié de l'écran + spacing/lg, demande de l'utilisateur). */}
+      <div className="grid w-full grid-cols-2 items-end">
         <div className="flex min-w-0 flex-1 items-center gap-sm">
           <BlockNumber />
           <h3 className="type-h4 min-w-0 flex-1">{t.persona_titre}</h3>
         </div>
-        <div className="flex min-w-0 flex-1 items-end gap-sm px-lg">{buttons}</div>
+        <div className="flex min-w-0 items-end gap-sm px-lg">{buttons}</div>
       </div>
       <Divider />
       <div className="flex w-full items-start gap-lg">
@@ -323,6 +324,8 @@ export type JourneyData = {
   voirEtape: string;
   precedente: string;
   suivante: string;
+  /** Boutons d'affichage (desktop) : normal, 3 tuiles, 2 tuiles. */
+  vues: [string, string, string];
   etapes: JourneyStep[];
   etape: JourneyCell;
   rows: { row: number; cells: { kind: string; field: string; span?: number }[] }[];
@@ -338,6 +341,7 @@ const flashJourney: JourneyData = {
   voirEtape: t.user_journey_voir_etape,
   precedente: t.user_journey_precedente,
   suivante: t.user_journey_suivante,
+  vues: [t.user_journey_vue_normale, t.user_journey_vue_3, t.user_journey_vue_2],
   etapes: t.user_journey_etapes,
   etape: { tone: "bg-shape-brand-whitish text-text-neutral-black", label: t.user_journey_etape_label, order: 0 },
   rows: [
@@ -386,19 +390,45 @@ function revealClass(shown: boolean) {
   ].join(" ");
 }
 
+/*
+ * Affichages du user journey (desktop, demande de l'utilisateur) : normal (colonnes de 180, Figma), 3 ou 2 tuiles
+ * (étapes) sur la largeur. Typos un cran au-dessus à chaque affichage ; titre d'étape en body au plus, libellés toujours en
+ * captionText/small/italic (demandes de l'utilisateur).
+ */
+const journeyVues = ["normale", "3", "2"] as const;
+type JourneyVue = (typeof journeyVues)[number];
+/* Écran assez haut (grille data-large) : typos un cran au-dessus, comme l'affichage suivant ; 2 tuiles reste en body
+   (choix de l'utilisateur). */
+const journeyTypes: Record<JourneyVue, { text: string; title: string; label: string }> = {
+  normale: {
+    text: "type-caption-small-regular group-data-large/journey:type-caption-regular",
+    title: "type-caption-regular group-data-large/journey:type-body-regular",
+    label: "type-caption-small-italic",
+  },
+  "3": {
+    text: "type-caption-regular group-data-large/journey:type-body-regular",
+    title: "type-body-regular",
+    label: "type-caption-small-italic",
+  },
+  "2": { text: "type-body-regular", title: "type-body-regular", label: "type-caption-small-italic" },
+};
+
 function Cell({
   cell,
   text,
   shown,
   style,
   titleStyle = false,
+  vue = "normale",
 }: {
   cell: JourneyCell;
   text: string;
   shown: boolean;
   style: CSSProperties;
   titleStyle?: boolean;
+  vue?: JourneyVue;
 }) {
+  const type = journeyTypes[vue];
   const { tone, label, order } = cell;
   return (
     <div
@@ -407,8 +437,8 @@ function Cell({
     >
       {/* Textes : captionText/small/regular, titres d'étape captionText/regular (demande de l'utilisateur) ; catégorie en
           captionText/small/italic. */}
-      <p className={`flex-1 whitespace-pre-line text-pretty ${titleStyle ? "type-caption-regular" : "type-caption-small-regular"}`}>{text}</p>
-      <p className="type-caption-small-italic">{label}</p>
+      <p className={`flex-1 whitespace-pre-line text-pretty ${titleStyle ? type.title : type.text}`}>{text}</p>
+      <p className={type.label}>{label}</p>
     </div>
   );
 }
@@ -542,9 +572,17 @@ function UserJourneyDesktop({ data }: { data: JourneyData }) {
   const [distance, setDistance] = useState(0);
   /** Largeur de la place visible. */
   const [width, setWidth] = useState(0);
-  /** Traversée de la moitié gauche (grille immobile) : seulement la première fois. */
-  const introRef = useRef(true);
-  const [introDone, setIntroDone] = useState(false);
+  /** Écran trop bas : le bloc bloqué remonte de cette hauteur (px), titre, son écart et la marge cachés en entier, pour
+   *  que la grille prenne toute la hauteur (demande de l'utilisateur). */
+  const [shift, setShift] = useState(0);
+  const shiftRef = useRef(0);
+  /** Affichage choisi (normal, 3 ou 2 tuiles) ; en changeant, l'étape la plus à gauche reste à gauche. */
+  const [vue, setVue] = useState<JourneyVue>("normale");
+  /** Avance horizontale courante (px) et étape à garder à gauche au prochain changement d'affichage. */
+  const slideRef = useRef(0);
+  const anchorRef = useRef<{ step: number; slide: number } | null>(null);
+  /** Boutons d'affichage sortis de l'écran (titre caché) alors que le bloc est à l'écran : bouton flottant affiché. */
+  const [floating, setFloating] = useState(false);
   /** Centres des émotions (px, dans la rangée des émotions). */
   const [points, setPoints] = useState<{ x: number; y: number }[]>([]);
 
@@ -555,7 +593,59 @@ function UserJourneyDesktop({ data }: { data: JourneyData }) {
     const e = emotions.current;
     if (!f || !g || !e) return;
     const measure = () => {
-      setDistance(Math.max(0, g.scrollWidth - f.clientWidth));
+      // Rendu de base d'abord (typos et colonnes Figma, rangées à la hauteur de leur texte) ; grille gérée ici et non
+      // par React : data-large, facteur des colonnes et rangées.
+      delete g.dataset.large;
+      g.style.setProperty("--project-flash-journey-scale", "1");
+      g.style.gridTemplateRows = gridRows(data);
+      // Hauteur voulue : rangées à la hauteur de leur texte, émotions à --project-flash-journey-emotion-height.
+      const fs = getComputedStyle(f);
+      const gs = getComputedStyle(g);
+      const rowGap = parseFloat(gs.rowGap);
+      const emotionMax = parseFloat(fs.getPropertyValue("--project-flash-journey-emotion-height")) *
+        parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const readRows = () => {
+        const rows = getComputedStyle(g).gridTemplateRows.split(" ").map(parseFloat);
+        rows[data.emotionRow - 1] = emotionMax;
+        return rows;
+      };
+      const total = (rows: number[]) => rows.reduce((a, b) => a + b, 0) + rowGap * (rows.length - 1);
+      let rows = readRows();
+      const gridFull = total(rows);
+      // Haut de la grille dans le bloc : marge du haut, titre et écart (tout ce qui peut sortir par le haut).
+      const head = g.offsetTop;
+      const needed = head + gridFull + parseFloat(fs.paddingBottom);
+      // Place sous les en-têtes (top du bloc sans le décalage déjà appliqué).
+      const oldShift = shiftRef.current;
+      const available = window.innerHeight - (parseFloat(fs.top) + oldShift);
+      // Grille qui ne tient pas avec le titre : le titre sort en entier et la grille prend toute la hauteur, le bouton
+      // flottant remplaçant les boutons d'affichage (demande de l'utilisateur).
+      shiftRef.current = needed > available ? head : 0;
+      setShift(shiftRef.current);
+      // Place libre sous la grille (hauteur de la grille avec le nouveau décalage).
+      const space = g.clientHeight + shiftRef.current - oldShift;
+      let free = space - gridFull;
+      if (free >= 1) {
+        // Écran assez haut : typos un cran au-dessus et colonnes de l'affichage normal agrandies au prorata de la
+        // hauteur ; gardé seulement si la grille tient encore.
+        g.dataset.large = "";
+        g.style.setProperty("--project-flash-journey-scale", String(space / gridFull));
+        const larger = readRows();
+        if (space - total(larger) >= 0) {
+          rows = larger;
+          free = space - total(larger);
+        } else {
+          delete g.dataset.large;
+          g.style.setProperty("--project-flash-journey-scale", "1");
+        }
+        // Place libre partagée à parts égales entre les rangées de cases ; la rangée des émotions garde sa hauteur
+        // (demande de l'utilisateur).
+        const share = free / (rows.length - 1);
+        g.style.gridTemplateRows = rows.map((h, i) => `${i + 1 === data.emotionRow ? h : h + share}px`).join(" ");
+      }
+      // Largeur de la grille (offsetWidth et non scrollWidth : les émotions, placées en absolu, débordent encore à
+      // leurs anciennes positions juste après un changement d'affichage et fausseraient la distance).
+      setDistance(Math.max(0, g.offsetWidth - f.clientWidth));
       setWidth(f.clientWidth);
       const titles = g.querySelectorAll<HTMLElement>("[data-step-title]");
       setPoints(
@@ -574,7 +664,7 @@ function UserJourneyDesktop({ data }: { data: JourneyData }) {
     observer.observe(f);
     observer.observe(g);
     return () => observer.disconnect();
-  }, [etapes]);
+  }, [etapes, data]);
 
   // Défilement : avance horizontale et apparition des étapes.
   useEffect(() => {
@@ -588,27 +678,22 @@ function UserJourneyDesktop({ data }: { data: JourneyData }) {
       raf = 0;
       const top = parseFloat(getComputedStyle(f).top) || 0;
       const rect = tr.getBoundingClientRect();
+      // Bas des en-têtes (haut du bloc sans son décalage) : les boutons du titre passés dessous ne se voient plus.
+      const headersBottom = top + shiftRef.current;
+      const buttons = f.querySelector("[data-vue-button]")?.getBoundingClientRect();
+      const frameBox = f.getBoundingClientRect();
+      const blockShown = frameBox.bottom > headersBottom && frameBox.top < window.innerHeight;
+      setFloating(blockShown && !!buttons && (buttons.bottom <= headersBottom || buttons.top >= window.innerHeight));
       // Pause (--project-flash-journey-pause-start) : le bloc reste immobile avant de glisser.
       const pause = (pauseRef.current?.offsetHeight ?? 0);
       const scrolled = Math.max(0, top - rect.top - pause);
-      // Première fois seulement : le repère traverse la moitié gauche de la place visible, grille immobile (1 px de
-      // défilement = 1 px). Ensuite, la grille glisse et le repère va du milieu au bord droit : la dernière étape
-      // apparaît quand la grille s'arrête, puis la pause et la page reprend (demande de l'utilisateur).
-      const intro = introRef.current ? width / 2 : 0;
-      const slide = Math.min(distance, Math.max(0, scrolled - intro));
+      // La grille glisse dès la fin de la pause, dans tous les affichages (sans traversée préalable de la moitié gauche,
+      // demande de l'utilisateur). Le repère va du milieu au bord droit : la dernière étape apparaît quand la grille
+      // s'arrête, puis la pause et la page reprend.
+      const slide = Math.min(distance, scrolled);
       g.style.translate = `${-slide}px 0`;
-      const cursor =
-        scrolled < intro
-          ? scrolled
-          : width / 2 + (distance > 0 ? (slide / distance) * (g.scrollWidth - width / 2) : g.scrollWidth);
-      // Intro passée : elle est retirée du parcours et la page remonte d'autant (rien ne bouge à l'écran). Au retour,
-      // l'étape 1 revenue à gauche, il ne reste que la pause avant que la page reprenne.
-      if (introRef.current && width > 0 && rect.top <= top && scrolled >= intro) {
-        introRef.current = false;
-        setIntroDone(true);
-        // Instantané : le défilement fluide de <html> ferait glisser la grille d'un coup puis revenir.
-        window.scrollBy({ top: -intro, behavior: "instant" });
-      }
+      slideRef.current = slide;
+      const cursor = width / 2 + (distance > 0 ? (slide / distance) * (g.offsetWidth - width / 2) : g.offsetWidth);
       if (reduce.matches) {
         setRevealed(etapes.length);
         return;
@@ -638,34 +723,105 @@ function UserJourneyDesktop({ data }: { data: JourneyData }) {
     };
   }, [distance, width, etapes]);
 
+  // Changement d'affichage : une fois la nouvelle largeur mesurée, la page défile de l'écart pour que l'étape qui était
+  // à gauche y reste (instantané, choix de l'utilisateur).
+  useLayoutEffect(() => {
+    const anchor = anchorRef.current;
+    const f = frame.current;
+    const g = grid.current;
+    if (!anchor || !f || !g || distance !== Math.max(0, g.offsetWidth - f.clientWidth)) return;
+    anchorRef.current = null;
+    const title = g.querySelectorAll<HTMLElement>("[data-step-title]")[anchor.step];
+    const target = Math.min(distance, title?.offsetLeft ?? 0);
+    if (anchor.slide > 0) window.scrollBy({ top: target - anchor.slide, behavior: "instant" });
+  }, [vue, distance]);
+
+  // Flèches ← → du clavier (demande de l'utilisateur) : la page défile jusqu'à ce que l'étape voisine arrive au bord
+  // gauche (ou jusqu'au bout de la grille), si ce user journey est le carrousel le plus visible à l'écran.
+  useArrowKeys(frame, (direction) => {
+    const tr = track.current;
+    const f = frame.current;
+    const titles = [...(grid.current?.querySelectorAll<HTMLElement>("[data-step-title]") ?? [])];
+    if (!tr || !f || !titles.length) return;
+    // Avance = top - haut du parcours - pause (voir le défilement plus haut), lue sur la position de la page.
+    const top = parseFloat(getComputedStyle(f).top) || 0;
+    const pause = pauseRef.current?.offsetHeight ?? 0;
+    const trTop = tr.getBoundingClientRect().top;
+    // Avant le début du glissement, la première étape compte comme suivante : le premier appui cale le bloc.
+    const slide = Math.min(distance, top - trTop - pause);
+    const lefts = titles.map((el) => el.offsetLeft);
+    const target = direction > 0 ? lefts.find((x) => x > slide + 1) : lefts.findLast((x) => x < slide - 1);
+    if (target === undefined) return;
+    const delta = trTop - (top - pause - Math.min(distance, target));
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollBy({ top: delta, behavior: reduce ? "instant" : "smooth" });
+  });
+
+  const changeVue = (next: JourneyVue) => {
+    if (next === vue) return;
+    const titles = grid.current?.querySelectorAll<HTMLElement>("[data-step-title]") ?? [];
+    let step = 0;
+    titles.forEach((el, i) => {
+      if (el.offsetLeft <= slideRef.current + 1) step = i;
+    });
+    anchorRef.current = { step, slide: slideRef.current };
+    setVue(next);
+  };
+  // Largeur des colonnes : Figma en normal ; sinon n étapes (2n colonnes) sur la largeur, écarts compris (spacing/sm
+  // dans une étape, --project-flash-journey-step-gap entre deux).
+  const tiles = vue === "normale" ? 0 : Number(vue);
+  const column = tiles
+    ? `calc((${width}px - ${tiles} * var(--spacing-sm) - ${tiles - 1} * var(--project-flash-journey-step-gap)) / ${2 * tiles})`
+    : "calc(var(--project-flash-journey-column) * var(--project-flash-journey-scale))";
+  const vueButtons = journeyVues.map((v, i) => (
+    // Libellé sur une ligne (demande de l'utilisateur) : la largeur Figma devient un minimum.
+    <div key={v} data-vue-button className="min-w-(--project-flash-journey-button-width) whitespace-nowrap">
+      <TextualButton variant="secondary" color={v === vue ? "active" : "white"} aria-pressed={v === vue} onClick={() => changeVue(v)}>
+        {data.vues[i]}
+      </TextualButton>
+    </div>
+  ));
+
+  // Bouton flottant : passe à l'affichage suivant (Normal → 3 tuiles → 2 tuiles → Normal) ; texte du curseur et nom :
+  // l'affichage suivant (demandes de l'utilisateur).
+  const nextIndex = (journeyVues.indexOf(vue) + 1) % journeyVues.length;
+
   const lastShown = points[revealed - 1];
   const path = points.map((p, i) => `${i ? "L" : "M"}${p.x} ${p.y}`).join(" ");
 
   return (
     <div className="flex w-full flex-col">
       {/* Le bloc (titre compris, demande de l'utilisateur) reste fixé sous les en-têtes (la page ne monte plus) le temps de
-          parcourir la grille : parcours vertical = hauteur du bloc + pauses + distance (+ moitié de la largeur visible la
-          première fois), réservé par des espaces sous le bloc. Marges et écart spacing/lg (Figma). */}
+          parcourir la grille : parcours vertical = hauteur du bloc + pauses + distance,
+          réservé par des espaces sous le bloc. Marges et écart spacing/lg (Figma). */}
       <div ref={track} className="relative">
         <div
           ref={frame}
-          className="sticky top-(--project-flash-journey-top) flex h-(--project-flash-journey-height) flex-col gap-lg overflow-hidden py-lg"
+          style={{ "--project-flash-journey-shift": `${shift}px` } as CSSProperties}
+          className={[
+            "sticky flex flex-col gap-lg overflow-hidden py-lg",
+            "top-[calc(var(--project-flash-journey-top)-var(--project-flash-journey-shift))]",
+            "h-[calc(var(--project-flash-journey-height)+var(--project-flash-journey-shift))]",
+          ].join(" ")}
         >
-          <BlockTitle title={data.titre} subtitle={data.sousTitre} />
+          <BlockTitle title={data.titre} subtitle={data.sousTitre} actions={vueButtons} />
           <div
             ref={grid}
             style={{
-              gridTemplateColumns: `repeat(${etapes.length * 2},var(--project-flash-journey-column))`,
-              gridTemplateRows: gridRows(data),
+              // Deux colonnes par étape, puis une piste d'écart entre deux étapes : avec les écarts spacing/sm de part
+              // et d'autre, l'espace entre deux étapes fait --project-flash-journey-step-gap (demande de l'utilisateur).
+              gridTemplateColumns: etapes
+                .map(() => `${column} ${column}`)
+                .join(" calc(var(--project-flash-journey-step-gap) - 2 * var(--spacing-sm)) "),
             }}
-            className="grid min-h-0 w-max flex-1 content-start gap-sm will-change-transform"
+            className="group/journey grid min-h-0 w-max flex-1 content-start gap-sm will-change-transform"
           >
             {etapes.map((etape, i) => {
               const shown = i < revealed;
-              const col = i * 2 + 1;
+              const col = i * 3 + 1;
               return [
                 <div key={`t${i}`} data-step-title style={{ gridColumn: `${col} / span 2`, gridRow: 1 }} className="flex">
-                  <Cell cell={data.etape} text={etape.titre} shown={shown} style={{ flex: 1 }} titleStyle />
+                  <Cell cell={data.etape} text={etape.titre} shown={shown} style={{ flex: 1 }} titleStyle vue={vue} />
                 </div>,
                 ...data.rows.flatMap(({ row, cells }) => {
                   let start = col;
@@ -677,6 +833,7 @@ function UserJourneyDesktop({ data }: { data: JourneyData }) {
                         text={etape[field]}
                         shown={shown}
                         style={{ gridColumn: `${start} / span ${span}`, gridRow: row }}
+                        vue={vue}
                       />
                     );
                     start += span;
@@ -708,8 +865,29 @@ function UserJourneyDesktop({ data }: { data: JourneyData }) {
             </div>
           </div>
         </div>
+        {/* Bouton flottant d'affichage, au-dessus de « Remonter » (écart spacing/sm), seulement quand les boutons du titre
+            sont sortis de l'écran ; iconButton primary white, toujours opaque ; fondu comme « Remonter »
+            (demandes de l'utilisateur). */}
+        <div
+          className={[
+            "fixed right-md bottom-(--project-flash-journey-float-bottom) z-10",
+            "project-desktop:right-lg project-desktop:bottom-(--project-flash-journey-float-bottom-desktop)",
+            "transition-opacity duration-(--motion-duration-base) ease-(--motion-ease-out) motion-reduce:transition-none",
+            floating ? "opacity-100" : "pointer-events-none opacity-0",
+          ].join(" ")}
+          inert={!floating}
+        >
+          <IconButton
+            icon={journeyVues[nextIndex] === "normale" ? "MagnifyingGlassMinus" : "MagnifyingGlassPlus"}
+            variant="primary"
+            color="white"
+            label={data.vues[nextIndex]}
+            cursorLabel={data.vues[nextIndex]}
+            onClick={() => changeVue(journeyVues[nextIndex])}
+          />
+        </div>
         <div aria-hidden ref={pauseRef} className="h-(--project-flash-journey-pause-start)" />
-        <div aria-hidden style={{ height: distance + (introDone ? 0 : width / 2) }} />
+        <div aria-hidden style={{ height: distance }} />
         {/* Même pause à la fin, avant que la page reprenne (choix de l'utilisateur). */}
         <div aria-hidden className="h-(--project-flash-journey-pause)" />
       </div>

@@ -6,7 +6,7 @@ double: yes
 
 [Claude](https://claude.ai/), [Claude Code](https://www.claude.com/product/claude-code), [Perplexity](https://www.perplexity.ai/) et [Figma Make](https://www.figma.com/make/) servent d'outils pratiques pour améliorer un prototype, automatiser des tâches ou encore créer des images. Mais **jamais pour remplacer** le cerveau d'un designer.
 
-*Je ne demande à l'IA que des choses que je maîtrise déjà : cela évite des erreurs que je ne peux corriger.*
+*Je ne demande à l'IA que des choses que je maîtrise déjà : cela évite des erreurs que je ne pourrais pas corriger.*
 
 ---
 

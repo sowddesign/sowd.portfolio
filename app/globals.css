@@ -79,6 +79,12 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Palier de défilement sur le tournesol de l'accueil (data-scroll-palier, DoubleFlower) : accroche légère
+   (proximity), le défilement s'arrête sur la scène seulement s'il finit près d'elle (demande de l'utilisateur). */
+:root:has([data-scroll-palier]) {
+  scroll-snap-type: y proximity;
+}
+
 body {
   background: var(--background-neutral-white);
   color: var(--text-neutral-black);

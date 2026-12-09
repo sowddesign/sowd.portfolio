@@ -267,6 +267,8 @@
   --not-found-editor-brush-large: 6; /* éditeur : pinceau dotLarge, diamètre en logos (« 6 logos », à ajuster) */
   --not-found-editor-options-duration: var(--motion-duration-base); /* éditeur : glissement des options depuis le séparateur (valeur d'essai) */
   --not-found-editor-zoom-rest-opacity: 0.4; /* éditeur : zoom à 40 %, opaque au survol de sa rangée (demande de l'utilisateur) */
+  /* Bouton « remonter » des pages projet : même opacité au repos que le zoom de l'éditeur, opaque au survol (choix de l'utilisateur). */
+  --back-to-top-rest-opacity: var(--not-found-editor-zoom-rest-opacity);
   --not-found-editor-wheel-settle: 150ms; /* éditeur : Contrôle + molette, rendu net après ce temps sans molette (valeur d'essai) */
   --not-found-editor-options-delay: 1s; /* éditeur : options d'un outil masquées 1 s après la sortie du pointeur (demande de l'utilisateur) */
   --not-found-editor-swatch-outline-offset: var(--p-number-3); /* éditeur : contour de la pastille choisie, décalé (aperçu C choisi par l'utilisateur) */
@@ -569,6 +571,20 @@
   --project-flash-journey-column: 11.25rem; /* 180 */
   --project-flash-journey-emotion-height: 10rem; /* 160 */
   --project-flash-journey-height: calc(100svh - var(--project-flash-journey-top));
+  /* Écran trop bas : le bloc bloqué remonte (titre caché d'autant) pour montrer le bas de la grille avec les émotions à
+     leur hauteur Figma (demande de l'utilisateur). Valeur calculée dans UserJourneyDesktop, posée sur le bloc. */
+  --project-flash-journey-shift: 0px;
+  /* Écran assez haut (place libre sous la grille, choix de l'utilisateur) : place libre partagée à parts égales entre
+     les rangées de cases ; colonnes de l'affichage normal agrandies au prorata (facteur calculé dans
+     UserJourneyDesktop, posé sur la grille) ; typos un cran au-dessus. */
+  --project-flash-journey-scale: 1;
+  /* Desktop : écart entre deux étapes (spacing/sm dans une étape), choix de l'utilisateur. */
+  --project-flash-journey-step-gap: var(--spacing-lg);
+  /* Boutons d'affichage (normal, 3 tuiles, 2 tuiles) : même largeur que les boutons du persona (demande de l'utilisateur). */
+  --project-flash-journey-button-width: var(--project-flash-persona-button-width);
+  /* Bouton flottant d'affichage : au-dessus de « Remonter » (marge de la page + bouton + spacing/sm), demande de l'utilisateur. */
+  --project-flash-journey-float-bottom: calc(var(--spacing-md) + var(--button-size-sm) + var(--spacing-sm));
+  --project-flash-journey-float-bottom-desktop: calc(var(--spacing-lg) + var(--button-size-sm) + var(--spacing-sm));
   --project-flash-journey-curve-width: var(--p-number-2);
   /* Mobile (carrousel) : hauteur de la courbe des émotions et taille des points des étapes non montrées (à l'essai). */
   --project-flash-journey-curve-height-mobile: var(--p-number-80);

@@ -192,14 +192,17 @@ function ImageLightbox({ images, start, onClosed }: { images: LightboxImage[]; s
     return `translate(${source.left - rect.left}px, ${source.top - rect.top}px) scale(${source.width / rect.width}, ${source.height / rect.height})`;
   };
 
-  /* L'image affichée est masquée dans la page (elle en sort et y retourne). */
+  /* L'image affichée est masquée dans la page (elle en sort et y retourne), seulement une fois l'image agrandie prête
+     (dimensions lues) : avant, la page garderait un trou vide (flash). */
+  const ready = !!zone && !!sizes[images[current].src];
   useEffect(() => {
+    if (!ready) return;
     const origin = visual(images[current].origin);
     origin.style.setProperty("visibility", "hidden");
     return () => {
       origin.style.removeProperty("visibility");
     };
-  }, [images, current]);
+  }, [images, current, ready]);
 
   /* Ouverture : l'image grandit depuis sa place, le voile apparaît en fondu. */
   const currentRect = rectOf(current);
@@ -208,11 +211,11 @@ function ImageLightbox({ images, start, onClosed }: { images: LightboxImage[]; s
     if (opened.current || phase !== "opening" || !currentRect || !boxRef.current) return;
     opened.current = true;
     const o = motion();
-    const veil = overlayRef.current?.animate([{ opacity: 0 }, { opacity: 1 }], o);
+    overlayRef.current?.animate([{ opacity: 0 }, { opacity: 1 }], o);
     const animation = boxRef.current.animate([{ transform: fromOrigin(current, currentRect) }, { transform: "none" }], o);
     // Une fois finies, les animations sont retirées : la boîte reprend son style (décalage au doigt).
+    // Le voile garde son opacité finale (fill) : l'annuler le ferait repasser un instant à l'opacité 0 du départ.
     whenFinished(animation, o.duration, () => {
-      veil?.cancel();
       animation.cancel();
       setPhase("open");
     });
@@ -403,6 +406,9 @@ function ImageLightbox({ images, start, onClosed }: { images: LightboxImage[]; s
       onPointerMove={onPointerMove}
       onPointerUp={onPointerEnd}
       onPointerCancel={onPointerEnd}
+      // Invisible jusqu'au début de l'ouverture (dimensions de l'image en cours de lecture) : sinon le voile s'affiche
+      // plein un instant, puis repart de 0 avec l'animation (flash noir).
+      style={phase === "opening" && !currentRect ? { opacity: 0 } : undefined}
       className="fixed inset-0 z-50 touch-pan-y p-lg select-none"
     >
       {/* Voile : clic hors de l'image = fermeture. */}
@@ -442,13 +448,19 @@ export function ImageLightboxGroup({ children, className = "contents" }: { child
     const triggers = Array.from(rootRef.current?.querySelectorAll<HTMLElement>("[data-lightbox-src]") ?? []).filter(
       (el) => el.getClientRects().length > 0,
     );
-    const images = triggers.map((el) => ({
-      src: el.dataset.lightboxSrc!,
-      alt: el.dataset.lightboxAlt ?? "",
-      width: number(el.dataset.lightboxWidth),
-      height: number(el.dataset.lightboxHeight),
-      origin: el,
-    }));
+    const images = triggers.map((el) => {
+      // Sans dimensions données : celles de l'image de la page si elle est chargée (même fichier), pour ouvrir sans
+      // attendre la lecture du fichier (sinon délai avant l'ouverture).
+      const shown = el.querySelector("img");
+      const loaded = shown?.complete && shown.naturalWidth ? shown : null;
+      return {
+        src: el.dataset.lightboxSrc!,
+        alt: el.dataset.lightboxAlt ?? "",
+        width: number(el.dataset.lightboxWidth) ?? loaded?.naturalWidth,
+        height: number(el.dataset.lightboxHeight) ?? loaded?.naturalHeight,
+        origin: el,
+      };
+    });
     if (images.length) setState({ images, start: Math.max(0, triggers.indexOf(trigger)) });
   }, []);
 
