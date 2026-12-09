@@ -24,10 +24,13 @@ showreel_projets: |
 showreel_mots_cles:
   - Designer
   - UX
-  - UI
+  - (User  Experiences)
+  - UI 
+  - (User  Interfaces)
   - Co-Conception
   - Gamification
   - Design  Systems
+  - Double  Diamant
   - Branding
 
 # Section « Démarche UX » : bloc méthode (la description apparaît au survol, desktop et tablette avec souris)

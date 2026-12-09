@@ -67,6 +67,7 @@ function Photo({
   top,
   width,
   scene,
+  shownLayout = true,
   children,
 }: {
   left: number;
@@ -74,9 +75,25 @@ function Photo({
   width: number;
   /** Scène qui contient la photo : seul l'écran de la scène affichée charge et anime la vidéo. */
   scene: "desktop" | "mobile";
+  /** Mise en page affichée (les deux mises en page desktop sont dans la page, voir ShowreelDesktop). */
+  shownLayout?: boolean;
   children?: ReactNode;
 }) {
   const tablet = useMediaQuery(tabletQuery);
+  const imageRef = useRef<HTMLImageElement>(null);
+  /* Chargement de la page (rendu serveur et hydratation : la photo est déjà dans la page) : affichée d'emblée, la
+     photo se charge avec la page. Retour sur l'accueil depuis une autre page : masquée jusqu'à son chargement. */
+  const [shown, setShown] = useState(
+    () => typeof document === "undefined" || !!document.querySelector("[data-showreel-photo] img"),
+  );
+  // Photo déjà chargée (cache) avant l'hydratation : onLoad ne viendra plus.
+  useEffect(() => {
+    if (imageRef.current?.complete) queueMicrotask(() => setShown(true));
+  }, []);
+  /* Photo et écran s'affichent ensemble, sans animation, une fois la photo chargée (retour sur l'accueil sans intro :
+     l'écran noir n'arrive plus seul sur le fond, demande de l'utilisateur) ; fond, grille et textes restent affichés.
+     Seule animation : l'allumage de l'écran. */
+  const reveal = shown ? "" : "opacity-0";
   return (
     <div
       data-showreel-photo
@@ -84,15 +101,17 @@ function Photo({
       style={{ left: `calc(50% - ${u(left)})`, top: `calc(${u(top)} + ${shift})`, width: u(width) }}
     >
       <Image
+        ref={imageRef}
         src={photo.src}
         alt=""
         fill
         sizes="(width > 740px) 150vw, 450vw"
         priority
         quality={90}
-        className="object-cover"
+        onLoad={() => setShown(true)}
+        className={`object-cover ${reveal}`}
       />
-      <ShowreelScreen active={(scene === "desktop") === tablet} />
+      <ShowreelScreen active={shownLayout && (scene === "desktop") === tablet} shown={shown} className={reveal} />
       {children}
     </div>
   );
@@ -140,7 +159,7 @@ function PowerOn() {
    (demande de l'utilisateur), en plein écran aussi. Découpe aux bords de l'écran, sauf en bas où le rond de lecture
    déborde (demande de l'utilisateur). Vidéo provisoire (trop lourde, à remplacer). Mouvement réduit : pas d'allumage,
    la vidéo apparaît une fois chargée. */
-function ShowreelScreen({ active }: { active: boolean }) {
+function ShowreelScreen({ active, shown, className = "" }: { active: boolean; shown: boolean; className?: string }) {
   const screenRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const reduced = useMediaQuery(reducedMotionQuery);
@@ -162,7 +181,8 @@ function ShowreelScreen({ active }: { active: boolean }) {
   // (--showreel-power-on-delay), puis allumage de l'écran.
   useEffect(() => {
     const element = screenRef.current;
-    if (!element || !active) return;
+    // L'écran s'allume seulement une fois visible (photo chargée).
+    if (!element || !active || !shown) return;
     const root = document.documentElement;
     let timer = 0;
     const start = () => {
@@ -177,7 +197,7 @@ function ShowreelScreen({ active }: { active: boolean }) {
       observer.disconnect();
       window.clearTimeout(timer);
     };
-  }, [active]);
+  }, [active, shown]);
 
   const revealed = playing || (poweredOn && loaded);
 
@@ -189,7 +209,7 @@ function ShowreelScreen({ active }: { active: boolean }) {
   return (
     <div
       ref={screenRef}
-      className="pointer-events-auto absolute rounded-t-md bg-background-neutral-black [clip-path:var(--showreel-screen-clip)] [&:fullscreen]:rounded-none [&:fullscreen]:[clip-path:none]"
+      className={`${className} pointer-events-auto absolute rounded-t-md bg-background-neutral-black [clip-path:var(--showreel-screen-clip)] [&:fullscreen]:rounded-none [&:fullscreen]:[clip-path:none]`}
       style={screen}
     >
       {/* Vidéo voilée et bouton Play : apparaissent en fondu une fois l'écran allumé et la vidéo chargée. */}
@@ -284,7 +304,7 @@ function Fade({ left, top, width, until }: { left: number; top: number; width: n
 }
 
 /** Mots-clés en bandeau continu : deux copies de la liste, décalées d'une longueur de liste. */
-function Marquee({ words }: { words: string[] }) {
+function Marquee({ words, className = "w-full" }: { words: string[]; className?: string }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const reduced = useMediaQuery(reducedMotionQuery);
 
@@ -293,20 +313,34 @@ function Marquee({ words }: { words: string[] }) {
     if (!track || reduced) return;
     const list = track.firstElementChild as HTMLElement;
     let animation: Animation | undefined;
+    let current = -1;
     const start = () => {
-      animation?.cancel();
       const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
       const distance = list.offsetWidth + gap;
+      // Même longueur : on laisse tourner (un redémarrage ferait sauter le bandeau).
+      if (distance === current) return;
+      current = distance;
       const speed = parseFloat(getComputedStyle(track).getPropertyValue("--showreel-marquee-speed")) || 1;
+      // Longueur changée (polices chargées au début, redimensionnement) : on repart de la position atteinte, sans saut.
+      const offset = animation ? ((Number(animation.currentTime) || 0) * speed) / 1000 : 0;
+      animation?.cancel();
       animation = track.animate([{ transform: "translateX(0)" }, { transform: `translateX(${-distance}px)` }], {
         duration: (distance / speed) * 1000,
         iterations: Infinity,
       });
+      animation.currentTime = ((offset % distance) / speed) * 1000;
     };
-    start();
-    const observer = new ResizeObserver(start);
+    let stopped = false;
+    // Départ une fois les polices chargées : la longueur de la liste est alors définitive.
+    void document.fonts.ready.then(() => {
+      if (!stopped) start();
+    });
+    const observer = new ResizeObserver(() => {
+      if (animation) start();
+    });
     observer.observe(list);
     return () => {
+      stopped = true;
       observer.disconnect();
       animation?.cancel();
     };
@@ -314,8 +348,10 @@ function Marquee({ words }: { words: string[] }) {
 
   const list = (hidden: boolean) => (
     <div aria-hidden={hidden || undefined} className="flex shrink-0 gap-lg">
+      {/* Précision entre parenthèses (« (User Experiences) ») : écart avec le mot précédent réduit de moitié, spacing/lg
+          moins spacing/sm (demande de l'utilisateur). */}
       {words.map((word) => (
-        <p key={word} className="type-swiss-regular whitespace-pre">
+        <p key={word} className={`type-swiss-regular whitespace-pre ${word.startsWith("(") ? "-ml-sm" : ""}`}>
           {word}
         </p>
       ))}
@@ -323,8 +359,9 @@ function Marquee({ words }: { words: string[] }) {
   );
 
   return (
-    <div className="w-full overflow-hidden text-text-neutral-white">
-      <div ref={trackRef} className="flex w-max gap-lg">
+    <div className={`overflow-hidden text-text-neutral-white ${className}`}>
+      {/* Calque à part (will-change) : défilement fluide sous le fondu des bords, sans tremblement du texte. */}
+      <div ref={trackRef} className="flex w-max gap-lg will-change-transform">
         {list(false)}
         {list(true)}
       </div>
@@ -370,22 +407,25 @@ const horizon = 635;
 /* Échelle desktop selon la largeur : suit la largeur jusqu'à 1440, 1 px jusqu'à 2108, puis grandit. */
 const desktopWidthUnit = "max(min(100cqw / 1440, 1px), 100cqw / 2108)";
 
-function DesktopPhoto() {
+function DesktopPhoto({ shownLayout }: { shownLayout: boolean }) {
   return (
-    <Photo left={1056} top={-157.4} width={2108} scene="desktop">
+    <Photo left={1056} top={-157.4} width={2108} scene="desktop" shownLayout={shownLayout}>
       <div className="absolute w-max text-text-neutral-black" style={{ left: "61.8%", top: screen.top }}>
         <div className="flex w-(--showreel-info-width) flex-col gap-xs">
           <ShowreelInfo />
           <ProjectsInfo className="gap-xs" />
         </div>
       </div>
-      <ul className="absolute inset-x-0 flex justify-center gap-lg text-text-neutral-white" style={{ top: "34.79%" }}>
-        {accueil.showreel_mots_cles.map((word) => (
-          <li key={word} className="type-swiss-regular whitespace-pre mix-blend-exclusion">
-            {word}
-          </li>
-        ))}
-      </ul>
+      {/* Mots-clés en bandeau continu, comme en mobile, sur 30 % de la largeur de la photo (aperçu B). Entrée et
+          sortie : un trait blanc à chaque bord, de la hauteur de la ligne, où le texte est coupé net (choix de
+          l'utilisateur, aperçu A, trait fin --divider-width). */}
+      <div className="absolute inset-x-0 flex justify-center" style={{ top: "34.79%" }}>
+        <div className="flex w-[30%] items-stretch">
+          <span aria-hidden className="shrink-0 border-l border-shape-neutral-white" />
+          <Marquee words={accueil.showreel_mots_cles} className="min-w-0 flex-1" />
+          <span aria-hidden className="shrink-0 border-l border-shape-neutral-white" />
+        </div>
+      </div>
     </Photo>
   );
 }
@@ -393,12 +433,16 @@ function DesktopPhoto() {
 function ShowreelDesktop({ fadeUntil }: { fadeUntil?: string }) {
   const touch = useMediaQuery(touchQuery);
   const desktop = useMediaQuery(desktopQuery);
+  const pointer = desktop && !touch;
 
-  /* Écrans restreints et tablette tactile : la scène grandit pour remplir la hauteur, calée en haut. */
-  if (touch || !desktop) {
-    return (
+  /* Les deux mises en page sont dans la page et le CSS choisit (desktop-pointer) : le rendu serveur ne connaît pas
+     l'écran, et la bascule après chargement déplaçait la scène au rechargement (demande de l'utilisateur). Le JS
+     n'active que l'écran de la mise en page affichée (vidéo, allumage). */
+  return (
+    <>
+      {/* Écrans restreints et tablette tactile : la scène grandit pour remplir la hauteur, calée en haut. */}
       <div
-        className="relative w-full"
+        className="relative w-full desktop-pointer:hidden"
         style={{ ...scene(`max(${desktopWidthUnit}, ${firstScreen} / 843)`), height: `calc${firstScreen}` }}
       >
         <div aria-hidden className="absolute inset-x-0 top-0 overflow-hidden bg-neutral-50" style={{ height: u(739) }}>
@@ -406,17 +450,14 @@ function ShowreelDesktop({ fadeUntil }: { fadeUntil?: string }) {
             <AnimationGrid />
           </div>
         </div>
-        <DesktopPhoto />
+        <DesktopPhoto shownLayout={!pointer} />
         <Fade left={1054} top={647} width={2108} until={fadeUntil} />
         <FadingMessage />
       </div>
-    );
-  }
 
-  /* Desktop à la souris : scène calée sur l'horizon, juste au-dessus du message ; place en plus en haut. */
-  return (
-    <div
-      className="relative flex w-full flex-col"
+      {/* Desktop à la souris : scène calée sur l'horizon, juste au-dessus du message ; place en plus en haut. */}
+      <div
+        className="relative hidden w-full flex-col desktop-pointer:flex"
       style={{ ...scene(`min(${desktopWidthUnit}, ${firstScreen} / 843)`), height: `calc${firstScreen}` }}
     >
       <div className="relative min-h-0 flex-1">
@@ -437,12 +478,13 @@ function ShowreelDesktop({ fadeUntil }: { fadeUntil?: string }) {
               <AnimationGrid motifCenter={`calc(100svh + ${u(346)})`} />
             </div>
           </div>
-          <DesktopPhoto />
+          <DesktopPhoto shownLayout={pointer} />
           <Fade left={1054} top={647} width={2108} until={fadeUntil} />
         </div>
       </div>
       <FadingMessage inFlow />
     </div>
+    </>
   );
 }
 

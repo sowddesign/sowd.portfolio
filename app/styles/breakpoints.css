@@ -22,3 +22,6 @@
 @custom-variant project-desktop (@media (width > 1080px));
 /*   au-delà de 972px : textes et écarts à leur taille desktop (en tablette : réduits, choix de l'utilisateur). */
 @custom-variant project-wide (@media (width > 972px));
+/*   showreel de l'accueil : mise en page calée sur l'horizon en desktop à la souris (au-delà de 1300px, pointeur qui
+ *   survole), mise en page restreinte sinon. En JS : desktopQuery et touchQuery (use-media-query.ts). */
+@custom-variant desktop-pointer (@media (width > 1300px) and (hover: hover));
