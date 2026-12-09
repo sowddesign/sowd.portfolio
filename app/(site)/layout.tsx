@@ -4,6 +4,8 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { SiteIntro, introScript } from "@/components/ui/SiteIntro";
 import { AnchorScroll } from "./AnchorScroll";
 import { CenterReveal } from "./CenterReveal";
+import { HomeTopScroll } from "./HomeTopScroll";
+import { SiteBackToTop } from "./SiteBackToTop";
 import { TabName } from "./TabName";
 
 /* Pages du site : en-tête et pied de page communs, chargement du site (le UI kit reste hors de ce groupe).
@@ -18,6 +20,8 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
       <PageFooter />
       <AnchorScroll />
       <CenterReveal />
+      <HomeTopScroll />
+      <SiteBackToTop />
       <SiteIntro />
       <TabName />
     </>

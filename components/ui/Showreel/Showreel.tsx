@@ -304,7 +304,7 @@ function Fade({ left, top, width, until }: { left: number; top: number; width: n
 }
 
 /** Mots-clés en bandeau continu : deux copies de la liste, décalées d'une longueur de liste. */
-function Marquee({ words }: { words: string[] }) {
+function Marquee({ words, className = "w-full" }: { words: string[]; className?: string }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const reduced = useMediaQuery(reducedMotionQuery);
 
@@ -313,20 +313,34 @@ function Marquee({ words }: { words: string[] }) {
     if (!track || reduced) return;
     const list = track.firstElementChild as HTMLElement;
     let animation: Animation | undefined;
+    let current = -1;
     const start = () => {
-      animation?.cancel();
       const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
       const distance = list.offsetWidth + gap;
+      // Même longueur : on laisse tourner (un redémarrage ferait sauter le bandeau).
+      if (distance === current) return;
+      current = distance;
       const speed = parseFloat(getComputedStyle(track).getPropertyValue("--showreel-marquee-speed")) || 1;
+      // Longueur changée (polices chargées au début, redimensionnement) : on repart de la position atteinte, sans saut.
+      const offset = animation ? ((Number(animation.currentTime) || 0) * speed) / 1000 : 0;
+      animation?.cancel();
       animation = track.animate([{ transform: "translateX(0)" }, { transform: `translateX(${-distance}px)` }], {
         duration: (distance / speed) * 1000,
         iterations: Infinity,
       });
+      animation.currentTime = ((offset % distance) / speed) * 1000;
     };
-    start();
-    const observer = new ResizeObserver(start);
+    let stopped = false;
+    // Départ une fois les polices chargées : la longueur de la liste est alors définitive.
+    void document.fonts.ready.then(() => {
+      if (!stopped) start();
+    });
+    const observer = new ResizeObserver(() => {
+      if (animation) start();
+    });
     observer.observe(list);
     return () => {
+      stopped = true;
       observer.disconnect();
       animation?.cancel();
     };
@@ -334,8 +348,10 @@ function Marquee({ words }: { words: string[] }) {
 
   const list = (hidden: boolean) => (
     <div aria-hidden={hidden || undefined} className="flex shrink-0 gap-lg">
+      {/* Précision entre parenthèses (« (User Experiences) ») : écart avec le mot précédent réduit de moitié, spacing/lg
+          moins spacing/sm (demande de l'utilisateur). */}
       {words.map((word) => (
-        <p key={word} className="type-swiss-regular whitespace-pre">
+        <p key={word} className={`type-swiss-regular whitespace-pre ${word.startsWith("(") ? "-ml-sm" : ""}`}>
           {word}
         </p>
       ))}
@@ -343,8 +359,9 @@ function Marquee({ words }: { words: string[] }) {
   );
 
   return (
-    <div className="w-full overflow-hidden text-text-neutral-white">
-      <div ref={trackRef} className="flex w-max gap-lg">
+    <div className={`overflow-hidden text-text-neutral-white ${className}`}>
+      {/* Calque à part (will-change) : défilement fluide sous le fondu des bords, sans tremblement du texte. */}
+      <div ref={trackRef} className="flex w-max gap-lg will-change-transform">
         {list(false)}
         {list(true)}
       </div>
@@ -399,13 +416,16 @@ function DesktopPhoto({ shownLayout }: { shownLayout: boolean }) {
           <ProjectsInfo className="gap-xs" />
         </div>
       </div>
-      <ul className="absolute inset-x-0 flex justify-center gap-lg text-text-neutral-white" style={{ top: "34.79%" }}>
-        {accueil.showreel_mots_cles.map((word) => (
-          <li key={word} className="type-swiss-regular whitespace-pre mix-blend-exclusion">
-            {word}
-          </li>
-        ))}
-      </ul>
+      {/* Mots-clés en bandeau continu, comme en mobile, sur 30 % de la largeur de la photo (aperçu B). Entrée et
+          sortie : un trait blanc à chaque bord, de la hauteur de la ligne, où le texte est coupé net (choix de
+          l'utilisateur, aperçu A, trait fin --divider-width). */}
+      <div className="absolute inset-x-0 flex justify-center" style={{ top: "34.79%" }}>
+        <div className="flex w-[30%] items-stretch">
+          <span aria-hidden className="shrink-0 border-l border-shape-neutral-white" />
+          <Marquee words={accueil.showreel_mots_cles} className="min-w-0 flex-1" />
+          <span aria-hidden className="shrink-0 border-l border-shape-neutral-white" />
+        </div>
+      </div>
     </Photo>
   );
 }

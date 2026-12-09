@@ -11,8 +11,11 @@ import { commun } from "@/content/texts";
  * apparaît en fondu (--motion-duration-base / --motion-ease-out) dès que l'en-tête n'est plus visible sous l'en-tête du
  * site. Au clic, défilement doux et court vers le haut (quickScrollTo, comme la méthode).
  * Discret (demande de l'utilisateur) : --back-to-top-rest-opacity au repos, opaque au survol et au focus clavier.
+ * Autres pages du site (afterFirstScreen, demande de l'utilisateur) : même bouton et mêmes marges, qui apparaît une
+ * fois le premier écran défilé (une hauteur d'écran) ; une page sans défilement ne l'affiche jamais.
+ * Partout : il disparaît dès que le haut du pied de page atteint le milieu de l'écran (demande de l'utilisateur).
  */
-export function BackToTop() {
+export function BackToTop({ afterFirstScreen = false }: { afterFirstScreen?: boolean }) {
   const mark = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(false);
 
@@ -20,8 +23,14 @@ export function BackToTop() {
     let frame = 0;
     const check = () => {
       frame = 0;
+      const footer = document.querySelector("footer");
+      const nearFooter = !!footer && footer.getBoundingClientRect().top <= window.innerHeight / 2;
+      if (afterFirstScreen) {
+        setShown(!nearFooter && window.scrollY >= window.innerHeight);
+        return;
+      }
       const el = mark.current;
-      if (el) setShown(el.getBoundingClientRect().top <= cssPx("--page-header-height"));
+      if (el) setShown(!nearFooter && el.getBoundingClientRect().top <= cssPx("--page-header-height"));
     };
     const onChange = () => void (frame ||= requestAnimationFrame(check));
     check();
@@ -32,7 +41,7 @@ export function BackToTop() {
       window.removeEventListener("scroll", onChange);
       window.removeEventListener("resize", onChange);
     };
-  }, []);
+  }, [afterFirstScreen]);
 
   return (
     <>
