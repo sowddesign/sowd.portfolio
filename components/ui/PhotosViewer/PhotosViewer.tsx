@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore, type PointerEvent, type TransitionEvent } from "react";
 import { IconButton } from "../IconButton";
+import { ZoomTrigger } from "../ImageLightbox";
 import { useArrowKeys } from "../use-arrow-keys";
 import { commun } from "@/content/texts";
 import type { Photo } from "../Photos";
@@ -35,7 +36,9 @@ import type { Photo } from "../Photos";
  * Chevrons adaptés au fond (facultatif, adaptiveButtons ; pages projet, demande de l'utilisateur) : sous chaque
  * chevron, la luminance moyenne de la photo (ou du fond de la page là où la photo ne passe pas) choisit black ou white.
  * Seul le carrousel à défilement automatique le plus proche du centre de l'écran (et visible) défile ; les autres
- * attendent (demande de l'utilisateur).
+ * attendent (demande de l'utilisateur). Survolé à la souris, il s'arrête (demande de l'utilisateur).
+ * Dans un ImageLightboxGroup (pages projets), un clic sur la photo l'agrandit comme les autres images de la page
+ * (ZoomTrigger, « Agrandir » au curseur ; demande de l'utilisateur) ; les copies de bord de la boucle ne comptent pas.
  */
 
 export type PhotosViewerProps = {
@@ -55,7 +58,12 @@ export type PhotosViewerProps = {
   /** Voile extra/backgroundColor/hoverVisual/screeneffect sur la photo (par défaut). */
   screenEffect?: boolean;
   /** Textes des chevrons (libellé accessible et curseur) ; par défaut, ceux des photos (content/commun.md). */
-  labels?: { previous: string; next: string; cursorPrevious: string; cursorNext: string };
+  labels?: {
+    previous: string;
+    next: string;
+    cursorPrevious: string;
+    cursorNext: string;
+  };
   /** Variable CSS de la durée d'affichage d'une photo (ex. --project-graine-benchmark-interval) : passage automatique à la suivante. */
   autoplay?: string;
   /** Couleur de chaque chevron selon ce qu'il recouvre (photo ou fond de la page), au lieu de buttonColor. */
@@ -214,7 +222,12 @@ export function PhotosViewer({
   const fallback = useRef(0);
   const positionRef = useRef(position);
   const frame = useRef<HTMLDivElement>(null);
-  const pointer = useRef<{ id: number; x: number; y: number; horizontal: boolean | null } | null>(null);
+  const pointer = useRef<{
+    id: number;
+    x: number;
+    y: number;
+    horizontal: boolean | null;
+  } | null>(null);
 
   const go = (step: number) => {
     if (moving.current || count < 2) return;
@@ -272,10 +285,18 @@ export function PhotosViewer({
     return () => cancelAnimationFrame(id);
   }, [still, position]);
 
+  /** Glissé au doigt en cours ou juste fini : le clic qui suit n'agrandit pas la photo. */
+  const swiped = useRef(false);
   // Glisser au doigt (tactile et stylet ; la souris garde les chevrons).
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    swiped.current = false;
     if (event.pointerType === "mouse" || moving.current || count < 2) return;
-    pointer.current = { id: event.pointerId, x: event.clientX, y: event.clientY, horizontal: null };
+    pointer.current = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      horizontal: null,
+    };
   };
 
   const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
@@ -291,6 +312,7 @@ export function PhotosViewer({
         pointer.current = null;
         return;
       }
+      swiped.current = true;
       event.currentTarget.setPointerCapture(event.pointerId);
     }
     setStill(true);
@@ -320,14 +342,23 @@ export function PhotosViewer({
     () => centered !== null && centered === frame.current,
     () => false,
   );
+  /** Souris sur le carrousel : le défilement automatique s'arrête, et reprend à la sortie (délai complet). */
+  const [hovered, setHovered] = useState(false);
   useEffect(() => {
-    if (!autoplay || !isCentered || count < 2) return;
+    if (!autoplay || !isCentered || hovered || count < 2) return;
     const value = getComputedStyle(document.documentElement).getPropertyValue(autoplay).trim();
     const delay = value.endsWith("ms") ? parseFloat(value) : parseFloat(value) * 1000;
     if (!delay) return;
-    const id = window.setTimeout(() => goRef.current(1), delay);
+    // Photo agrandie (ImageLightbox : sa place dans la page est masquée) : le carrousel attend la fermeture, pour que
+    // l'image retourne à sa place.
+    let id = 0;
+    const tick = () => {
+      if (frame.current?.querySelector('[style*="visibility: hidden"]')) id = window.setTimeout(tick, delay);
+      else goRef.current(1);
+    };
+    id = window.setTimeout(tick, delay);
     return () => window.clearTimeout(id);
-  }, [autoplay, isCentered, count, position]);
+  }, [autoplay, isCentered, hovered, count, position]);
 
   // Index de la photo visée (une copie de bord vaut la photo qu'elle copie).
   const index = count ? (((position - 1) % count) + count) % count : 0;
@@ -336,6 +367,10 @@ export function PhotosViewer({
   const buttons = useRef<HTMLDivElement>(null);
   const [adapted, setAdapted] = useState<[ButtonColor, ButtonColor] | null>(null);
   const [loaded, setLoaded] = useState(0);
+  /** Dimensions de chaque photo chargée : place exacte de l'image en contain, d'où grandit l'agrandissement (sinon il
+      partirait du cadre entier, déformé) ; données à l'agrandissement, qui n'a pas à relire le fichier (ouverture
+      immédiate). */
+  const [dims, setDims] = useState<Record<string, { w: number; h: number }>>({});
   useEffect(() => {
     const el = frame.current;
     const row = buttons.current;
@@ -374,6 +409,14 @@ export function PhotosViewer({
       onPointerMove={onPointerMove}
       onPointerUp={onPointerEnd}
       onPointerCancel={onPointerEnd}
+      onPointerEnter={(event) => event.pointerType === "mouse" && setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+      onClickCapture={(event) => {
+        if (!swiped.current) return;
+        swiped.current = false;
+        event.preventDefault();
+        event.stopPropagation();
+      }}
       className={`relative flex size-full touch-pan-y flex-col items-center justify-center overflow-clip ${className}`}
     >
       <div
@@ -386,15 +429,89 @@ export function PhotosViewer({
             key={`${i}-${photo.src}`}
             title={photo.description}
             aria-hidden={i !== shown}
-            className="relative h-full w-full shrink-0"
+            className="relative h-full w-full shrink-0 [container-type:size]"
           >
-            <Image src={photo.src} alt={photo.description} fill sizes={sizes} quality={quality} draggable={false} onLoad={adaptiveButtons ? () => setLoaded((n) => n + 1) : undefined} className={`${fit === "contain" ? "object-contain" : "object-cover"} select-none`} />
+            {(() => {
+              const image = (
+                <Image
+                  src={photo.src}
+                  alt={photo.description}
+                  fill
+                  sizes={sizes}
+                  quality={quality}
+                  draggable={false}
+                  onLoad={(event) => {
+                    const { naturalWidth: w, naturalHeight: h } = event.currentTarget;
+                    if (w && h)
+                      setDims((all) =>
+                        all[photo.src]?.w === w && all[photo.src]?.h === h ? all : { ...all, [photo.src]: { w, h } },
+                      );
+                    if (adaptiveButtons) setLoaded((n) => n + 1);
+                  }}
+                  className={`${fit === "contain" ? "object-contain" : "object-cover"} select-none`}
+                />
+              );
+              const dim = dims[photo.src];
+              const ratio = fit === "contain" && dim ? dim.w / dim.h : undefined;
+              // Copies de bord (boucle) : pas agrandissables, la vraie photo l'est déjà.
+              const copy = count > 1 && (i === 0 || i === track.length - 1);
+              return copy ? (
+                image
+              ) : (
+                <ZoomTrigger
+                  src={photo.src}
+                  alt={photo.description}
+                  width={dim?.w}
+                  height={dim?.h}
+                  className="absolute inset-0 block size-full"
+                >
+                  {/* Zone à la taille de l'image affichée (contain) : l'agrandissement en part et y retourne. */}
+                  <span
+                    data-lightbox-visual
+                    style={
+                      ratio
+                        ? {
+                            width: `min(100cqw, 100cqh * ${ratio})`,
+                            height: `min(100cqh, 100cqw / ${ratio})`,
+                          }
+                        : undefined
+                    }
+                    className="absolute inset-0 m-auto block size-full"
+                  >
+                    {image}
+                  </span>
+                </ZoomTrigger>
+              );
+            })()}
+            {/* Mention (ex. IA) en bas à droite de l'image, comme celle des images de C-Média (caption regular,
+                faded-black-40, marge spacing/xs) ; zone à la taille de l'image affichée en contain (ratio de la photo). */}
+            {photo.mention && (
+              <div
+                aria-hidden
+                style={
+                  fit === "contain"
+                    ? {
+                        width: `min(100cqw, 100cqh * ${photo.mention.ratio})`,
+                        height: `min(100cqh, 100cqw / ${photo.mention.ratio})`,
+                      }
+                    : undefined
+                }
+                className={`pointer-events-none absolute m-auto ${fit === "contain" ? "inset-0" : "inset-0 size-full"}`}
+              >
+                <span
+                  className={`type-caption-regular absolute right-xs bottom-xs ${photo.mention.light ? "text-faded-white-40" : "text-faded-black-40"}`}
+                >
+                  {photo.mention.text}
+                </span>
+              </div>
+            )}
           </div>
         ))}
       </div>
       {screenEffect && <div aria-hidden className="pointer-events-none absolute inset-0 bg-extra-screeneffect" />}
 
-      <div ref={buttons} className="relative flex w-full items-center justify-between">
+      {/* Rangée transparente aux clics entre les chevrons : la photo dessous reste cliquable (agrandissement). */}
+      <div ref={buttons} className="pointer-events-none relative flex w-full items-center justify-between">
         <IconButton
           icon="CaretLeft"
           label={labels.previous}
@@ -402,6 +519,7 @@ export function PhotosViewer({
           variant="tertiary"
           color={adapted?.[0] ?? buttonColor}
           onClick={() => go(-1)}
+          className="pointer-events-auto"
         />
         <IconButton
           icon="CaretRight"
@@ -410,6 +528,7 @@ export function PhotosViewer({
           variant="tertiary"
           color={adapted?.[1] ?? buttonColor}
           onClick={() => go(1)}
+          className="pointer-events-auto"
         />
       </div>
 

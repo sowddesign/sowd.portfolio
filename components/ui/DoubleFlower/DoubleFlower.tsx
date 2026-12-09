@@ -899,7 +899,9 @@ export function DoubleFlower({ diamonds = false, className = "" }: DoubleFlowerP
       {/* Hauteur proportionnelle à la largeur, plafonnée à la hauteur d'écran sous l'en-tête ; libellés et textes sur la grille (choix validé). */}
       <div
         ref={desktopSceneRef}
-        className="relative hidden max-h-(--double-flower-height) overflow-clip tablet:block"
+        /* Palier de défilement : scène centrée dans l'écran sous l'en-tête (globals.css ; demande de l'utilisateur). */
+        data-scroll-palier
+        className="relative hidden max-h-(--double-flower-height) snap-center scroll-mt-[var(--page-header-height,0px)] overflow-clip tablet:block"
         style={{
           aspectRatio: `${desktopFrame.width} / ${desktopFrame.height}`,
         }}

@@ -29,8 +29,11 @@ export function ImagesCarousel({
   fullWidth = false,
   ratio,
   ratioEverywhere = false,
+  mentions = {},
 }: {
   files: string[];
+  /** Mention par fichier (ex. IA), avec le ratio de l'image (largeur / hauteur). */
+  mentions?: Record<string, { text: string; ratio: number; light?: boolean }>;
   description: string;
   labels: { previous: string; next: string };
   autoplay?: boolean;
@@ -54,7 +57,7 @@ export function ImagesCarousel({
   return (
     <div style={ratio ? ({ "--carousel-ratio": ratio } as CSSProperties) : undefined} className={`w-full overflow-clip rounded-xs ${size}`}>
       <PhotosViewer
-        photos={files.map((file) => ({ src: `${IMG}/${file}`, description, buttonColor: "white" as const }))}
+        photos={files.map((file) => ({ src: `${IMG}/${file}`, description, buttonColor: "white" as const, mention: mentions[file] }))}
         autoplay={autoplay ? "--project-graine-benchmark-interval" : undefined}
         adaptiveButtons
         fit="contain"

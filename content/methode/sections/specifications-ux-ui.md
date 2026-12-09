@@ -58,7 +58,7 @@ Lors de mon alternance chez C-Media, j'ai travaillé sur plusieurs interfaces, a
 
 ## 1. Les tickets de cas d'usage
 
-Les cas d'usage (aussi appelés use cases) étaient rédigés principalement par les PO, et parfois par les designers, sous forme de tickets : des fiches de tâche dans l'outil de suivi utilisé par l'équipe (JIRA).
+Les cas d'usage (aussi appelés use cases) étaient rédigés principalement par les PO, et parfois par les designers, sous forme de tickets : des fiches de tâche dans l'outil de suivi utilisé par l'équipe (Jira).
 
 ---
 

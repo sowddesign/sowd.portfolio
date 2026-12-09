@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useMemo, useState, type ReactNode } from "react";
+import { CursorLabel } from "@/components/ui/CursorLabel";
 import { Icon } from "@/components/ui/Icon";
 import { PhotosViewer } from "@/components/ui/PhotosViewer";
 import { RichLines } from "@/components/ui/RichText";
@@ -113,22 +114,25 @@ function TabbedScreens({
                 {/* Petit titre cliquable (headings/subheading, blanc) : montre ses écrans dans le carrousel. Onglet actif, en
                     desktop (en mobile le carrousel n'est pas à côté) : flèche ArrowRight (--icon-md) avant le titre, qui se
                     décale d'autant (écart spacing/sm), en --motion-duration-fast / --motion-ease-out (demandes de l'utilisateur). */}
-                <button
-                  type="button"
-                  aria-pressed={active === i}
-                  onClick={() => select(i)}
-                  className="type-subheading flex w-full cursor-pointer items-center text-start text-text-neutral-white"
-                >
-                  <span
-                    aria-hidden
-                    className={`hidden shrink-0 overflow-hidden transition-[width,margin] duration-(--motion-duration-fast) ease-(--motion-ease-out) motion-reduce:transition-none project-desktop:block ${
-                      active === i ? "w-(--icon-md) me-sm" : "w-0 me-0"
-                    }`}
+                {/* Texte au curseur « Afficher » (demande de l'utilisateur). */}
+                <CursorLabel label={commun.curseur_carrousel_afficher}>
+                  <button
+                    type="button"
+                    aria-pressed={active === i}
+                    onClick={() => select(i)}
+                    className="type-subheading flex w-full cursor-pointer items-center text-start text-text-neutral-white"
                   >
-                    <Icon name="ArrowRight" size="var(--icon-md)" className="block" />
-                  </span>
-                  <span className="min-w-0">{tab.nom}</span>
-                </button>
+                    <span
+                      aria-hidden
+                      className={`hidden shrink-0 overflow-hidden transition-[width,margin] duration-(--motion-duration-fast) ease-(--motion-ease-out) motion-reduce:transition-none project-desktop:block ${
+                        active === i ? "w-(--icon-md) me-sm" : "w-0 me-0"
+                      }`}
+                    >
+                      <Icon name="ArrowRight" size="var(--icon-md)" className="block" />
+                    </span>
+                    <span className="min-w-0">{tab.nom}</span>
+                  </button>
+                </CursorLabel>
                 {tab.legende && <p className="type-caption-italic">{tab.legende}</p>}
               </div>
               {tab.body}

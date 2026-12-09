@@ -13,7 +13,7 @@ import { hiddenLogoSize, type HiddenShapeData } from "./hidden-shapes";
  * Rendu canvas : plusieurs milliers de logos, dessinés un à un au fil de la découverte.
  */
 
-/** Taille du logo du motif, repère interne (comme l'éditeur et LogoDefs). */
+/** Taille du logo du motif, repère interne (comme l'éditeur et le visuel du pied de page). */
 const LOGO_UNITS = 442;
 /** Pas horizontal de la grille du motif, repère interne (rayon compté en logos). */
 const GRID_STEP = 384.54;

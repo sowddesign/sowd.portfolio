@@ -70,7 +70,7 @@ Lors du projet [graine](/projects/graine), je me suis occupé de la création et
 
 ---
 
-4. Intégrer ces composants de base dans un composant qui sera injecté dans un autre composant afin de faire les modifications une seule fois.
+4. Intégrer ces composants de base dans des composants d'usage : une modification faite dans la base se répercute partout.
 
 ---
 
@@ -79,7 +79,7 @@ Lors du projet [graine](/projects/graine), je me suis occupé de la création et
 ---
 
 5. Décliner chaque composant pour toutes les couleurs et tous les usages.
-{petit} *L'autre designer de l'équipe n'avait plus qu'à changer le texte du bouton ou encore les icônes, sans faire les modifications à chaque fois, ce qui limite en plus les erreurs.*
+{petit} *L'autre designer de l'équipe n'avait plus qu'à changer le texte du bouton ou encore les icônes, sans refaire les modifications à chaque fois, ce qui limite aussi les erreurs.*
 6. Finaliser la documentation, pour qu'un développeur puisse reprendre le projet ensuite.
 
 ## Documentation

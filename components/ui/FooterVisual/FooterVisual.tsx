@@ -6,6 +6,7 @@ import { IconButton } from "../IconButton";
 import { edgeCompanions, patternLogos } from "../LogoPattern";
 import { TextualButton } from "../TextualButton";
 import { PaintHint } from "./PaintHint";
+import type { PaintCanvas } from "./paint-canvas";
 import { PaintReveal, type PaintOverlay } from "./PaintReveal";
 import { reducedMotionQuery, touchQuery, useMediaQuery } from "../use-media-query";
 
@@ -45,8 +46,10 @@ export type FooterVisualProps = {
 export function FooterVisual({ className = "" }: FooterVisualProps) {
   const frameRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
-  // Logos colorés au survol.
-  const [painted, setPainted] = useState<ReadonlySet<string>>(() => new Set());
+  // Moteur du coloriage : il garde les logos colorés (hors de React). Seul l'avancement passe dans l'état,
+  // et ne change qu'au premier logo coloré et au dernier.
+  const engineRef = useRef<PaintCanvas>(null);
+  const [progress, setProgress] = useState({ started: false, all: false });
   // Tous les logos affichés via le bouton œil.
   const [revealed, setRevealed] = useState(false);
   const [overlay, setOverlay] = useState<PaintOverlay>({ keys: "all", visible: false, instant: false });
@@ -69,17 +72,23 @@ export function FooterVisual({ className = "" }: FooterVisualProps) {
   const logos: Logo[] = useMemo(() => patternLogos(size.width, size.height), [size]);
   // Logos coupés par le bord gauche ou droit : colorés avec leur voisin (zone de survol élargie).
   const companions = useMemo(() => edgeCompanions(logos, size.width), [logos, size.width]);
-  const paintedAll = size.width > 0 && logos.every(({ key }) => painted.has(key));
+  const paintedAll = size.width > 0 && progress.all;
   const done = revealed || paintedAll;
-  const started = painted.size > 0;
+  const started = progress.started;
+
+  // Avancement relu dans le moteur ; l'état n'est mis à jour que s'il change.
+  const syncProgress = useCallback(() => {
+    const next = engineRef.current?.progress();
+    if (next) setProgress((prev) => (prev.started === next.started && prev.all === next.all ? prev : next));
+  }, []);
+  // Nouvelle taille : d'autres logos sont affichés (tous colorés ou non).
+  useEffect(syncProgress, [logos, syncProgress]);
 
   const onPaint = useCallback(
-    (key: string) =>
-      setPainted((prev) => {
-        const keys = [key, ...(companions.get(key) ?? [])].filter((k) => !prev.has(k));
-        return keys.length ? new Set([...prev, ...keys]) : prev;
-      }),
-    [companions],
+    (key: string) => {
+      if (engineRef.current?.paint([key, ...(companions.get(key) ?? [])], !reducedMotion)) syncProgress();
+    },
+    [companions, reducedMotion, syncProgress],
   );
   const reveal = () => {
     setOverlay({ keys: "all", visible: true, instant: false });
@@ -88,8 +97,9 @@ export function FooterVisual({ className = "" }: FooterVisualProps) {
   // Reset : le calque reprend instantanément les logos colorés pendant que le motif repasse en noir
   // sans transition, puis le calque s'efface en fondu.
   const restart = () => {
-    setOverlay({ keys: revealed ? "all" : painted, visible: true, instant: true });
-    setPainted(new Set());
+    const was = engineRef.current?.clear() ?? new Set<string>();
+    setOverlay({ keys: revealed ? "all" : was, visible: true, instant: true });
+    setProgress({ started: false, all: false });
     setRevealed(false);
     setCooldown(true);
     clearTimeout(cooldownTimer.current);
@@ -113,8 +123,10 @@ export function FooterVisual({ className = "" }: FooterVisualProps) {
     >
       <PaintReveal
         frameRef={frameRef}
+        engineRef={engineRef}
+        width={size.width}
+        height={size.height}
         logos={logos}
-        painted={painted}
         overlay={overlay}
         interactive={!done && !cooldown}
         onPaint={onPaint}

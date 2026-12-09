@@ -20,7 +20,7 @@ lien: /projects/c-media
 
 [C-Media](/projects/c-media), filiale du groupe Cegedim, conçoit des solutions de communication pour les pharmacies : des supports imprimés et numériques, affichés en vitrine et dans le magasin, ainsi que des diffusions sonores.
 
-J'y ai travaillé un an en alternance, pendant mon mastère UX. J'ai participé à la conception de plusieurs outils numériques, de la recherche auprès des utilisateurs jusqu'aux maquettes.
+J'y ai travaillé un an en alternance, pendant mon Mastère UX Design. J'ai participé à la conception de plusieurs outils numériques, de la recherche auprès des utilisateurs jusqu'aux maquettes.
 
 J'ai travaillé aux côtés d'un lead designer (le designer référent de l'équipe), des PO/PM (qui définissent les priorités du produit) et des développeurs.
 
@@ -40,4 +40,4 @@ J'ai travaillé aux côtés d'un lead designer (le designer référent de l'équ
 
 >>
 
-> Alternance 2025-2026 (Mastère UX Design).
+> Alternance 2025–2026 (Mastère UX Design).

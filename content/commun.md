@@ -104,6 +104,8 @@ curseur_photos_suivante: Suivante
 curseur_photos_fermer: Fermer
 curseur_champ_supprimer: Supprimer
 curseur_agrandir: Agrandir
+# Titres cliquables liés à un carrousel (benchmark, wireframes…) : montrent leurs écrans
+curseur_carrousel_afficher: Afficher
 # Texte au curseur sur « Méthode : double diamant » (accueil) : invite à regarder le schéma dessous
 curseur_regarder_dessous: Regarder en dessous
 # Contrôles de la vidéo : texte au curseur
@@ -150,7 +152,7 @@ double_developper: développer
 double_livrer: livrer
 # Textes de chaque étape ; [mot]{brand} met un mot en couleur ; retour à la ligne : écrire le texte après « | » sur plusieurs lignes (comme double_texte_diamants)
 double_texte_diamants: |
-  Le [Double Diamant]{brand} me permet de partir d'un problème pour mieux comprendre les besoins des utilisateurs, puis de tester plusieurs pistes avant de livrer une solution qui y répond.
+  Le [double diamant]{brand} me permet de partir d'un problème pour mieux comprendre les besoins des utilisateurs, puis de tester plusieurs pistes avant de livrer une solution qui y répond.
 double_texte_probleme: |
   [Comprendre le problème]{brand} : 
   Je pars d'une question large. Ce que j'apprends auprès des utilisateurs m'aide à préciser le problème.

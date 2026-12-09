@@ -8,13 +8,13 @@
 # Contexte
 contexte_titre: Contexte
 contexte_paragraphes:
-  - "graine est une application mobile pour [apprendre à s'occuper de ses plantes]{bright} en s'amusant : acheter des graines, les planter, les entretenir, gagner des points, recommencer."
-  - "C'est mon [projet de fin d'études]{bright} du Mastère UX Design (ICAN, 2024–2026), réalisé en duo avec Lenny Brugier. Il s'appuie sur mon mémoire sur la [gamification des outils professionnels]{bright} : une gamification personnalisable peut rendre accessible une activité perçue comme difficile, en motivant sans jamais punir."
+  - "graine est une application mobile pour [apprendre à s'occuper de ses plantes en s'amusant]{bright} : \n« acheter des graines, les planter, les entretenir, gagner des points, recommencer. »"
+  - "C'est mon [projet de fin d'études]{bright} du Mastère UX Design (ICAN, 2024–2026), réalisé en duo. Il s'appuie sur mon [mémoire](https://drive.google.com/file/d/18pLLm9aCHyzl3-mVgaLaiHO6d_9BaCYk/view?usp=sharing) sur la [gamification des outils professionnels]{bright} : une gamification personnalisable peut rendre accessible une activité perçue comme sérieuse ou difficile, en encourageant plutôt qu'en pénalisant."
 roles:
   - UX / UI Designer
   - UX researcher
   - Direction artistique
-  - Design system manager
+  - Design System Manager
   - Documentation
 
 # Encart en bas de chaque phase : texte à gauche, deux boutons à droite
@@ -48,16 +48,22 @@ phase_4_encart: "Ma façon de traiter la phase Livrer est détaillée méthode p
 idees_titre: Mindmapping & brainstorming
 mindmapping_label: "Mindmapping"
 # Précision en italique sous le petit titre
-mindmapping_sous_titre: "carte mentale"
-mindmapping_texte: "Nous sommes partis de trois mots clés liés à nos deux mémoires : gamification, jeu vidéo et sérieux. La carte mentale construite autour d'eux a fait émerger une intention : [rendre accessible un sujet sérieux]{bright} grâce aux codes du jeu vidéo."
+mindmapping_sous_titre: "Carte mentale en français"
+mindmapping_texte: "Nous sommes partis de trois mots clés liés à nos deux mémoires :"
+# Liste numérotée, comme les idées du brainstorming
+mindmapping_mots_cles:
+  - Gamification
+  - Jeux vidéo
+  - Sérieux
+mindmapping_finale: "La carte mentale construite autour d'eux a fait émerger une intention : [rendre accessible un sujet sérieux]{bright} grâce aux codes du jeu vidéo." 
 brainstorming_label: "Brainstorming"
-brainstorming_sous_titre: "remue-méninges"
-brainstorming_texte: "Cette carte mentale a lancé un atelier de brainstorming avec une seule règle : tout dire, sans limite. Nous en avons retenu [trois idées]{bright}, puis pesé le pour et le contre de chacune :"
+brainstorming_sous_titre: "Remue-méninges en français"
+brainstorming_texte: "Cette carte mentale a permis de lancer un atelier de brainstorming avec une seule règle : dire toutes nos idées, sans limite. Nous en avons retenu [trois]{bright}, puis pesé le pour et le contre de chacune :"
 brainstorming_idees:
-  - Une application pour apprendre à jardiner en s'amusant.
-  - Une application de géocaching de randonnée, façon course d'orientation.
-  - Une application pour suivre l'éducation de son animal de compagnie.
-brainstorming_finale: "**[Idée finale]{bright}** : nous avons combiné les deux premières. Le joueur s'occupe de ses plantes chez lui, puis l'application l'incite à [sortir]{bright} pour retrouver ces mêmes plantes dehors."
+  - Une application pour [apprendre à jardiner en s'amusant]{bright}.
+  - Une application de [géocaching de randonnée]{bright}, façon course d'orientation.
+  - Une application pour [suivre l'éducation de son animal]{bright} de compagnie.
+brainstorming_finale: "**[Idée finale]{bright}** : nous avons combiné les deux premières. \nLe joueur [s'occupe de ses plantes chez lui]{bright}, puis l'application l'incite à [sortir]{bright} pour retrouver ces mêmes plantes dehors."
 mindmapping_image_description: Carte mentale autour de la gamification, du jeu vidéo et du sérieux
 brainstorming_image_description: Idées retenues du brainstorming, avec leurs avantages et leurs inconvénients
 
@@ -65,12 +71,17 @@ brainstorming_image_description: Idées retenues du brainstorming, avec leurs av
 recherche_titre: Recherche documentaire
 recherche_image_description: Recherche documentaire
 # Texte sous le titre, avant les chiffres clés
-recherche_intro: "Avant de concevoir, nous avons vérifié trois points : l'efficacité de la gamification, la perception du jardinage et la place du jeu vidéo pour les Français."
+recherche_intro: "Nous avons souhaité vérifier trois points :"
+# Liste numérotée sous le texte
+recherche_points:
+  - L'efficacité de la gamification sur la motivation et l'apprentissage
+  - La perception du jardinage par les Français
+  - La place qu'occupe le jeu vidéo dans le quotidien des Français
 chiffres_label: "Chiffres clés"
 # Chiffres clés : chiffre, légende, source (texte du lien) et lien de la source
 chiffres:
   - chiffre: "+1 609"
-    legende: pas par jour en moyenne avec un programme gamifié
+    legende: "[pas par jour]{bright} en moyenne grâce à un programme gamifié"
     source: Méta-analyse de 16 essais, Journal of Medical Internet Research
     lien: https://www.jmir.org/2022/1/e26779
   - chiffre: "89 % vs 74 %"
@@ -85,7 +96,7 @@ chiffres:
     legende: des 18–34 ans jouent aux jeux vidéo
     source: SELL, 2024
     lien: https://www.sell.fr/sites/default/files/essentiel-jeu-video/ejv_octobre_2024_0.pdf
-freins: "**[Les freins identifiés]{bright}** : le [manque de confiance]{bright} en ses capacités, des plantes jugées peu durables, et des graines perçues comme économiques mais « réservées aux connaisseurs » ([Kantar pour Valhor, 2025](https://www.valhor.fr/actualites/etude-kantar-sur-les-freins-des-francais-a-lachat-de-vegetaux-partie-1))."
+freins: "**[Les freins identifiés]{bright}** : le manque de confiance en ses capacités, des plantes jugées peu durables, et des graines perçues comme économiques mais « réservées aux connaisseurs » ([Kantar pour Valhor, 2025](https://www.valhor.fr/actualites/etude-kantar-sur-les-freins-des-francais-a-lachat-de-vegetaux-partie-1))."
 
 # Questionnaire
 questionnaire_titre: Questionnaire
@@ -112,18 +123,18 @@ benchmark_intro: "Nous avons analysé trois applications qui couvrent chacune un
 benchmark_applications:
   - nom: PictureThis
     description: Identification et diagnostic des plantes par photo.
-    retenir: "À retenir : une [aide pas à pas]{bright} pour bien cadrer la photo, et de vraies photos de joueurs sur les fiches plantes."
-    eviter: "À éviter : le rappel d'arrosage demande un intervalle à un novice qui ne le connaît pas, une [proposition par défaut]{bright} pourrait être intéressante."
+    retenir: "À retenir : une aide pas à pas pour bien cadrer la photo, et de [vraies photos de joueurs]{bright} sur les fiches plantes."
+    eviter: "À éviter : le rappel d'arrosage demande un intervalle à un novice qui ne le connaît pas ; une valeur par défaut serait plus adaptée."
     ecrans: benchmark-picturethis-1.webp, benchmark-picturethis-2.webp, benchmark-picturethis-3.webp, benchmark-picturethis-4.webp, benchmark-picturethis-5.webp, benchmark-picturethis-6.webp
   - nom: Groww
     description: Aide au jardinage selon la saison, la météo et la géolocalisation.
-    retenir: "À retenir : un planning qui regroupe les tâches de toutes ses plantes. L'identification par pourcentage de correspondance a inspiré nos [quiz de reconnaissance]{bright}."
-    eviter: "À éviter : des conseils en [texte dense]{bright}, des boutons trop petits et une accessibilité faible."
+    retenir: "À retenir : un [planning]{bright} qui regroupe les [tâches d'entretien de toutes ses plantes]{bright}. L'identification par pourcentage de correspondance a inspiré nos quiz de reconnaissance."
+    eviter: "À éviter : des conseils en texte dense, des boutons trop petits et une accessibilité faible."
     ecrans: benchmark-groww-1.webp, benchmark-groww-2.webp, benchmark-groww-3.webp, benchmark-groww-4.webp, benchmark-groww-5.webp, benchmark-groww-6.webp
   - nom: Komoot
     description: Planification d'itinéraires de randonnée et de vélo.
     retenir: "À retenir : une carte des points d'intérêt avec un panneau de détails qui remonte depuis le bas de l'écran, et des [événements créés par la communauté]{bright}."
-    eviter: "À éviter : un classement par niveau peu adapté aux [joueurs occasionnels]{bright}."
+    eviter: "À éviter : un classement par niveau peu adapté aux joueurs occasionnels."
     ecrans: benchmark-komoot-1.webp, benchmark-komoot-2.webp, benchmark-komoot-3.webp, benchmark-komoot-4.webp, benchmark-komoot-5.webp, benchmark-komoot-6.webp
 # Texte alternatif d'un écran (suivi du nom de l'application)
 benchmark_ecran_description: Écran de l'application
@@ -154,11 +165,11 @@ persona_fiches:
   - cible: principal
     nom: Sara H.
     photo: persona-sara.webp
-    age: "24"
+    age: "24 ans"
     metier: Ingénieure agroalimentaire
     habite: Paris, France
     statut: Vit seule
-    plantes: 4 en intérieur
+    plantes: 4 d'intérieur
     citation: "Le bonheur est une graine qui, lorsqu'on la cultive avec amour et patience, fleurit en un jardin intérieur qui embaume chaque instant de vie."
     auteur: "– Taha-Hassine Ferhat."
     biographie: "Sara s’intéresse aux plantes principalement pour l’aspect décoratif et apaisant. Elle a peu de connaissances et maîtrise mal leur entretien. Comme le jardinage lui semble contraignant, elle en prend peu soin. Elle pourrait être motivée par une [expérience amusante]{bright}, avec des rappels pour arroser ou tailler."
@@ -199,7 +210,7 @@ persona_listes:
   - { cible: secondaire, liste: attentes, texte: "Passer du temps dehors, l’écran en support" }
   - { cible: secondaire, liste: attentes, texte: Avoir une raison pour s’occuper du jardin et des plantes d’intérieur }
   - { cible: secondaire, liste: attentes, texte: Être guidés pour s’occuper de plantes depuis la plantation }
-  - { cible: secondaire, liste: frustrations, texte: "Ne pas s’amuser, par manque de défis de découverte ou de sorties" }
+  - { cible: secondaire, liste: frustrations, texte: "Ne pas s’amuser, par manque de défis ou de sorties" }
   - { cible: secondaire, liste: frustrations, texte: Des termes trop compliqués pour un novice ou un enfant }
   - { cible: secondaire, liste: frustrations, texte: Ne plus rien apprendre une fois à l’aise }
   - { cible: secondaire, liste: frustrations, texte: Une communauté trop peu présente }
@@ -209,8 +220,8 @@ persona_listes:
   - { cible: secondaire, liste: motivations_2, texte: Être plus assidus sur l’entretien }
 # Appareils et applications : « groupe » vaut appareils ou applications ; « icone » = nom d'un fichier de public/icons.
 persona_outils:
-  - { cible: principal, groupe: appareils, icone: DeviceMobileCamera, texte: Mobile (90%) }
-  - { cible: principal, groupe: appareils, icone: Desktop, texte: Ordinateur (10%) }
+  - { cible: principal, groupe: appareils, icone: DeviceMobileCamera, texte: Mobile (90 %) }
+  - { cible: principal, groupe: appareils, icone: Desktop, texte: Ordinateur (10 %) }
   - { cible: principal, groupe: applications, icone: Duolingo, texte: Duolingo }
   - { cible: principal, groupe: applications, icone: InstagramLogoFill, texte: Instagram }
   - { cible: principal, groupe: applications, icone: GoogleLogoFill, texte: Google }
@@ -221,7 +232,7 @@ persona_outils:
   - { cible: secondaire, groupe: applications, icone: RedditLogoFill, texte: Reddit }
 
 # User journey (comme Flash Invaders) : titre, catégories des cases, boutons du mobile
-user_journey_titre: User journey
+user_journey_titre: User journey (Sara)
 user_journey_sous_titre: "Basé sur la cible principale : Sara"
 user_journey_etape_label: Étape
 user_journey_contexte_label: Contexte
@@ -232,6 +243,10 @@ user_journey_painpoint_label: Painpoint
 user_journey_precedente: Étape précédente
 user_journey_suivante: Étape suivante
 user_journey_voir_etape: Voir l'étape
+# Boutons d'affichage du user journey (desktop) : normal, 3 tuiles, 2 tuiles.
+user_journey_vue_normale: 4 étapes
+user_journey_vue_3: 3 étapes
+user_journey_vue_2: 2 étapes
 # Une étape par bloc ; case vide : "" (la catégorie seule s'affiche).
 # emotion : nom d'une icône de public/icons ; emotion_hauteur : position de l'émotion, de 0 (haut) à 160 (bas).
 user_journey_etapes:
@@ -246,7 +261,7 @@ user_journey_etapes:
   - titre: "2. Voir l’état de sa plante"
     contexte: "Elle a peu de temps, elle doit partir, mais elle voit qu’une plante va mal."
     motivations: ""
-    pensees: "“Mince, on dirait qu’il y a un problème.”"
+    pensees: "« Mince, on dirait qu’il y a un problème. »"
     insight: "Sans expérience, difficile de savoir quoi faire."
     painpoint: ""
     emotion: "SmileySadFill"
@@ -254,7 +269,7 @@ user_journey_etapes:
   - titre: "3. Prendre une photo de sa plante"
     contexte: "Elle prend une photo dans le but de demander à ses collègues."
     motivations: "Pouvoir garder une trace."
-    pensees: "“Peut-être que quelqu’un pourra m’aider.”"
+    pensees: "« Peut-être que quelqu’un pourra m’aider. »"
     insight: ""
     painpoint: "Beaucoup d’interruptions et de changements d’application."
     emotion: "SmileyMehFill"
@@ -264,37 +279,37 @@ user_journey_etapes:
     motivations: "Profiter de l’expérience des autres."
     pensees: ""
     insight: "Son premier réflexe est de demander à des proches au lieu de regarder directement sur Internet."
-    painpoint: ""
+    painpoint: "Beaucoup de temps entre le constat et une réponse sur une cause possible."
     emotion: "SmileyMehFill"
     emotion_hauteur: "110"
   - titre: "5. Effectuer une recherche par image"
     contexte: "Elle envoie la photo sur la recherche par image de Google, qui affiche un pourcentage de probabilité pour chaque maladie possible."
-    motivations: "Accéder à un grand nombre de données."
-    pensees: "“Internet n’est pas pratique pour les cas précis.”"
+    motivations: "Accéder à des connaissances qu'elle n'a pas."
+    pensees: "« Rechercher sur Internet, ce n’est pas pratique pour un cas précis. »"
     insight: ""
-    painpoint: "Passer par plusieurs applications pour un seul besoin."
+    painpoint: "Beaucoup d'applications différentes pour un seul besoin, sans jamais de certitude."
     emotion: "SmileyBlankFill"
     emotion_hauteur: "122"
   - titre: "6. Analyser les solutions"
     contexte: "Parmi les propositions, elle en choisit une d’après les photos, mais cela reste subjectif."
     motivations: "Pouvoir se rendre compte de tout ce qui existe."
-    pensees: "“Il n’y a pas de point noir sur la mienne…”"
+    pensees: "« Il n’y a pas de point noir sur la mienne… »"
     insight: ""
-    painpoint: "Trop d’informations peu pertinentes."
+    painpoint: "Elle est noyée sous une masse d’informations dont beaucoup sont peu pertinentes."
     emotion: "SmileyNervousFill"
     emotion_hauteur: "92"
   - titre: "7. Essayer une solution"
     contexte: "Elle mélange des produits du quotidien, comme du bicarbonate."
     motivations: ""
-    pensees: "“En espérant que ça marche.”"
-    insight: "Sûre du diagnostic, elle achèterait un produit adapté."
-    painpoint: "Trop d’incertitude."
+    pensees: "« J’espère que je ne vais pas aggraver la situation. »"
+    insight: "Sûre du diagnostic, elle pourrait investir dans un produit adapté."
+    painpoint: "Beaucoup d’incertitude."
     emotion: "SmileyFill"
     emotion_hauteur: "50"
   - titre: "8. Vérifier l’état de la plante"
     contexte: "La plante reprend sa forme initiale ou tend vers une amélioration."
     motivations: ""
-    pensees: "“J’espère que je ne vais pas aggraver la situation.”"
+    pensees: "« Parfait, heureusement que ça a fonctionné. »"
     insight: ""
     painpoint: "Si la solution ne fonctionne pas, elle ne saura pas pourquoi."
     emotion: "SmileyLaughFill"
@@ -302,7 +317,7 @@ user_journey_etapes:
   - titre: "9. Reprendre sa routine d’arrosage"
     contexte: "Par manque de connaissances, elle pense à arroser quand elle voit que la plante commence à tomber."
     motivations: ""
-    pensees: "“Je ne sais jamais quand arroser.”"
+    pensees: "« Je ne sais jamais quand arroser, changer la terre ou replanter. »"
     insight: "Des rappels quotidiens l’aideraient à mieux s’en occuper."
     painpoint: ""
     emotion: "SmileyMehFill"
@@ -311,7 +326,12 @@ user_journey_etapes:
 # Problématique (texte provisoire)
 problematique_titre: Problématique
 problematique_label: "Raisonnement"
-problematique_texte: "Mon mémoire a montré qu'une [gamification bien pensée]{bright} rend une activité sérieuse plus accessible, à condition de respecter les limites de chacun.\nOr nos recherches ont révélé que l'entretien des plantes est justement vécu comme une [contrainte]{bright}, surtout par manque de confiance en ses capacités.\nComme les 18–34 ans, qui ressentent le plus cette contrainte, sont aussi ceux qui jouent le plus aux jeux vidéo, la gamification devenait une réponse naturelle. Restait à savoir comment rendre l'activité [engageante]{bright} sans la réserver aux connaisseurs, ni aux joueurs."
+# Un paragraphe par ligne : « Libellé : texte » (libellé en jaune et en gras)
+problematique_paragraphes:
+  - "Le constat : l'entretien des plantes est vécu comme une contrainte, faute de confiance en ses capacités."
+  - "La piste : les 18–34 ans (les plus concernés) sont aussi ceux qui jouent le plus aux jeux vidéo. La gamification devient une réponse naturelle."
+  - "La condition : mon mémoire l'a montré, elle ne fonctionne que si elle respecte les limites de chacun."
+  - "La question : comment rendre l'entretien des plantes engageant, sans le réserver aux connaisseurs ni aux joueurs ?"
 # Image : nom d'un fichier de public/projects/graine/ (vide : pas d'image)
 problematique_image: problematique.webp
 problematique_image_description: Problématique
@@ -321,7 +341,7 @@ problematique_image_description: Problématique
 # Benchmark des jeux : une application par bloc, ses écrans dans le carrousel
 jeux_titre: Benchmark
 jeux_sous_titre: Jeux et applications gamifiées
-jeux_texte: "La gamification reprend les codes du jeu : nous avons donc analysé des jeux mobiles et une application gamifiée, pour leur gestion de l'espace et leurs [leviers de motivation]{bright}."
+jeux_texte: "La gamification reprend les codes du jeu : nous avons donc [analysé des jeux mobiles et une application gamifiée]{bright}, pour leur gestion de l'espace et leurs leviers de motivation."
 jeux_applications:
   - nom: Pokémon GO
     texte: "Un inventaire qui affiche beaucoup d'informations dans peu d'espace, des quêtes claires et des [récompenses rares]{bright}, donc engageantes."
@@ -334,7 +354,7 @@ jeux_applications:
     ecrans: benchmark-duolingo-1.webp, benchmark-duolingo-2.webp, benchmark-duolingo-3.webp, benchmark-duolingo-4.webp, benchmark-duolingo-5.webp, benchmark-duolingo-6.webp
 
 # Atelier d'idéation
-atelier_titre: Atelier d'idéation
+atelier_titre: Atelier d'idéation UI
 atelier_organisation_label: "Organisation"
 atelier_organisation: "Pour faire la [transition]{bright} entre la recherche et le maquettage, nous avons réuni dix participants, répartis en deux groupes de cinq."
 atelier_deroule_label: "Déroulé"
@@ -342,7 +362,12 @@ atelier_deroule:
   - "Ice-breaker : chaque groupe dessine une plante, puis le fruit de celle de l'autre groupe."
   - "Visualisation des plantes : chacun dessine l'écran qui affiche toutes les plantes, puis le groupe garde les [deux meilleures propositions]{bright}."
   - "Ma plante et son entretien : à partir de ces deux propositions, les groupes dessinent la suite sur des écrans plus longs, puis présentent leurs choix."
-atelier_ecrans: atelier-1.webp, atelier-2.webp, atelier-3.webp
+atelier_ecrans: atelier-dessins-reference.webp, atelier-dessin-tomate.webp, atelier-ia-2.webp, atelier-ia-1.webp, atelier-1.webp, atelier-2.webp, atelier-3.webp
+# Images du carrousel réalisées avec l'IA : mention en bas à droite de l'image
+atelier_ecrans_ia: atelier-ia-1.webp, atelier-ia-2.webp
+# Parmi elles, mention en blanc 40 % (fond sombre) ; les autres en noir 40 %
+atelier_ecrans_ia_blanc: atelier-ia-1.webp
+mention_ia: "Visuel réalisé avec l'IA"
 atelier_image_description: Écrans dessinés pendant l'atelier d'idéation
 atelier_precedente: Photo précédente
 atelier_suivante: Photo suivante
@@ -352,7 +377,8 @@ arborescence_titre: Arborescence
 arborescence_methode_label: "Méthode"
 arborescence_methode:
   - "Les pages principales sont réparties en [deux groupes]{bright}."
-  - Les pop-ups ne sont pas considérées comme des pages, car elles se superposent au contenu.
+# Précision sous la méthode (captionText/italic)
+arborescence_note: "Les pop-ups ne sont pas considérées comme des pages, car elles se superposent au contenu."
 arborescence_groupes:
   - "En-tête : Profil · Boutique · Social"
   - "Barre de navigation : Accueil · Herbier · Photo · Missions · Sorties (carte)"
@@ -412,9 +438,9 @@ scenario_sous_titre: "« La sortie du week-end » avec Jules, Victor et Jade"
 scenario_mission: "Mission : trouver une fleur de lotus"
 # Étapes du scénario ; une ligne qui commence par « - » est une sous-liste de l'étape d'avant.
 scenario_etapes:
-  - "Une notification annonce à Jules un événement ce week-end, tout près de chez eux : le jardin aquatique du parc botanique ouvre."
-  - "Deux missions y sont liées : photographier un lotus en fleur et cinq familles de plantes aquatiques. Un [sticker exclusif]{bright} est en jeu."
-  - Sur place, la famille avance dans ses autres missions en photographiant les plantes du jardin.
+  - "Une notification annonce à Jules un [événement]{bright} ce week-end, tout près de chez eux : le jardin aquatique du parc botanique ouvre."
+  - "Deux [missions]{bright} y sont liées : photographier un lotus en fleur et cinq familles de plantes aquatiques. Un sticker exclusif est en jeu."
+  - Sur place, la famille avance dans ses autres missions en photographiant les mêmes plantes que dans leur jardin.
   - Dans la partie aquatique, c'est Jade qui part à la recherche du lotus.
   - "Sa photo termine la mission : le sticker du lotus éclot d'un nénuphar et rejoint leur profil."
 # Visuels (public/projects/graine/), séparés par des virgules ; vide : pas de visuel
@@ -423,16 +449,16 @@ scenario_visuel_description: Visuel du scénario d'usage
 
 # Wireframes : un niveau par bloc, ses écrans dans le carrousel
 wireframes_titre: Wireframes
-wireframes_texte: "Nous sommes passés du papier à l'écran par étapes, pour valider [la structure avant le style]{bright}."
+wireframes_texte: "Nous sommes passés du papier à l'écran par étapes, pour [valider la structure avant le style]{bright}."
 wireframes_niveaux:
   - nom: Papier
     texte: "Rendre le projet tangible rapidement, [itérer en quelques secondes]{bright} et faire tester sans prototype."
     ecrans: wireframes-papier-1.webp, wireframes-papier-2.webp, wireframes-papier-3.webp, wireframes-papier-4.webp, wireframes-papier-5.webp, wireframes-papier-6.webp
   - nom: Manifeste
-    texte: "Un premier écran assez abouti pour fixer le style et la [hiérarchie de l'information]{bright}."
+    texte: "Designer un premier écran assez abouti pour [fixer le style]{bright} et la [hiérarchie de l'information]{bright}."
     ecrans: wireframes-manifeste-1.webp, wireframes-manifeste-2.webp
   - nom: Mid-fi / hi-fi
-    texte: "Le plus d'écrans possible en moyenne fidélité, puis des écrans finis en [niveaux de gris]{bright}. Il ne restait plus qu'à appliquer la direction artistique."
+    texte: "En suivant le manifeste, l'UI designer a créé plusieurs écrans en moyenne fidélité (en [niveaux de gris]{bright}). Il ne restait plus qu'à appliquer la direction artistique."
     ecrans: wireframes-fidelite-1.webp, wireframes-fidelite-2.webp, wireframes-fidelite-3.webp, wireframes-fidelite-4.webp
 wireframes_ecran_description: Wireframe
 wireframes_ecran_precedent: Écran précédent
@@ -441,11 +467,16 @@ wireframes_ecran_suivant: Écran suivant
 # Concept art
 concept_titre: Concept art
 concept_sous_titre: Augmenté par IA
-concept_texte: "Nos premiers essais sur Nano Banana (le générateur d'images de Google) n'étant pas concluants, nous avons travaillé avec une [artiste IA]{bright} ([CreativMaryam](https://www.linkedin.com/in/mariammouzoul/)) sur un concept art."
+concept_texte_label: "Dessin amélioré avec l'IA"
+concept_texte: "Comme pour chaque étape créative du projet, nous avons d'abord [dessiné]{bright} le concept art sur papier. Pour le rendre plus présentable, nous l'avons ensuite [passé dans Nano Banana]{bright} (le générateur d'images de Google)."
+# Sous le texte, en italique
+concept_artiste: "Faute de résultats concluants, nous avons [fait appel à une artiste IA]{bright} ([CreativMaryam](https://www.linkedin.com/in/mariammouzoul/)) pour le finaliser."
 concept_apport_label: "Tapisserie de stickers"
-concept_apport: "La tapisserie verticale, à droite du visuel, nous a inspiré la nôtre, composée de stickers. Premier test : la photo d'une [capucine]{bright} transformée en sticker, concrète comme le jardinage et amusante à collectionner."
+concept_apport: "La tapisserie verticale, à droite du visuel, nous a inspirés pour notre direction artistique, composée de stickers."
+# Sous le texte : « Libellé : texte » (libellé en jaune et en gras, italique)
+concept_test: "Premier test : la photo d'une capucine transformée en sticker. Ce sticker a ensuite été multiplié et disposé pour former notre tapisserie."
 # Visuels (public/projects/graine/), séparés par des virgules ; vide : pas de visuel
-concept_visuels: concept-art-2.webp, concept-art-1.webp
+concept_visuels: concept-art-2.webp, concept-art-1.webp, concept-motifs-1.webp, concept-motifs-2.webp, concept-motifs-3.webp
 concept_visuel_description: Concept art
 concept_precedent: Visuel précédent
 concept_suivant: Visuel suivant
@@ -455,23 +486,29 @@ concept_suivant: Visuel suivant
 da_titre: Direction artistique
 da_sous_titre: Des stickers et des fleurs
 da_ton_label: "Sérieux mais amical"
-da_ton: "Une base sobre, qui rappelle le côté scientifique des plantes, adoucie par l'[UX writing]{bright} (tutoiement, jeux de mots), les micro-interactions et des titres en minuscules."
+da_ton: "Une base sobre, qui rappelle le côté scientifique des plantes, adoucie par l'[UX writing]{bright} (tutoiement, jeux de mots), les micro-interactions et les titres en minuscules."
 da_stickers_label: "Les stickers"
-da_stickers: "Chaque plante est photographiée telle qu'elle est dans la nature, puis déclinée en [deux stickers]{bright} :"
+da_stickers: "Chaque plante est photographiée telle qu'elle est dans la nature, puis déclinée en deux stickers :"
 da_stickers_liste:
-  - "un sticker uni (la fleur ou une feuille, avec un liseré blanc) pour les badges et les rappels ;"
-  - un sticker pattern (motif répété), créé avec Figma Pattern, pour les en-têtes de fiches et les articles.
+  - "Sticker uni : la fleur ou une feuille, avec un liseré blanc, pour [les badges et les rappels]{bright}"
+  - "Sticker pattern : un motif répété, créé avec Figma Pattern, pour les en-têtes de fiches et les articles"
 da_couleurs_label: "Des couleurs tirées des plantes"
-da_couleurs: "L'interface [prend la couleur de la plante]{bright} affichée à l'écran, et change dès qu'une autre prend sa place. Pour cela, une couleur est tirée de la photo de chaque plante, en mode clair et en mode sombre. Elle est vérifiée pour offrir un [contraste suffisant]{bright} (norme d’accessibilité [WCAG, niveau AA](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)), puis déclinée en palette."
+da_couleurs: "L'[interface prend la couleur de la plante affichée à l'écran]{bright}, et change dès qu'une autre prend sa place. Pour cela, une couleur est tirée de la photo de chaque plante, en mode clair et en mode sombre. Elle est vérifiée pour offrir un [contraste suffisant]{bright} (norme d’accessibilité [WCAG, niveau AA](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)), puis déclinée en palette."
 da_couleurs_note: "Elle s'appliquera [automatiquement]{bright}, sur le principe des couleurs dynamiques de Material 3, le système de design de Google."
 da_signaux_label: "Couleurs de signaux"
-da_signaux: "Les plantes étant souvent vertes et les fleurs souvent rouges, ces couleurs [ne peuvent pas servir de signal]{bright} de succès ou d'échec."
-da_signaux_iteration: "Sur plusieurs itérations, nous avons retenu le dernier :"
+da_signaux: "Les plantes étant souvent [vertes]{bright} et les fleurs souvent [rouges]{bright}, ces couleurs [ne peuvent pas servir de signal]{bright} de succès ou d'échec."
+da_signaux_iteration: "Après plusieurs itérations, nous avons retenu :"
 da_signaux_liste:
   - "succès : la couleur principale sur fond blanc ;"
   - "échec : le blanc sur fond noir, et, pour les actions à risque, un bouton au simple contour noir."
+# Sous la liste (captionText/italic)
+da_signaux_choix: "La version que nous avons choisie est la quatrième."
 da_typographies_label: "Typographies"
-da_typographies: Alan Sans pour les titres et les boutons, Albert Sans pour le texte courant.
+# Un paragraphe par ligne
+da_typographies:
+  - "Deux typographies disponibles sur Google Fonts, choisies pour être complémentaires."
+  - "[Alan Sans](https://fonts.google.com/specimen/Alan+Sans), dessinée par Raphaël Ronot pour l'assurance santé Alan, sert aux [titres]{bright} et aux [boutons]{bright}. Ses formes épaisses et arrondies [attirent l'œil tout en inspirant confiance]{bright}."
+  - "[Albert Sans](https://fonts.google.com/specimen/Albert+Sans), dessinée par Andreas Rasmussen, sert au [texte courant]{bright}. Sa construction géométrique et sobre garantit la [lisibilité des contenus]{bright} plus longs."
 da_stickers_image_description: "Photo d'une fleur d'hibiscus, puis son sticker uni et son sticker pattern"
 da_palette_image_description: "Sticker pattern de capucine et palette tirée de sa photo, en mode clair et sombre"
 da_coolors_image_description: Palette de la capucine testée sur une interface dans Coolors
@@ -481,7 +518,7 @@ da_typographies_image_description: "Typographies Alan Sans (semibold, bold et bl
 # Logo
 logo_titre: Logo
 logo_nom_label: "Trouver un nom"
-logo_nom: "« Zenith », « Sol », « Root », « Pétales »… et enfin « graine ».\nUn mot court et familier, qui résume la boucle de l'application (acheter des graines, les planter, s'en occuper) et [le point de départ]{bright} de l'utilisateur novice : tout commence par une graine."
+logo_nom: "« Zenith », « Sol », « Root », « Pétales »… et enfin « graine ».\nUn mot [court et familier]{bright}, qui résume la boucle de l'application (acheter des graines, les planter, s'en occuper)."
 logo_logotype_label: "Logotype"
 logo_logotype: "La typographie [Berry](https://typeverything.gumroad.com/l/berryfont) (Andrei Robu et Cristi Bordeianu), choisie pour son côté arrondi et organique. Le point du « i » devient une [petite graine]{bright} avec trois pousses, qui sert aussi de logo secondaire."
 logo_adaptation_label: "Adaptation à la direction artistique"
@@ -492,18 +529,23 @@ logo_sticker_image_description: "Logo graine en sticker, avec un liseré blanc"
 # Design system et UI kit
 ds_titre: Design system & UI kit
 ds_variables_label: "Tout en variables"
-ds_variables: "Des primitives, les valeurs brutes (couleurs par fleur, mode et niveau de lumière, par exemple capucine/light/400), puis des [tokens]{bright}, qui leur donnent un rôle : par usage, par état et par fonction. Aucune valeur n'est fixée en dur."
+ds_variables: "Des [primitives]{bright}, les valeurs brutes (couleurs par fleur, mode et niveau de lumière, par exemple capucine/light/400), puis des [tokens]{bright}, qui s'appuient sur les primitives et leur donnent un rôle : par usage, par état et par fonction. Aucune valeur n'est fixée « en dur »."
 ds_composants_label: "Tout en composants"
-ds_composants: "Chaque composant part d'un .[BASE] qui contient les éléments et les tailles, puis d'un [USE] qui gère les couleurs et les états. Modifier la base [met à jour toutes les variantes]{bright}."
+# Entre apostrophes simples pour garder les " autour de base et use (une apostrophe du texte s'écrit '')
+ds_composants: 'Chaque composant part d''une [« base »]{bright} qui contient les éléments et les tailles, puis d''un [« use »]{bright} qui gère les couleurs et les états.'
+# Sous le texte, en italique
+ds_composants_note: "Modifier la base [met à jour toutes les variantes]{bright}."
 ds_resultat_label: "Résultat"
-ds_resultat: "Une modification faite [une seule fois]{bright} se répercute sur toute l'application."
+ds_resultat: "Une [modification faite une seule fois]{bright} se répercute sur toute l'application."
 ds_composants_image_description: "Base du composant bouton : tailles, éléments et espacements"
 ds_boutons_image_description: Variantes et états du bouton
 
 # Documentation design
 documentation_titre: Dossier de recherche
 documentation_label: "Version feuilletable"
-documentation_texte: "Ce livrable unique réunit toute la recherche, des chiffres clés jusqu'au user journey, ainsi que la partie design. Il a servi de [référence]{bright} pendant toute la phase de design, puis de fil conducteur devant le jury. Conçu sur Figma, il a été transformé en livre numérique avec Heyzine : [voir la documentation graine](https://heyzine.com/flip-book/c3e6f0745c.html)."
+documentation_texte: "Ce livrable unique réunit toute la recherche, des chiffres clés jusqu'au user journey, ainsi que la partie design. Il a servi de [référence]{bright} pendant toute la phase de design, puis de fil conducteur devant le jury."
+# Sous le texte, en italique
+documentation_note: "Conçu sur Figma, il a été transformé en livre numérique avec Heyzine : [voir la documentation graine](https://heyzine.com/flip-book/c3e6f0745c.html)."
 documentation_lien: https://heyzine.com/flip-book/c3e6f0745c.html
 documentation_embed_description: Dossier de recherche du projet graine, en livre numérique (Heyzine)
 

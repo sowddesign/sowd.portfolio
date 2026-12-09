@@ -60,6 +60,10 @@ export type Photo = {
   description: string;
   /** Couleur des boutons de la vue photo (chevrons, fermeture) sur cette photo, selon son fond. */
   buttonColor: "black" | "white";
+  /** Mention en bas à droite de l'image (vue photo, ex. « Visuel réalisé avec l'IA ») ; ratio : largeur / hauteur de
+      l'image, pour placer la mention sur l'image et non sur le cadre (fit contain) ; light : en faded-white-40 sur
+      une image sombre (sinon faded-black-40). */
+  mention?: { text: string; ratio: number; light?: boolean };
 };
 
 export type PhotosProps = {

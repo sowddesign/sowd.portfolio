@@ -134,7 +134,7 @@ Et deux sur la gamification :
 
 ### Ce que les études ont révélé :
 
-1. Pour les 18-34 ans, l'entretien des plantes est une **[contrainte]{dark}**. L'application doit donc le rendre plus simple et plus engageant.
+1. Pour les 18–34 ans, l'entretien des plantes est une **[contrainte]{dark}**. L'application doit donc le rendre plus simple et plus engageant.
 
 ||
 
@@ -147,7 +147,7 @@ Et deux sur la gamification :
 
 ###
 
-Ces données ont fixé notre cible principale, les **[18-34 ans]{dark}**. Elles ont aussi orienté le questionnaire : à qui l'envoyer, quelles questions poser et sur quel ton.
+Ces données ont fixé notre cible principale, les **[18–34 ans]{dark}**. Elles ont aussi orienté le questionnaire : à qui l'envoyer, quelles questions poser et sur quel ton.
 
 ## Questionnaire
 
@@ -165,7 +165,7 @@ Nous l'avons diffusé de deux façons :
 
 ||
 
-- auprès de notre entourage, dans la tranche d'âge visée (18-34 ans).
+- auprès de notre entourage, dans la tranche d'âge visée (18–34 ans).
 
 ---
 

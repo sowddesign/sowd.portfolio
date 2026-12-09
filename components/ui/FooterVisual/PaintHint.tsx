@@ -151,15 +151,25 @@ export function PaintHint({ animated }: { animated: boolean }) {
     // Pause commune aux consignes animées : texte visible et immobile avant l'appui suivant.
     const pause = tokenDuration(text, "--motion-hint-pause");
     let animation: Animation | undefined;
+    let visible = true;
     const loop = () => {
       const { keyframes, total } = buildKeyframes(Math.max(area.clientWidth - text.offsetWidth, 0));
       animation?.cancel();
       animation = text.animate(keyframes, { duration: total, endDelay: pause, fill: "forwards" });
       animation.onfinish = loop;
+      if (!visible) animation.pause();
     };
     loop();
     window.addEventListener("resize", loop);
+    // Hors de l'écran : animation en pause (aucun rendu en continu, comme l'éditeur de dessin).
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) animation?.play();
+      else animation?.pause();
+    });
+    observer.observe(area);
     return () => {
+      observer.disconnect();
       window.removeEventListener("resize", loop);
       animation?.cancel();
     };

@@ -48,11 +48,11 @@ entretiens_criteres:
 entretiens_questions_label: "Exemples de questions posées"
 entretiens_questions:
   - question: "Quand et comment avez-vous découvert Flash Invaders ?"
-    objectif: "Comprendre ce qui motive le joueur et, s'il joue depuis longtemps et ce qui lui donne envie de continuer."
+    objectif: "comprendre ce qui motive le joueur et, s'il joue depuis longtemps, ce qui lui donne envie de continuer."
   - question: "Comment faites-vous pour repérer les Invaders manquants ?"
-    objectif: "Identifier les besoins d'information que l'application ne couvre pas."
+    objectif: "identifier les besoins d'information que l'application ne couvre pas."
   - question: "Comment faites-vous ensuite pour les localiser ?"
-    objectif: "Repérer des comportements émergents et voir si d'autres applications y répondent."
+    objectif: "repérer des comportements émergents et voir si d'autres applications y répondent."
 
 audit_titre: Audit de l'existant
 audit_sous_titre: "Exemple : la page « Live »"
@@ -90,7 +90,7 @@ observation_deroule:
   - "Pour ne pas influencer les joueurs, je ne suis pas intervenu : je les ai suivis, observés et j'ai pris des notes."
   - À mi-parcours, j'ai interrogé chaque joueur à l'écart du groupe sur ce qui enrichirait son expérience.
 observation_bonus_label: "Bonus"
-observation_bonus: "Nous avons croisé un autre joueur en train de flasher un Invader. Il suivait un itinéraire sur son téléphone, s'arrêtait à des points précis pour regarder autour de lui et marchait rapidement."
+observation_bonus: "nous avons croisé un autre joueur en train de flasher un Invader. Il suivait un itinéraire sur son téléphone, s'arrêtait à des points précis pour regarder autour de lui et marchait rapidement."
 observation_apports_label: "Ce que cela a apporté"
 observation_apports:
   - constat: L'expérimenté passait sans cesse de Flash Invaders à Google Maps.
@@ -113,7 +113,7 @@ questionnaire_lien: https://docs.google.com/forms/d/e/1FAIpQLSdjNQkbkef8hUgJW9SN
 questionnaire_resultats_label: "Résultats"
 questionnaire_resultats:
   - chiffre: "20"
-    legende: Joueurs ayant répondu
+    legende: joueurs ayant répondu
   - chiffre: "3"
     legende: Profils de joueurs identifiés
   - chiffre: "4"
@@ -136,7 +136,7 @@ personas:
     description: joueur régulier mais peu investi.
     image: persona-romain.webp
 
-user_journey_titre: User journey
+user_journey_titre: "User journey (Élodie)"
 user_journey_sous_titre: Parcours d'Élodie sur l'application actuelle
 user_journey_texte:
   - "Presque tout se passe [hors de l'application]{bright} : Instagram pour enquêter, Maps pour placer ses points et tracer son itinéraire, WhatsApp ou Discord pour retrouver ses amis. Flash Invaders n'est ouverte que le temps de flasher."
@@ -167,7 +167,7 @@ persona_fiches:
     etudes: Master en Commerce
     metier: PMO à Netflix
     habite: Pantin, France
-    statut: "1459 Invaders flashés"
+    statut: "1 459 Invaders flashés"
     citation: "En tant que Flashinvadeuse, dès que je pars en vacances, j’en profite pour faire du vélo et chasser des Invaders."
     biographie: "Élodie habite la proche banlieue parisienne et se rend à Paris surtout pour le travail. Fan d'Invader, elle [s'investit beaucoup]{bright} dans Flash Invaders : le week-end, elle organise des sorties « flash » entre amis, et dès qu'elle peut, elle part en road trip à vélo, en France ou à l'étranger, pour flasher de nouveaux Invaders."
   - cible: secondaire
@@ -210,11 +210,11 @@ persona_listes:
 # Moyens de déplacement et GPS : « groupe » vaut deplacement ou gps ; « icone » = nom d'un fichier de public/icons.
 persona_outils:
   - { cible: principal, groupe: deplacement, icone: PersonSimpleWalk, texte: Marche à pied }
-  - { cible: principal, groupe: deplacement, icone: Bicycle, texte: Vélo (Perso + Vélib) }
+  - { cible: principal, groupe: deplacement, icone: Bicycle, texte: Vélo (perso + Vélib') }
   - { cible: principal, groupe: gps, icone: GoogleMaps, texte: Google Maps }
   - { cible: principal, groupe: gps, icone: Waze, texte: Waze }
   - { cible: secondaire, groupe: deplacement, icone: PersonSimpleWalk, texte: Marche à pied }
-  - { cible: secondaire, groupe: deplacement, icone: Bicycle, texte: Vélo (Perso + Vélib) }
+  - { cible: secondaire, groupe: deplacement, icone: Bicycle, texte: Vélo (perso + Vélib') }
   - { cible: secondaire, groupe: gps, icone: GoogleMaps, texte: Google Maps }
   - { cible: secondaire, groupe: gps, icone: Waze, texte: Waze }
 
@@ -230,13 +230,17 @@ user_journey_opportunite_label: Opportunité
 user_journey_precedente: Étape précédente
 user_journey_suivante: Étape suivante
 user_journey_voir_etape: Voir l'étape
+# Boutons d'affichage du user journey (desktop) : normal, 3 tuiles, 2 tuiles.
+user_journey_vue_normale: 4 étapes
+user_journey_vue_3: 3 étapes
+user_journey_vue_2: 2 étapes
 # Une ligne par étape ; chaque étape a deux colonnes (_1 et _2). Laisse "" pour une case vide.
 # « emotion » = icône de public/icons ; « emotion_hauteur » = centre de l'icône, en px depuis le haut de la rangée (0 à 160).
 user_journey_etapes:
   - titre: "1. Regarder sa collection"
-    contexte_1: "Elle consulte sa collection chaque jour et la montre à ses amis et collègues."
+    contexte_1: "Elle regarde sa collection chaque jour et la montre à ses amis et collègues."
     contexte_2: ""
-    pensees: "\"J’aime voir mes Invaders et ceux qu’il me reste à découvrir.\""
+    pensees: "« J’aime voir mes Invaders et ceux qu’il me reste à découvrir. »"
     motivations: "Prendre plaisir à voir ses Invaders flashés."
     insight: "La collection occupe une place centrale."
     painpoint: ""
@@ -247,48 +251,48 @@ user_journey_etapes:
   - titre: "2. Identifier les Invaders manquants"
     contexte_1: "La collection se trie par nom, de A à Z (ex. : PA_1450)."
     contexte_2: "Elle a le 1448 puis le 1450 : sa cible est donc le PA_1449."
-    pensees: "\"À quoi ressemblent ceux que je n’ai pas ?\""
+    pensees: "« À quoi ressemblent ceux que je n’ai pas ? »"
     motivations: "Découvrir encore plus d’Invaders."
     insight: ""
     painpoint: "Les Invaders manquants sont peu visibles."
-    opportunite_1: "Montrer les Invaders manquants pour donner envie de les découvrir."
-    opportunite_2: ""
+    opportunite_1: ""
+    opportunite_2: "Montrer les Invaders manquants pour donner envie de les découvrir."
     emotion: "SmileyLaughFill"
     emotion_hauteur: "40"
   - titre: "3. Enquêter sur les réseaux sociaux"
     contexte_1: "Sur Instagram, le hashtag de l’Invader mène aux indices d’autres chasseurs."
-    contexte_2: "Elle analyse les photos : de l’herbe ? Un parc. Une boutique ?\n→ Street View."
-    pensees: "\"J’aime ce jeu : je ne cherche pas la solution, j’y joue différemment.\""
+    contexte_2: "Elle analyse les photos : de l’herbe ? Un parc ? Une boutique ?\n→ Utilisation de l'application Street View."
+    pensees: "« J’aime enquêter pour trouver la solution. »"
     motivations: "Trouver l’Invader par elle-même, grâce aux indices."
     insight: ""
-    painpoint: "Aucun outil pour enquêter sur la position des Invaders."
-    opportunite_1: "Enquêter directement dans l’application."
-    opportunite_2: ""
+    painpoint: "Uniquement des outils externes pour enquêter sur la position des Invaders."
+    opportunite_1: ""
+    opportunite_2: "Enquêter directement dans l’application."
     emotion: "SmileyFill"
     emotion_hauteur: "56"
   - titre: "4. Placer des marqueurs sur Maps"
     contexte_1: "Elle a de nombreuses cartes Maps, partagées avec ses amis."
     contexte_2: "Une fois l’Invader localisé, elle place un point sur la carte avec le nom de l'Invader."
     pensees: ""
-    motivations: "Ne pas retenir les positions, et aider ses amis à les trouver."
+    motivations: "Ne pas avoir à retenir les positions de chaque Invader, et aider ses amis à les trouver."
     insight: ""
-    painpoint: "Aucun moyen de placer des marqueurs : tâche fastidieuse."
-    opportunite_1: "Placer des marqueurs directement dans l’application."
-    opportunite_2: ""
+    painpoint: "Encore un outil externe, pour une tâche fastidieuse."
+    opportunite_1: ""
+    opportunite_2: "Placer des marqueurs directement dans l’application."
     emotion: "SmileyMehFill"
     emotion_hauteur: "88"
   - titre: "5. Créer un itinéraire"
     contexte_1: "Avec plusieurs Invaders proches, elle relie les points en itinéraire Maps."
     contexte_2: "Elle modifie à la main l’ordre de passage."
-    pensees: "\"Fan d’Invader, j’adore ce jeu : il me fait sortir et admirer son travail.\""
+    pensees: "« Fan d’Invader, j’adore ce jeu : il me fait sortir et admirer son travail. »"
     motivations: "Se balader entre amis en profitant de Paris et d’Invader."
     insight: ""
     painpoint: "Aucun outil d’itinéraire ne permet de gérer les étapes automatiquement."
-    opportunite_1: "Tracer un itinéraire passant par le plus d’Invaders non flashés."
-    opportunite_2: ""
+    opportunite_1: ""
+    opportunite_2: "Tracer un itinéraire passant par le plus d’Invaders non flashés."
     emotion: "SmileySadFill"
     emotion_hauteur: "120"
-  - titre: "6. Se rendre au point A"
+  - titre: "6. Se rendre au point de départ"
     contexte_1: "Après le travail, elle rejoint ses amis en Vélib' au point A de leur carte commune."
     contexte_2: ""
     pensees: ""
@@ -300,23 +304,23 @@ user_journey_etapes:
     emotion: "SmileyFill"
     emotion_hauteur: "56"
   - titre: "7. Chasser les Invaders en balade"
-    contexte_1: "À l’affût, le groupe alterne entre la carte et les hauteurs pour repérer les Invaders."
+    contexte_1: "À l’affût, le groupe alterne entre regarder la carte et les hauteurs pour repérer les Invaders."
     contexte_2: "La balade du jour se fait à pied : elle dépose son Vélib'."
     pensees: ""
     motivations: "Trouver les Invaders placés en marqueurs."
     insight: ""
-    painpoint: "Suivre le chemin augmente la charge cognitive."
-    opportunite_1: "Guider sans la vue : vibrations, sons, etc."
-    opportunite_2: ""
+    painpoint: "Regarder la carte augmente la charge cognitive."
+    opportunite_1: ""
+    opportunite_2: "Guider sans la vue : vibrations, sons, etc."
     emotion: "SmileyLaughFill"
     emotion_hauteur: "40"
   - titre: "8. Flasher un Invader"
-    contexte_1: "Devant un Invader, chacun ouvre Flash Invaders pour le flasher."
+    contexte_1: "Devant un Invader, chacun ouvre l'application pour le flasher."
     contexte_2: "Une fois l’Invader flashé, l’application est refermée."
-    pensees: "\"Ma collection et mes points grimpent ! Je vais peut-être battre mon frère.\""
+    pensees: "« J'aime cette compétition : qui flashera en premier ? »"
     motivations: "Ajouter l’Invader à sa collection."
-    insight: "Flash Invaders n’est ouverte que le temps de flasher."
-    painpoint: "Allers-retours entre Maps et Flash Invaders."
+    insight: "L'application n’est ouverte que le temps de flasher."
+    painpoint: "Allers-retours entre les applications Maps et Flash Invaders."
     opportunite_1: "Garder la carte visible sans quitter l’application."
     opportunite_2: ""
     emotion: "SmileyLaughFill"
@@ -325,21 +329,21 @@ user_journey_etapes:
     contexte_1: "Au dernier point, chacun fait le check-in des nouveaux Invaders."
     contexte_2: ""
     pensees: ""
-    motivations: ""
+    motivations: "Voir la collection augmenter, ainsi que les nouvelles mosaïques."
     insight: ""
-    painpoint: ""
-    opportunite_1: ""
-    opportunite_2: ""
+    painpoint: "Aucun moyen de voir l'avant/après ni le dernier Invader flashé, etc."
+    opportunite_1: "Mettre en avant les nouveaux Invaders flashés."
+    opportunite_2: "Faire un récapitulatif de la balade, avec le nombre d'Invaders et d'autres informations."
     emotion: "SmileyNervousFill"
     emotion_hauteur: "104"
   - titre: "10. Retirer les Invaders flashés de Maps"
     contexte_1: "Plusieurs Invaders ont été flashés, prévus ou non dans les marqueurs."
     contexte_2: "Il faut les retirer de toutes les cartes concernées."
-    pensees: "\"C’est long de tout retirer de la carte…\""
+    pensees: "« C’est long de tout retirer de la carte… »"
     motivations: "Ne pas repasser au même endroit lors des prochaines sorties."
     insight: ""
     painpoint: "Retirer chaque marqueur est fastidieux, voire bloquant sur une carte partagée."
-    opportunite_1: "Repérer facilement les Invaders flashés grâce aux marqueurs."
+    opportunite_1: "Repérer facilement les Invaders flashés grâce aux marqueurs dans l'application."
     opportunite_2: "Enrichir la collection avec la position de chaque Invader."
     emotion: "SmileySadFill"
     emotion_hauteur: "120"
@@ -381,7 +385,7 @@ arborescence_postits:
   - { ligne: 2, colonne: 5, page: carte, texte: Paramétrer sa balade (+/- fonct.), etiquette: Carte }
   - { ligne: 2, colonne: 6, page: carte, texte: Placer des marqueurs sur l'itinéraire, etiquette: Carte }
   - { ligne: 2, colonne: 7, page: collection, texte: Voir les informations d'un Invader, etiquette: Collection }
-  - { ligne: 2, colonne: 8, page: communaute, texte: Voir actualités amis, etiquette: Communauté }
+  - { ligne: 2, colonne: 8, page: communaute, texte: Voir l'actualité de ses amis, etiquette: Communauté }
   - { ligne: 2, colonne: 9, page: communaute, texte: Activer/désactiver flash, etiquette: Communauté }
   - { ligne: 2, colonne: 10, page: compte, texte: Personnaliser son avatar, etiquette: Compte }
   - { ligne: 2, colonne: 11, page: compte, texte: Personnaliser ses couleurs d'interface, etiquette: Compte }
@@ -390,7 +394,7 @@ arborescence_postits:
   - { ligne: 3, colonne: 7, page: collection, texte: Comparer la collection (amis/global), etiquette: Collection }
   - { ligne: 3, colonne: 8, page: communaute, texte: Ajouter un marqueur sur la carte des amis, etiquette: Communauté }
   - { ligne: 3, colonne: 9, page: communaute, texte: Partager ce marqueur, etiquette: Communauté }
-  - { ligne: 3, colonne: 10, page: compte, texte: Modifier adresses enregistrées, etiquette: Compte }
+  - { ligne: 3, colonne: 10, page: compte, texte: Modifier ses adresses enregistrées, etiquette: Compte }
   - { ligne: 3, colonne: 11, page: compte, texte: Voir ses badges, etiquette: Compte }
   - { ligne: 4, colonne: 3, page: flash, texte: "Onboarding\nFlash", etiquette: Flash }
   - { ligne: 4, colonne: 4, page: carte, texte: "Onboarding\nNavigation/itinéraire", etiquette: Carte }
