@@ -24,7 +24,9 @@ export function MessageContainer({ className = "" }: MessageContainerProps) {
         href="/#ux-process"
         className="flex w-full items-end gap-sm [filter:var(--dropshadow-low-filter)] transition-[filter] duration-(--motion-duration-fast) ease-(--motion-ease-out) hover:[filter:none] motion-reduce:transition-none"
       >
-        <span className="type-h4 flex min-w-0 flex-col justify-center gap-xxs">
+        {/* Mobile : taille sub-heading (police du H4 gardée) pour « Découvre comment je travaille » sur une ligne
+            (demande de l'utilisateur) ; H4 dès la tablette. */}
+        <span className="type-h4 flex min-w-0 flex-col justify-center gap-xxs [font-size:var(--typography-size-sub-heading)] [line-height:var(--typography-line-height-sub-heading)] tablet:[font-size:var(--typography-size-h4)] tablet:[line-height:var(--typography-line-height-h4)]">
           <span className="text-text-neutral-white">{commun.message_curieux}</span>
           <span className="text-text-brand-brand">{commun.message_decouvre}</span>
         </span>

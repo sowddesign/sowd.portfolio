@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { ButtonHTMLAttributes, CSSProperties } from "react";
-import { useCursorLabel } from "../CursorLabel";
+import { useCursorLabel, type CursorLabelPlacement } from "../CursorLabel";
 import { Icon, type IconName } from "../Icon";
 import {
   buttonTones,
@@ -31,6 +31,9 @@ type BaseProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color" | "disabl
   /** Texte qui remplace le curseur au survol (à définir avec l'utilisateur pour chaque bouton) ;
    *  null seulement pour un bouton qui n'apparaît qu'au toucher (jamais de curseur). */
   cursorLabel: string | null;
+  /** Placement du texte du curseur (défaut : depuis la pointe) ; « above » : posé au-dessus du bouton (bouton Play du
+   *  showreel, demande de l'utilisateur). */
+  cursorPlacement?: CursorLabelPlacement;
   /** Propriété Figma « style ». */
   variant?: IconButtonVariant;
   /** Couleur de l'icône seule, sans changer le fond ni le contour (retour visuel : touche Contrôle dans l'éditeur de
@@ -78,6 +81,7 @@ export function IconButton({
   icon,
   label,
   cursorLabel,
+  cursorPlacement,
   variant = "primary",
   color = "brand",
   disabled = false,
@@ -99,7 +103,7 @@ export function IconButton({
       : iconColor && !disabled
         ? { ...baseTone, icon: buttonTones[variant][iconColor].icon }
         : baseTone;
-  const cursor = useCursorLabel(disabled ? undefined : (cursorLabel ?? undefined));
+  const cursor = useCursorLabel(disabled ? undefined : (cursorLabel ?? undefined), cursorPlacement);
 
   const rootClassName = [
     "group relative flex size-(--button-size-sm) shrink-0 items-center justify-center",
