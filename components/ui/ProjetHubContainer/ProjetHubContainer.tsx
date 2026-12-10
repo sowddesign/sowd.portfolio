@@ -16,7 +16,8 @@ import { ProjectLink } from "./ProjectLink";
  * Photo et texte mènent aussi au projet, avec « Voir le projet » au curseur ; au toucher, un appui ouvre le projet
  * (demande de l'utilisateur). En default et new, ces zones doublent le bouton et sortent de l'ordre de tabulation.
  * Projet « off » dans ordre.yaml (available=false) : carte visible mais non cliquable, « Bientôt disponible » au
- * curseur et sur le bouton, aux couleurs disabled (demande de l'utilisateur).
+ * curseur et sur le bouton, aux couleurs disabled, et « (En rédaction) » à côté du titre, au style de « Nouveau »
+ * (demandes de l'utilisateur).
  *
  * Les grilles suivent la grille du site (adaptativeGrid) : gouttière --grid-spacing ;
  * rangée de tags sur 4 colonnes en mobile, 8 en tablette, 6 en desktop (moitié de 12).
@@ -63,7 +64,17 @@ export function ProjetHubContainer({
   available = true,
   className = "",
 }: ProjetHubContainerProps) {
-  const newLabel = isNew && <span className="type-swiss-regular text-text-brand-whitish">{commun.tuile_nouveau}</span>;
+  /* « Nouveau », ou pour un projet off « (En rédaction) » en mobile et « (En cours de rédaction) » dès la tablette :
+     même typo, en neutral/600 (#666666, pas de token texte sémantique pour ce gris ; demandes de l'utilisateur). */
+  const newLabel = !available ? (
+    // En haut du titre, comme « Nouveau » (demande de l'utilisateur).
+    <span className="type-swiss-regular text-neutral-600">
+      <span className="tablet:hidden">{commun.tuile_redaction_court}</span>
+      <span className="hidden tablet:inline">{commun.tuile_redaction}</span>
+    </span>
+  ) : (
+    isNew && <span className="type-swiss-regular text-text-brand-whitish">{commun.tuile_nouveau}</span>
+  );
 
   if (layout === "autres") {
     /* Toute la carte est le lien vers le projet (bouton flèche de Figma retiré à la demande de l'utilisateur). */

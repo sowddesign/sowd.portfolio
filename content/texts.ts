@@ -69,6 +69,8 @@ export const commun = texts("commun.md", communSource, [
   "pied_annee",
   "pied_design_par",
   "tuile_nouveau",
+  "tuile_redaction",
+  "tuile_redaction_court",
   "tuile_voir_projet",
   "tuile_bientot",
   "autres_projets_titre",

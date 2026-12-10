@@ -63,6 +63,10 @@ pied_design_par: design  par
 
 # Tuiles projet
 tuile_nouveau: Nouveau
+# À côté du titre d'un projet pas encore accessible (« off » dans ordre.yaml)
+tuile_redaction: (En cours de rédaction)
+# Même texte, version courte en mobile
+tuile_redaction_court: (En rédaction)
 tuile_voir_projet: Voir le projet
 # Projet marqué « off » dans content/projects/ordre.yaml : bouton désactivé de la tuile
 tuile_bientot: Bientôt disponible
