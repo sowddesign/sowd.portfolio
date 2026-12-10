@@ -12,7 +12,7 @@ title: Flash Invaders
 type: Rework UI
 
 # Année (obligatoire)
-year: 2026
+year: 2025
 
 # Tags, affichés sur la tuile « new » : un tag par ligne, précédé de « - » (facultatif)
 tags:
