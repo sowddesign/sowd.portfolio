@@ -10,16 +10,16 @@ titre: Accueil
 showreel: Showreel
 demarche_ux: Démarche UX
 
-# Showreel (haut de la page) : textes à côté de l'écran de l'ordinateur (garde les espaces doubles)
-showreel_duree: "1’27” -  showreel"
-showreel_logiciel: réalisé  avec  After  Effects
+# Showreel (haut de la page) : texte du curseur sur le bouton Play de l'écran de l'ordinateur
+curseur_showreel_lecture: "Showreel · 1’27”"
+# Texte à droite de l'écran, sous le métier (en desktop)
+showreel_logiciel: Tom Lamy - sowd
 # Écran de l'ordinateur pendant le chargement de la vidéo, en bas à gauche
 showreel_attends: Patience
-showreel_metier: Game   et  UX/UI  Designer
+showreel_metier: Designer UX/UI 
 # Retour à la ligne : garde la barre « | » et les deux lignes décalées
 showreel_projets: |
-  projets  réalisés  au  cours  de
-  mes études
+  & Design System Manager
 # Mots-clés sous l'écran (en mobile, ils défilent en bandeau)
 showreel_mots_cles:
   - Designer

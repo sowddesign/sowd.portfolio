@@ -168,7 +168,7 @@ export const accueil = texts("pages/accueil.md", accueilSource, [
   "demarche_methode_nom",
   "demarche_description",
   "demarche_copyright",
-  "showreel_duree",
+  "curseur_showreel_lecture",
   "showreel_logiciel",
   "showreel_attends",
   "showreel_metier",

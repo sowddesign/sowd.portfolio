@@ -207,6 +207,7 @@
    * Les jetons --showreel-logo-* servent au logo animé « 01 » (ShowreelLogo), utilisé par les autres chargements.
    */
   --showreel-power-on-delay: 2s; /* écran noir après le chargement de la page, avant l'allumage (décision de l'utilisateur) */
+  --showreel-poster-time: 4s; /* image de la vidéo affichée sous le bouton Play, titre « Tom Lamy » (choix de l'utilisateur) */
   --showreel-power-on-duration: 600ms; /* allumage de l'écran, balayage (valeur d'essai) */
   --showreel-logo-ease: cubic-bezier(0.38, 0, 0.25, 1); /* courbe du prototype Figma */
   --showreel-logo-grow-duration: 3.5s; /* pousse lente qui accélère (Figma 2,2 s, décision de l'utilisateur) */

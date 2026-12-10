@@ -55,6 +55,8 @@ const scene = (unit: string) => ({ "--u": unit }) as CSSProperties;
 
 /* Photo de l'ordinateur et écran, en pourcentage de la photo (identiques en desktop et en mobile dans Figma). */
 const photo = { src: "/showreel/ordinateur-sol-ameliore.webp", width: 4096, height: 3389 };
+/* Haut du bandeau des mots-clés, sous le PC, en pourcentage de la hauteur de la photo (desktop et mobile). */
+const marqueeTop = "34.79%";
 const screen = {
   left: "39.58%",
   top: "15.07%",
@@ -177,6 +179,19 @@ function ShowreelScreen({ active, shown, className = "" }: { active: boolean; sh
     return () => video.removeEventListener("canplaythrough", onReady);
   }, [active]);
 
+  // Image affichée sous le bouton Play : titre « Tom Lamy » (--showreel-poster-time) plutôt que la première image.
+  useEffect(() => {
+    const video = videoRef.current;
+    const element = screenRef.current;
+    if (!video || !element || !active) return;
+    const seek = () => {
+      if (video.paused && video.currentTime === 0) video.currentTime = readDuration(element, "--showreel-poster-time") / 1000;
+    };
+    video.addEventListener("loadedmetadata", seek);
+    if (video.readyState >= HTMLMediaElement.HAVE_METADATA) seek();
+    return () => video.removeEventListener("loadedmetadata", seek);
+  }, [active]);
+
   // Page chargée (plus d'attribut data-intro sur <html>, intro du site comprise), écran noir
   // (--showreel-power-on-delay), puis allumage de l'écran.
   useEffect(() => {
@@ -203,7 +218,11 @@ function ShowreelScreen({ active, shown, className = "" }: { active: boolean; sh
 
   const play = () => {
     setPlaying(true);
-    void videoRef.current?.play();
+    const video = videoRef.current;
+    if (!video) return;
+    // Lecture depuis le début.
+    video.currentTime = 0;
+    void video.play();
   };
 
   return (
@@ -232,7 +251,8 @@ function ShowreelScreen({ active, shown, className = "" }: { active: boolean; sh
             <IconButton
               icon="PlayFill"
               label={commun.video_lecture}
-              cursorLabel={commun.curseur_video_lecture}
+              cursorLabel={accueil.curseur_showreel_lecture}
+              cursorPlacement="above"
               variant="primary"
               color="black"
               onClick={play}
@@ -255,21 +275,14 @@ function ShowreelScreen({ active, shown, className = "" }: { active: boolean; sh
   );
 }
 
-function ShowreelInfo() {
-  return (
-    <div className="flex flex-col gap-xxs">
-      <p className="type-swiss-regular whitespace-pre">{accueil.showreel_duree}</p>
-      <p className="type-swiss-italic whitespace-pre">{accueil.showreel_logiciel}</p>
-    </div>
-  );
-}
 
 function ProjectsInfo({ className = "", fullLine = false }: { className?: string; fullLine?: boolean }) {
   return (
     <div className={`flex flex-col ${className}`}>
-      <p className="type-swiss-regular whitespace-pre">{accueil.showreel_metier}</p>
+      {/* Métier en gras (type-swiss-accentuation, demande de l'utilisateur). */}
+      <p className="type-swiss-accentuation whitespace-pre">{accueil.showreel_metier}</p>
       {/* fullLine (mobile) : sans le retour à la ligne du texte, sur toute la largeur. */}
-      <p className={`type-swiss-regular ${fullLine ? "" : "whitespace-pre-line"}`}>{accueil.showreel_projets}</p>
+      <p className={`type-swiss-accentuation ${fullLine ? "" : "whitespace-pre-line"}`}>{accueil.showreel_projets}</p>
     </div>
   );
 }
@@ -411,15 +424,17 @@ function DesktopPhoto({ shownLayout }: { shownLayout: boolean }) {
   return (
     <Photo left={1056} top={-157.4} width={2108} scene="desktop" shownLayout={shownLayout}>
       <div className="absolute w-max text-text-neutral-black" style={{ left: "61.8%", top: screen.top }}>
+        {/* Écarts : spacing/xs avant « par Tom Lamy », spacing/xxs dans le bloc métier (choix de l'utilisateur). */}
         <div className="flex w-(--showreel-info-width) flex-col gap-xs">
-          <ShowreelInfo />
-          <ProjectsInfo className="gap-xs" />
+          {/* Durée du showreel : dans le texte du curseur du bouton Play (demande de l'utilisateur). */}
+          <ProjectsInfo className="gap-xxs" />
+          <p className="type-swiss-italic whitespace-pre">{accueil.showreel_logiciel}</p>
         </div>
       </div>
       {/* Mots-clés en bandeau continu, comme en mobile, sur 30 % de la largeur de la photo (aperçu B). Entrée et
           sortie : un trait blanc à chaque bord, de la hauteur de la ligne, où le texte est coupé net (choix de
           l'utilisateur, aperçu A, trait fin --divider-width). */}
-      <div className="absolute inset-x-0 flex justify-center" style={{ top: "34.79%" }}>
+      <div className="absolute inset-x-0 flex justify-center" style={{ top: marqueeTop }}>
         <div className="flex w-[30%] items-stretch">
           <span aria-hidden className="shrink-0 border-l border-shape-neutral-white" />
           <Marquee words={accueil.showreel_mots_cles} className="min-w-0 flex-1" />
@@ -490,6 +505,8 @@ function ShowreelDesktop({ fadeUntil }: { fadeUntil?: string }) {
 
 /** Haut de l'écran de l'ordinateur dans la photo mobile, en unités de scène. */
 const mobilePhoto = { left: 874, top: 18.9, width: 1748 };
+const mobileMarqueeTop =
+  mobilePhoto.top + (parseFloat(marqueeTop) / 100) * mobilePhoto.width * (photo.height / photo.width);
 const mobileScreenTop =
   mobilePhoto.top + (parseFloat(screen.top) / 100) * mobilePhoto.width * (photo.height / photo.width);
 
@@ -511,7 +528,13 @@ function ShowreelMobile({ fadeUntil }: { fadeUntil?: string }) {
       const unitPx = probe.getBoundingClientRect().width / mobilePhoto.width;
       const sceneTop = sceneEl.getBoundingClientRect().top;
       const overflow = info.getBoundingClientRect().bottom - sceneTop - mobileScreenTop * unitPx;
-      sceneEl.style.setProperty("--showreel-shift", `${Math.max(0, overflow)}px`);
+      /* Ligne de la durée retirée (une ligne et spacing/xxs) : la photo remonte d'autant, pour garder l'affichage et
+         les écarts d'avant (demande de l'utilisateur). */
+      const author = info.lastElementChild as HTMLElement | null;
+      // spacing/xxs en pixels : écart du bloc métier (gap-xxs).
+      const xxs = info.firstElementChild ? parseFloat(getComputedStyle(info.firstElementChild).rowGap) || 0 : 0;
+      const removed = author ? author.offsetHeight + xxs : 0;
+      sceneEl.style.setProperty("--showreel-shift", `${Math.max(0, overflow + removed) - removed}px`);
     };
     measure();
     const observer = new ResizeObserver(measure);
@@ -544,13 +567,16 @@ function ShowreelMobile({ fadeUntil }: { fadeUntil?: string }) {
         <span aria-hidden className="block w-full border-t border-shape-neutral-black" />
         {/* Textes en lignes pleines, l'un sous l'autre (choix de l'utilisateur). */}
         <div ref={infoRef} className="flex flex-col gap-xs px-md py-md text-text-neutral-black">
-          <ShowreelInfo />
+          {/* Durée du showreel retirée en mobile (autre solution à venir) ; « par Tom Lamy » sous le métier, comme en
+              desktop (demandes de l'utilisateur). */}
           <ProjectsInfo className="gap-xxs" fullLine />
+          <p className="type-swiss-italic">{accueil.showreel_logiciel}</p>
         </div>
       </div>
       <FadingMessage />
-      {/* Bandeau sous le message, écart de la maquette (25). */}
-      <div className="absolute inset-x-0" style={{ top: `calc(100% - ${messageBottom} + ${u(25)})` }}>
+      {/* Bandeau sous le PC, au-dessus du message (demande de l'utilisateur) : même hauteur dans la photo qu'en desktop
+          (34,79 % de la photo). */}
+      <div className="absolute inset-x-0" style={{ top: `calc(${u(mobileMarqueeTop)} + ${shift})` }}>
         <Marquee words={accueil.showreel_mots_cles} />
       </div>
     </div>
