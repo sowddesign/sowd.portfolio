@@ -179,19 +179,6 @@ function ShowreelScreen({ active, shown, className = "" }: { active: boolean; sh
     return () => video.removeEventListener("canplaythrough", onReady);
   }, [active]);
 
-  // Image affichée sous le bouton Play : titre « Tom Lamy » (--showreel-poster-time) plutôt que la première image.
-  useEffect(() => {
-    const video = videoRef.current;
-    const element = screenRef.current;
-    if (!video || !element || !active) return;
-    const seek = () => {
-      if (video.paused && video.currentTime === 0) video.currentTime = readDuration(element, "--showreel-poster-time") / 1000;
-    };
-    video.addEventListener("loadedmetadata", seek);
-    if (video.readyState >= HTMLMediaElement.HAVE_METADATA) seek();
-    return () => video.removeEventListener("loadedmetadata", seek);
-  }, [active]);
-
   // Page chargée (plus d'attribut data-intro sur <html>, intro du site comprise), écran noir
   // (--showreel-power-on-delay), puis allumage de l'écran.
   useEffect(() => {
