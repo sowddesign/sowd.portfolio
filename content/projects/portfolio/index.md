@@ -9,7 +9,7 @@
 title: Portfolio
 
 # Type de projet, affiché sur la tuile « new » (facultatif)
-type: Pro/perso
+type: Freelance
 
 # Année (obligatoire)
 year: 2026
